@@ -5,6 +5,7 @@ import { exportAll, live, localRecs, moveLocal, openUser, put, putAll, remove, s
 import { Icon, Line, Sheet } from './ui'
 import { Auth } from './Auth'
 import { begin, loadActive, Player, saveActive, type Active } from './Player'
+import { AddTo, Picker, type Item } from './Catalog'
 import { BODY, Editor, History, LogForm, type LogKind } from './Forms'
 
 export function App() {
@@ -22,8 +23,8 @@ export function App() {
   return open === uid ? <Main key={uid} /> : null
 }
 
-type Tab = 'home' | 'cal' | 'gym'
-type Modal = { t: 'add' } | { t: 'log'; k: LogKind } | { t: 'profile' } | { t: 'plan'; w: Workout } | { t: 'pick' } | { t: 'edit'; w: Workout } | { t: 'hist'; name: string } | { t: 'session'; r: Rec }
+type Tab = 'home' | 'cal' | 'gym' | 'list'
+type Modal = { t: 'add' } | { t: 'log'; k: LogKind } | { t: 'profile' } | { t: 'plan'; w: Workout } | { t: 'pick' } | { t: 'edit'; w: Workout } | { t: 'hist'; name: string } | { t: 'session'; r: Rec } | { t: 'addto' } | { t: 'new' }
 const SEC: [Section, string][] = [['ogrevanje', 'Ogrevanje'], ['program', 'Program'], ['abs', 'Trebuh in zaključek']]
 
 function Main() {
@@ -35,6 +36,7 @@ function Main() {
   const [active, setActive] = useState<Active | null>(loadActive), [playing, setPlaying] = useState(false)
   const [old, setOld] = useState(() => localRecs().length)
   const [msg, setMsg] = useState(''), [all, setAll] = useState(false)
+  const [picked, setPicked] = useState<Item[]>([])
   useEffect(() => { if (msg) { const t = setTimeout(() => setMsg(''), 3500); return () => clearTimeout(t) } }, [msg])
   useEffect(() => { void scrollTo(0, 0) }, [tab, open])
   const close = () => setModal(undefined)
@@ -62,7 +64,7 @@ function Main() {
     onDone={() => { const some = loadActive(); setActive(some); setPlaying(false); setOpen(undefined); setDay(dayKey()); setTab('home') }} />
 
   const dayView = (d: string) => <DayList d={d} recs={recs} onWorkout={setOpen} onSession={r => setModal({ t: 'session', r })} program={program} />
-  const missing = <div className="empty"><h2>Dodaj svoj program</h2><p className="muted">Uvozi datoteko s programom ali varnostno kopijo.</p><Import /></div>
+  const missing = <div className="empty"><h2>Dodaj svoj program</h2><p className="muted">Uvozi datoteko s programom ali varnostno kopijo.</p><Import /><button className="link wide" onClick={() => setModal({ t: 'new' })}>Sestavi svoj trening</button></div>
 
   return <>
     {w ? <><header className="top"><button className="icon" aria-label="Zapri" onClick={() => setOpen(undefined)}><Icon n="x" /></button>
@@ -87,10 +89,11 @@ function Main() {
           {tab === 'gym' && (!program ? missing : <><h1>{program.title}</h1><p className="muted">{fmtDay(program.from)} – {fmtDay(program.to, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
             {SEC.map(([s, label]) => { const l = program.workouts.filter(x => x.section === s); return l.length > 0 && <section key={s}><h2>{label}</h2>
               {s === 'program' ? <>{(all ? l : l.slice(0, 6)).map(x => <Row key={x.id} w={x} onClick={() => setOpen(x.id)} />)}{l.length > 6 && <button className="link wide" onClick={() => setAll(!all)}>{all ? 'Pokaži manj' : `Pokaži vse (${l.length})`}</button>}</>
-                : <div className="tiles">{l.map(x => <button key={x.id} className="card" onClick={() => setOpen(x.id)}><b>{x.title}</b><small>{x.min} min · {nEx(x.exercises.length)}</small></button>)}</div>}</section> })}</>)}
+                : <div className="tiles">{l.map(x => <button key={x.id} className="card" onClick={() => setOpen(x.id)}><b>{x.title}</b><small>{x.min} min · {nEx(x.exercises.length)}</small></button>)}</div>}</section> })}<button className="ghost wide" onClick={() => setModal({ t: 'new' })}>Nov trening</button></>)}
+          {tab === 'list' && <><h1>Vaje</h1><Picker picked={picked} onPick={setPicked} /></>}
         </main>
-        <button className="fab" aria-label="Dodaj" onClick={() => setModal({ t: 'add' })}><Icon n="plus" s={28} /></button>
-        <nav>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}><Icon n={t} />{l}</button>)}</nav></>}
+        {tab === 'list' ? picked.length > 0 && <div className="pickbar"><button className="link" onClick={() => setPicked([])}>Počisti</button><button className="cta" onClick={() => setModal({ t: 'addto' })}>Dodaj v trening ({picked.length})</button></div> : <button className="fab" aria-label="Dodaj" onClick={() => setModal({ t: 'add' })}><Icon n="plus" s={28} /></button>}
+        <nav>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program'], ['list', 'Vaje']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}><Icon n={t} />{l}</button>)}</nav></>}
 
     {modal?.t === 'add' && <Sheet title="Dodaj" onClose={close}><div className="menu"><button onClick={() => setModal({ t: 'pick' })}><Icon n="gym" />Trening</button>
       {([['cardio', 'Kardio', 'run'], ['water', 'Voda', 'water'], ['body', 'Meritve', 'body'], ['sleep', 'Spanec', 'moon']] as const).map(([k, l, i]) => <button key={k} onClick={() => setModal({ t: 'log', k })}><Icon n={i} />{l}</button>)}</div></Sheet>}
@@ -98,7 +101,9 @@ function Main() {
     {modal?.t === 'log' && <LogForm key={modal.k} kind={modal.k} day={day} onClose={close} />}
     {modal?.t === 'hist' && <History name={modal.name} recs={recs} onClose={close} />}
     {modal?.t === 'plan' && <Plan w={modal.w} onClose={close} onDone={d => { close(); setMsg(`${modal.w.title} je na koledarju: ${fmtDay(d)}.`) }} />}
-    {modal?.t === 'edit' && program && <Editor w={modal.w} program={program} onClose={close} onSave={x => { put('program', { ...program, workouts: program.workouts.map(y => y.id === x.id ? x : y) }, dayKey(), 'program'); close(); setMsg('Trening je shranjen.') }} />}
+    {modal?.t === 'edit' && program && <Editor w={modal.w} program={program} onClose={close} onSave={x => { put('program', { ...program, workouts: program.workouts.map(y => y.id === x.id ? x : y) }, dayKey(), 'program'); close(); setMsg('Trening je shranjen.') }}
+      onDelete={() => { put('program', { ...program, workouts: program.workouts.filter(y => y.id !== modal.w.id) }, dayKey(), 'program'); close(); setOpen(undefined); setMsg('Trening je izbrisan.') }} />}
+    {(modal?.t === 'addto' || modal?.t === 'new') && <AddTo items={modal.t === 'new' ? [] : picked} program={program} onClose={close} onDone={(p, x, isNew) => { put('program', p, dayKey(), 'program'); if (modal.t === 'addto') setPicked([]); close(); setMsg(isNew ? `Trening ${x.title} je ustvarjen.` : `Dodano v ${x.title}.`); if (isNew) { setTab('gym'); setOpen(x.id) } }} />}
     {modal?.t === 'session' && <Sheet title={modal.r.data.title} onClose={close}><p className="muted">{fmtDay(modal.r.date)} · {Math.max(1, Math.round((modal.r.data.end - modal.r.data.start) / 60000))} min{volume(modal.r.data) ? ` · ${show(volume(modal.r.data))} kg skupaj` : ''}</p>
       {[...new Set<string>(modal.r.data.sets.map((s: any) => s.ex))].map(n => <div className="hist" key={n}><b>{n}</b><span>{modal.r.data.sets.filter((s: any) => s.ex === n).map((s: any) => s.sec != null ? `${s.sec} s` : `${s.kg != null ? show(s.kg) + ' kg × ' : ''}${s.reps ?? '–'}`).join(', ')}</span></div>)}
       <button className="danger" onClick={() => { if (confirm('Izbrišem ta trening?')) { remove(modal.r.id); close() } }}>Izbriši trening</button></Sheet>}

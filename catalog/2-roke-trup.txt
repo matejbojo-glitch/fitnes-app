@@ -1,0 +1,85 @@
+# Biceps
+Upogib komolca (BB)|Barbell curl|BB|podlakti|131|3x8-12/75|Palico drži v širini ramen, komolca sta ob telesu. Dvigni jo proti ramenom in počasi spusti. Ne zibaj s trupom.
+Upogib komolca (EZ)|EZ-bar curl|BB|podlakti||3x8-12/75|EZ palico primi na poševnem delu, kar razbremeni zapestja. Dvigni jo brez premika komolcev. Spuščaj 2–3 sekunde.
+Upogib komolca (DB)|Dumbbell curl|DB|podlakti|224|3x10-12/75|Ročki drži ob telesu z dlanmi naprej. Dvigni ju proti ramenom in počasi spusti. Komolca ne silita naprej.
+Izmenični upogib komolca (DB)|Alternating dumbbell curl|DB|podlakti|172|3x10/10/75|Izmenično dviguj ročki in med dvigom zasukaj dlan navzgor. Druga roka miruje ob telesu. Trupa ne nagibaj.
+Upogib komolca (K)|Cable curl|K|podlakti|133|3x10-15/60|Stopi k nizkemu škripcu in primi drog s podprijemom. Upogni komolca in počasi vrni. Kabel ohranja napetost tudi zgoraj.
+Hammer (DB)|Hammer curl|DB|podlakti|227|3x10-12/75|Ročki drži z dlanmi obrnjenimi k telesu. Dvigni ju brez sukanja zapestij. Vaja poudari mišice nadlakti in podlakti ob komolcu.
+Hammer z vrvjo (K)|Rope hammer curl|K|podlakti|134|3x12-15/60|Na nizek škripec pripni vrv in jo primi z dlanmi eno proti drugi. Upogni komolca do vrha in počasi spusti. Komolca ostaneta ob telesu.
+Upogib na Scottovi klopi (EZ)|Preacher curl|BB|podlakti|132|3x8-12/75|Nadlakti v celoti položi na blazino. Palico spusti skoraj do iztegnjenih komolcev in jo dvigni. Spodaj ne spuščaj sunkovito.
+Upogib na Scottovi klopi z eno roko (DB)|Single-arm preacher curl|DB|podlakti|228|3x10-12/60|Nadlaket položi na blazino in ročko počasi spusti. Dvigni jo brez pomoči ramena. Obe strani naredi z enako težo.
+Upogib na napravi (M)|Machine preacher curl|M|podlakti|230|3x10-15/60|Sedež nastavi tako, da so komolci poravnani z vrtiščem naprave. Upogni komolca, stisni in se počasi vrni. Zadnjica ostane na sedežu.
+Upogib na klopi z naklonom (DB)|Incline dumbbell curl|DB|podlakti||3x10-12/75|Nasloni se na klop z naklonom 45–60°, roki visita navzdol. Dvigni ročki, nadlakti ostaneta navpični. Biceps je tu v velikem raztegu, zato vzemi manjšo težo.
+Koncentrirani upogib (DB)|Concentration curl|DB|podlakti||3x10-12/45|Sedi in komolec nasloni na notranjo stran stegna. Ročko dvigni proti rami in jo počasi spusti. Rama miruje.
+Pajkov upogib (DB)|Spider curl|DB|podlakti||3x10-12/60|S prsmi lezi na klop z naklonom, roki visita navpično. Upogni komolca do vrha in počasi spusti. Zamah tu ni mogoč.
+Upogib od zgoraj (K)|High cable curl|K|podlakti||3x12-15/60|Stoj med visokima škripcema z rokama v višini ramen. Dlani povleci proti glavi in stisni biceps. Nadlakti mirujeta.
+Upogib za telesom (K)|Bayesian cable curl|K|podlakti||3x10-12/60|Stoj s hrbtom proti nizkemu škripcu, roka je za telesom. Upogni komolec in počasi vrni v razteg. Komolca ne potiskaj naprej.
+Zottman upogib (DB)|Zottman curl|DB|podlakti||3x8-10/75|Ročki dvigni z dlanmi navzgor. Na vrhu dlani obrni navzdol in ročki počasi spusti. Tako delata biceps in podlaket.
+# Triceps
+Bench press z ozkim prijemom (BB)|Close-grip bench press|BB|prsi, ramena||3x6-10/120|Palico primi v širini ramen. Spusti jo na spodnji del prsi s komolci ob telesu in jo potisni navzgor. Preozek prijem preobremeni zapestja.
+Francoski potisk leže (EZ)|Skull crusher|BB||237|3x8-12/75|Leže drži palico nad rameni. Upogni samo komolca in palico spusti proti čelu ali malo za glavo, nato iztegni. Komolca ne uhajata navzven.
+Francoski potisk leže (BB)|Lying triceps extension|BB||176|3x8-12/75|Leže na klopi upogni komolca in palico spusti za čelo. Iztegni komolca, nadlakti mirujeta. Prosi za pomoč pri večjih težah.
+Francoski potisk leže (DB)|Dumbbell skull crusher|DB||141|3x10-12/75|Ročki drži nad rameni z dlanmi eno proti drugi. Upogni komolca in spusti ročki ob glavo, nato iztegni. Nadlakti sta ves čas enako nagnjeni.
+Francoski potisk nad glavo (DB)|Overhead dumbbell triceps extension|DB||140|3x10-12/75|Sede drži eno ročko z obema rokama nad glavo. Spusti jo za glavo in iztegni komolca. Rebra drži spuščena, križ raven.
+Francoski potisk nad glavo z vrvjo (K)|Overhead rope triceps extension|K||231|3x10-15/60|Obrni se stran od škripca in vrv drži za glavo. Iztegni komolca naprej in navzgor. Nadlakti ostaneta ob glavi.
+Izteg komolcev na klopi z naklonom (K)|Incline cable triceps extension|K||139|3x10-15/60|Na klopi z naklonom drži drog visokega škripca za glavo. Iztegni komolca in se počasi vrni. Nadlakti mirujeta.
+Triceps poteg z drogom (K)|Triceps pushdown|K||135|3x10-15/60|Komolca drži ob telesu in drog potisni navzdol do iztegnjenih rok. Vračaj se do kota malo nad 90°. S trupom ne pritiskaj na drog.
+Triceps poteg z vrvjo (K)|Rope pushdown|K||136|3x12-15/60|Vrv potisni navzdol in na koncu konca razmakni. Stisni triceps in se počasi vrni. Ramena ostanejo spuščena.
+Triceps poteg z eno roko (K)|Single-arm pushdown|K||138|3x12-15/45|Ročaj potisni navzdol z eno roko, komolec je ob telesu. Počasi vrni. Primerna je za izravnavo razlik med stranema.
+Triceps kickback (DB)|Dumbbell kickback|DB|zadnja rama|248|3x12-15/60|V predklonu drži nadlaket vzporedno s tlemi. Iztegni komolec nazaj in ga počasi upogni. Nadlaket miruje.
+Triceps kickback (K)|Cable kickback|K|zadnja rama|143|3x12-15/60|V predklonu primi kabel nizkega škripca. Iztegni komolec nazaj in stisni. Ne nihaj z ramo.
+Dip za triceps (BW)|Triceps dip|BW|prsi, ramena|240|3x6-12/90|Na bradlji drži trup pokonci in komolca ob telesu. Spusti se do kota 90° in se odrini. Ramena ne smejo zlesti k ušesom.
+Dip na napravi (M)|Seated dip machine|M|prsi||3x10-12/75|Sedi vzravnano in ročaja potisni navzdol. Vračaj se počasi. Ramena drži spuščena.
+Dip na klopi (BW)|Bench dip|BW|ramena||3x10-15/60|Dlani opri na rob klopi, boki so tik pred njo. Spusti se do kota 90° in se odrini. Če te bolijo ramena, izberi triceps poteg.
+Ozke sklece (BW)|Close-grip push-up|BW|prsi||3x8-15/60|Dlani postavi v širino ramen ali malo ožje. Komolca vodi ob telesu. Telo ostane v ravni črti.
+Tate press (DB)|Tate press|DB|prsi||3x10-12/60|Leže drži ročki nad prsmi, komolca kažeta navzven. Ročki spusti proti sredini prsi in iztegni komolca. Uporabi lahki ročki.
+# Podlakti
+Upogib zapestja (BB)|Barbell wrist curl|BB|||3x15-20/45|Podlakti položi na stegna ali klop, dlani kažejo navzgor. Palico spusti proti prstom in upogni zapestji. Gib je majhen in počasen.
+Izteg zapestja (BB)|Reverse wrist curl|BB|||3x15-20/45|Podlakti položi na klop z dlanmi navzdol. Hrbtišče dlani dvigni proti sebi in počasi spusti. Uporabi manjšo težo kot pri upogibu.
+Upogib komolca z nadprijemom (BB)|Reverse curl|BB|biceps||3x10-12/60|Palico primi z dlanmi navzdol. Dvigni jo proti ramenom, zapestji ostaneta ravni. Komolca sta ob telesu.
+Upogib zapestja (K)|Cable wrist curl|K|||3x15-20/45|Pred nizkim škripcem položi podlakti na klop. Upogni zapestji in počasi vrni. Kabel daje enakomeren upor.
+Držanje kolutov s prsti (X)|Plate pinch hold|X|||3x30s/60|Dva koluta stisni med palec in prste. Drži ju ob telesu z vzravnanim trupom. Stopal ne imej pod kolutoma.
+Navijanje vrvi (X)|Wrist roller|X|ramena||3x2/60|Palico z obešeno utežjo drži predse. Z zapestji navij vrv in jo počasi odvij. Če se ramena utrudijo, nasloni roke na oviro.
+Visenje na drogu (BW)|Dead hang|BW|hrbet, ramena||3x40s/60|Obesi se na drog in drži trden prijem. Dihaj enakomerno. Spusti se, preden prijem popolnoma popusti.
+# Trebuh in trup
+Plank (BW)|Plank|BW|ramena, zadnjica||3x40s/45|Opri se na podlakti in prste nog. Stisni trebuh in zadnjico, telo naj bo v ravni črti. Končaj, ko se začne križ usločevati.
+Visoki plank|High plank|BW|ramena||3x40s/45|Opri se na dlani pod rameni, telo je ravno. Odrini se od tal in napni trebuh. Dihaj mirno.
+Stranski plank (BW)|Side plank|BW|zadnjica||3x30s/30|Opri se na podlaket, komolec je pod ramo. Boke dvigni v ravno črto in zadrži. Nato zamenjaj stran.
+Plank z dotikom ramen (BW)|Plank shoulder tap|BW|ramena||3x20/45|V visokem planku se izmenično dotikaj nasprotne rame. Stopala imej široko. Boki naj se čim manj premikajo.
+Plank Jack (BW)|Plank jack|BW|ramena, kardio||3x30s/30|V planku s poskokom razširi in združi stopala. Boki ostanejo na isti višini. Za lažjo različico stopala prestavljaj s korakom.
+Dead bug (BW)|Dead bug|BW|||3x10/10/45|Leže dvigni roke in kolena pod kotom 90°. Izmenično spuščaj nasprotno roko in nogo. Križ ostane pritisnjen ob tla.
+Ptičji pes (BW)|Bird dog|BW|spodnji del hrbta, zadnjica||3x10/10/45|Na vseh štirih iztegni nasprotno roko in nogo. Zadrži dve sekundi in zamenjaj. Boki ostanejo vzporedni s tlemi.
+Hollow hold (BW)|Hollow body hold|BW|||3x25s/45|Leže dvigni ramena in iztegnjene noge od tal. Križ pritisni ob tla in zadrži. Lažje je s pokrčenimi koleni.
+Pallof press (K)|Pallof press|K|ramena||3x10/10/45|Stoj bočno ob škripcu in ročaj drži pred prsmi. Iztegni roki in se upiraj sukanju trupa. Počasi vrni in zamenjaj stran.
+Upogib trupa|Crunch|BW|||3x15-20/45|Leže pokrči kolena in lopatici dvigni od tal. Rebra približaj medenici in se počasi spusti. Glave ne vleci z rokami.
+Upogib trupa pod naklonom z obtežitvijo|Weighted decline sit-up|X|upogibalke kolka||3x10-12/75|Na poševni klopi zatakni noge in kolut drži na prsih. Zvij trup navzgor in se počasi spusti. Hrbtenico zvijaj postopoma, brez sunkov.
+Trebušni upogib sede (M)|Ab crunch machine|M|||3x12-15/60|Sedež nastavi tako, da je blazina na prsih ali ročaja ob ramenih. Rebra približaj medenici in se počasi vrni. Delaj s trebuhom, ne z rokami.
+Trebušni upogib z vrvjo (K)|Kneeling cable crunch|K|||3x12-15/60|Pokleci pred visokim škripcem in vrv drži ob glavi. Zvij trup proti stegnom. Boki mirujejo, giblje se hrbtenica.
+Ab Coaster (M)|Ab coaster|M|||3x12-15/60|Pokleci na sedež in kolena povleci navzgor proti prsim. Počasi se vrni. Ramena ostanejo mirna, gib vodi trebuh.
+Obratni upogib trupa (BW)|Reverse crunch|BW|||3x12-15/45|Leže pokrči kolena in medenico zvij od tal proti prsim. Počasi se spusti. Ne zamahuj z nogami.
+Dvig nog leže (BW)|Lying leg raise|BW|upogibalke kolka||3x10-15/45|Leže dvigni noge do navpičnice in jih počasi spusti. Ustavi se, preden se križ loči od tal. Lažje je s pokrčenimi koleni.
+Dvig kolen na drogu (BW)|Hanging knee raise|BW|upogibalke kolka, podlakti||3x10-15/60|Obesi se na drog in kolena dvigni proti prsim. Na vrhu zvij medenico navzgor. Telesa ne zibaj.
+Dvig nog na drogu (BW)|Hanging leg raise|BW|upogibalke kolka, podlakti||3x6-12/75|V visu dvigni iztegnjene noge vsaj do višine bokov. Počasi jih spusti. Najprej osvoji dvig kolen.
+Dvigovanje kolen v opori na komolcih (BW)|Captain's chair knee raise|BW|upogibalke kolka||3x12-15/60|Podlakti položi na blazini, hrbet nasloni. Kolena dvigni proti prsim in jih počasi spusti. Ramena ostanejo nizko.
+Dvigovanje nog v opori na komolcih (BW)|Captain's chair leg raise|BW|upogibalke kolka||3x8-12/60|V opori na podlakteh dvigni iztegnjene noge do vodoravnice. Spuščaj jih počasi. Križ ostane ob naslonu.
+Rollout (BW)|Ab wheel rollout|BW|hrbet, ramena||3x8-12/75|Kleče potisni kolo naprej, dokler lahko držiš trup trden. S trebuhom se povleci nazaj. Če se križ usloči, skrajšaj gib.
+Ruski zasuk (X)|Russian twist|X|||3x20/45|Sede se nagni nazaj z ravnim hrbtom in utež drži pred prsmi. Trup sukaj levo in desno. Gib naj izhaja iz prsnega koša, ne samo iz rok.
+Drvar od zgoraj navzdol (K)|High to low wood chop|K|ramena||3x12/12/45|Stoj bočno ob visokem škripcu. Ročaj z iztegnjenima rokama povleci diagonalno do nasprotnega boka. Zadnje stopalo naj se obrača s telesom.
+Stranski upogib (DB)|Dumbbell side bend|DB|||3x12/12/45|Ročko drži v eni roki in se počasi nagni proti njej. Vzravnaj se s stranskimi trebušnimi mišicami. Drži samo eno ročko hkrati.
+Dvig bokov v opori (BW)|Side plank hip dip|BW|zadnjica||3x12/12/45|V stranskem planku boke spusti proti tlom in jih dvigni. Rama je nad komolcem. Trup ostane obrnjen v stran.
+Plezalec (BW)|Mountain climber|BW|ramena, kardio||3x30s/30|V visokem planku izmenično vleci kolena proti prsim. Ramena so nad dlanmi. Boki ostanejo nizko.
+Kolo leže (BW)|Bicycle crunch|BW|||3x20/45|Leže izmenično približuj komolec nasprotnemu kolenu. Druga noga se iztegne. Delaj počasi, vratu ne vleci.
+Medicine Ball Overhead Slam kleče|Kneeling medicine ball slam|X|hrbet, ramena||3x10-12/60|Kleče dvigni žogo nad glavo. S trebuhom in hrbtom jo močno vrzi v tla pred seboj. Uporabi žogo, ki se ne odbija.
+Trebušni vakuum (BW)|Stomach vacuum|BW|||3x20s/45|Izdihni ves zrak in popek povleci proti hrbtenici. Zadrži in sprosti. Če se ti vrti, prekini, pri visokem krvnem tlaku vajo izpusti.
+# Spodnji del hrbta
+Mrtvi dvig (BB)|Conventional deadlift|BB|zadnjica, zadnja stegna, trapez|169|3x4-6/150|Palica je nad sredino stopal, hrbet raven, ramena malo pred palico. Odrini se od tal in palico vodi tik ob nogah. Vzravnaj se v bokih, na vrhu se ne nagibaj nazaj.
+Dvig s stojala (BB)|Rack pull|BB|zadnjica, trapez||3x5-8/120|Palico postavi na varovali malo pod ali nad koleni. Napni trup in iztegni boke. Palica ostane ob stegnih.
+Hiperekstenzije|Back extension|BW|zadnjica, zadnja stegna||3x12-15/60|Blazino nastavi pod boke, da se lahko prosto prepogneš. Spusti trup z ravnim hrbtom in ga dvigni do ravne črte. Hrbta na vrhu ne usločuj.
+Hiperekstenzije obtežene|Weighted back extension|X|zadnjica, zadnja stegna||3x10-12/90|Kolut ali palico drži ob prsih in se prepogni v bokih. Dvigni se do ravne črte in stisni zadnjico. Težo dodaj šele, ko zmoreš 15 čistih ponovitev brez nje.
+Izteg trupa na napravi (M)|Back extension machine|M|zadnjica||3x12-15/60|Blazina naj bo za lopaticama. Trup počasi iztegni in se vrni. Gib naj bo tekoč in brez sunkov.
+Good morning (BB)|Good morning|BB|zadnja stegna, zadnjica||3x8-10/90|Palica je na zgornjem delu hrbta, kolena so rahlo pokrčena. Boke potisni nazaj in trup nagni z ravnim hrbtom. Začni z zelo majhno težo.
+Superman (BW)|Superman|BW|zadnjica||3x12/45|Leže na trebuhu rahlo dvigni roke, prsi in noge. Zadrži dve sekundi in spusti. Pogled je usmerjen v tla.
+# Vrat
+Upogib vratu z rokami (BW)|Manual neck flexion|BW|||2x15s/45|Dlan položi na čelo in z glavo rahlo potiskaj vanjo. Glava se ne premika. Pritisk povečuj počasi in prekini, če zaboli ali se ti vrti.
+Izteg vratu z rokami (BW)|Manual neck extension|BW|trapez||2x15s/45|Dlani položi na zatilje in z glavo rahlo potiskaj nazaj. Vrat ostane v podaljšku hrbta. Pritisk naj bo zmeren in brez bolečine.
+Stranski upor vratu (BW)|Manual side neck resistance|BW|||2x15s/45|Dlan položi ob stran glave in vanjo rahlo potiskaj. Glava miruje. Nato zamenjaj stran.

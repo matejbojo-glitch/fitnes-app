@@ -1,0 +1,95 @@
+# Sprednja stegna
+Počep zadaj (BB)|Barbell back squat|BB|zadnjica, zadnja stegna, trup|177|4x5-8/150|Palica je na zgornjem delu hrbta, stopala v širini ramen. Spusti se vsaj do vodoravnih stegen, če ti gibljivost dopušča, in se odrini. Kolena sledijo prstom, pete ostanejo na tleh.
+Počep spredaj (BB)|Front squat|BB|zadnjica, trup|204|3x5-8/120|Palica leži na sprednjem delu ramen, komolca sta visoko. Spusti se z vzravnanim trupom in se odrini. Če komolca padeta, zmanjšaj težo.
+Počep (SM)|Smith machine squat|SM|zadnjica|218|3x8-12/90|Palico položi na zgornji del hrbta, stopala postavi malo pred telo. Spusti se do vodoravnih stegen in se odrini. Nastavi varovali.
+Počep na box (BB)|Box squat|BB|zadnjica, zadnja stegna||3x6-8/120|Boke potisni nazaj in se nadzorovano usedi na zaboj. Trup ostane napet, nato se odrini. Na zaboj se ne spusti sunkovito.
+Goblet počep (DB)|Goblet squat|DB|zadnjica, trup||3x10-12/75|Ročko drži pokončno pred prsmi. Spusti se med kolena in ohrani vzravnan trup. Odlična vaja za učenje počepa.
+Počep z lastno težo (BW)|Bodyweight squat|BW|zadnjica||3x15-20/45|Stopala so v širini ramen. Boke spusti nazaj in navzdol ter se odrini. Pete ostanejo na tleh.
+Hack počep (M)|Hack squat machine|M|zadnjica|157|3x8-12/120|Hrbet in ramena pritisni ob naslon, stopala v širini ramen. Spusti se nadzorovano in se odrini. Križ ostane na naslonu.
+Leg press (M)|Leg press|M|zadnjica|220|3x10-12/90|Stopala postavi na sredino ploščadi v širini bokov. Spusti utež, dokler se medenica ne začne dvigovati, in odrini. Kolen na vrhu ne zakleni sunkovito.
+Leg press sede (M)|Seated leg press|M|zadnjica|222|3x10-15/75|Sedež nastavi tako, da so kolena spodaj pod kotom približno 90°. Odrini ploščad in se počasi vrni. Hrbet ostane na naslonu.
+Leg press s širokim stojiščem (M)|Wide-stance leg press|M|primikalke, zadnjica|219|3x10-12/90|Stopala postavi široko in prste rahlo navzven. Spusti utež s koleni v smeri prstov in odrini. Bolj delajo notranja stegna.
+Izteg kolen (M)|Leg extension|M|||3x12-15/60|Naslon nastavi tako, da so kolena v osi naprave. Iztegni kolena, zadrži trenutek in počasi spusti. Zadnjica ostane na sedežu.
+BSS (DB)|Bulgarian split squat|DB|zadnjica|155|3x8-12/90|Zadnje stopalo položi na klop. Spusti se navpično na sprednji nogi in se odrini skozi celo stopalo. Ponovitve naredi na vsaki nogi.
+BSS podložen (DB)|Front-foot elevated Bulgarian split squat|DB|zadnjica||2x12/12/90|Zadnja noga je na klopi, sprednja na nizki podlogi ali kolutu. Podloga omogoči globlji gib. Spuščaj se počasi in lovi ravnotežje s trupom.
+Izpadni korak (BB)|Barbell lunge|BB|zadnjica|205|3x8/8/90|Palico drži na zgornjem delu hrbta. Naredi dolg korak naprej, spusti zadnje koleno proti tlom in se odrini nazaj. Trup je vzravnan.
+Izpadni korak (DB)|Dumbbell lunge|DB|zadnjica|208|3x10/10/75|Ročki drži ob telesu. Stopi naprej, spusti zadnje koleno tik nad tla in se vrni. Sprednje koleno sledi prstom.
+Izpadni korak nazaj (DB)|Reverse lunge|DB|zadnjica||3x10/10/75|Stopi nazaj in zadnje koleno spusti proti tlom. Odrini se s sprednjo nogo. Pogosto je prijaznejši do kolen kot korak naprej.
+Hoja z izpadnim korakom (DB)|Walking lunge|DB|zadnjica|209|3x12/12/90|Z ročkama ob telesu korakaj naprej z izpadnimi koraki. Zadnje koleno se skoraj dotakne tal. Trup ostane pokonci.
+Hoja z izpadnim korakom (BB)|Barbell walking lunge|BB|zadnjica|210|3x10/10/90|Palica je na zgornjem delu hrbta. Korakaj naprej z nadzorovanimi izpadnimi koraki. Izberi prostor brez ovir.
+Split počep (SM)|Smith machine split squat|SM|zadnjica|153|3x8-12/90|Eno nogo postavi naprej, drugo nazaj. Spusti se navpično in se odrini s sprednjo nogo. Ponovitve naredi na vsaki nogi.
+Step up (DB)|Dumbbell step-up|DB|zadnjica||3x10/10/75|Celo stopalo postavi na zaboj in se dvigni z zgornjo nogo. Spusti se počasi. S spodnjo nogo se ne odrivaj preveč.
+Obratni nordijski upogib (BW)|Reverse nordic curl|BW|upogibalke kolka|156|3x6-10/75|Kleče drži boke iztegnjene in se počasi nagni nazaj. Vrni se s sprednjimi stegni. Giblji se samo v kolenih in tako daleč, da ne boli.
+Počep ob steni (BW)|Wall sit|BW|zadnjica||3x40s/60|S hrbtom se nasloni na steno in spusti do kota 90° v kolenih. Zadrži in dihaj. Dlani ne opiraj na stegna.
+Pistol počep (BW)|Pistol squat|BW|zadnjica, trup||3x4-8/90|Stoj na eni nogi, drugo iztegni naprej. Počasi se spusti in se odrini. Za začetek se drži za stojalo ali trakove.
+Potiskanje sani (X)|Sled push|X|zadnjica, meča, kardio||4x30s/90|Roki opri na sani in trup nagni naprej. Potiskaj s kratkimi, močnimi koraki. Hrbet ostane raven.
+Skok na zaboj (BW)|Box jump|BW|zadnjica, meča||4x5/90|Iz polčepa skoči na zaboj in mehko pristani s celim stopalom. S zaboja stopi, ne skači. Višino izberi tako, da pristaneš brez globokega počepa.
+# Zadnja stegna
+RDL (BB)|Barbell Romanian deadlift|BB|zadnjica, spodnji del hrbta|182|3x8-10/120|Začni stoje s palico ob stegnih. Boke potisni nazaj in palico spusti ob nogah do raztega zadnjih stegen. Hrbet je raven, kolena so le rahlo pokrčena.
+RDL (DB)|Dumbbell Romanian deadlift|DB|zadnjica, spodnji del hrbta|181|3x10-12/90|Ročki drži pred stegni in boke potisni nazaj. Spusti do raztega, nato se vzravnaj s stiskom zadnjice. Ročki ostaneta blizu nog.
+RDL na eni nogi (DB)|Single-leg Romanian deadlift|DB|zadnjica, trup||3x8/8/75|Stoj na eni nogi z rahlo pokrčenim kolenom. Prepogni se v boku, druga noga gre nazaj. Boki ostanejo obrnjeni proti tlom.
+Upogib kolen (M)|Seated leg curl|M|meča|213|3x10-12/75|Naslon nastavi tako, da so kolena v osi naprave, blazina je nad petami. Upogni kolena in se počasi vrni. Stegna ostanejo pritisnjena ob sedež.
+Upogib kolen leže (M)|Lying leg curl|M|meča|211|3x10-12/75|Leže na trebuhu upogni kolena in pete približaj zadnjici. Spuščaj 2–3 sekunde. Boki ostanejo na blazini.
+Upogib kolena stoje (M)|Standing leg curl|M|meča|214|3x10-12/60|Stoj na eni nogi in upogni koleno druge proti zadnjici. Počasi se vrni. Bokov ne nagibaj naprej.
+Nordijski upogib (BW)|Nordic hamstring curl|BW|meča||3x4-8/90|Kleče naj ti nekdo drži gležnje. Telo počasi spuščaj naprej v ravni črti in padec ublaži z rokami. Vaja je zahtevna, začni z malo ponovitvami.
+Glute ham raise (M)|Glute-ham raise|M|zadnjica||3x6-10/90|Stegna nasloni na blazino in zatakni stopala. Trup spusti in se z zadnjimi stegni dvigni. Boki ostanejo iztegnjeni.
+Upogib kolen na trakovih (BW)|Suspended leg curl|BW|zadnjica, trup||3x10-12/60|Leže vstavi pete v trakova in dvigni boke. Pete povleci proti zadnjici in počasi vrni. Boki ne smejo pasti.
+# Zadnjica
+Hip thrust (BB)|Barbell hip thrust|BB|zadnja stegna|245|3x8-12/90|Lopatici nasloni na klop, palica z blazinico je na bokih. Boke dvigni do ravne črte in stisni zadnjico. Brada je rahlo spuščena, križa ne usločuj.
+Hip Thrust z odmikom kolka (BW + E)|Banded hip thrust with abduction|E|odmikalke||3x15/60|Elastika je nad koleni, lopatici sta na klopi. Boke dvigni in na vrhu kolena potisni narazen. Počasi se vrni.
+Glute bridge (BW)|Glute bridge|BW|zadnja stegna||3x15-20/45|Leže pokrči kolena, stopala so v širini bokov. Boke dvigni s stiskom zadnjice in zadrži. Rebra ostanejo spuščena.
+Glute bridge na eni nogi (BW)|Single-leg glute bridge|BW|zadnja stegna, trup||3x10/10/45|Leže se odrini z eno nogo, druga je dvignjena. Boki naj ostanejo poravnani. Zadrži na vrhu.
+Mrtvi dvig (TB)|Trap bar deadlift|BB|sprednja stegna, spodnji del hrbta, trapez||3x5-8/120|Stopi na sredino palice in primi ročaja. S hrbtom v ravni črti se odrini od tal in vzravnaj. Boki in ramena naj se dvigujejo hkrati.
+Mrtvi dvig sumo (BB)|Sumo deadlift|BB|primikalke, sprednja stegna|110|3x4-6/150|Stopala so široko, prsti navzven, roki med koleni. Kolena potisni navzven in se vzravnaj. Palica ostane tik ob nogah.
+KB Swing|Kettlebell swing|KB|zadnja stegna, spodnji del hrbta, kardio||3x15/60|Kettlebell zanihaj med nogami z gibom v bokih. Boke eksplozivno iztegni, da kettlebell priplava do višine prsi. Roki ne dvigujeta, hrbet je raven.
+Kickback s kablom (K)|Cable glute kickback|K|zadnja stegna||3x12-15/45|Manšeto pripni na gleženj in se drži za stojalo. Nogo potisni nazaj in stisni zadnjico. Križa ne usločuj.
+Kickback kleče (BW)|Donkey kick|BW|||3x15/15/30|Na vseh štirih dvigni pokrčeno nogo nazaj proti stropu. Zadrži in spusti. Hrbet miruje.
+Pull through (K)|Cable pull-through|K|zadnja stegna||3x12-15/60|S hrbtom proti nizkemu škripcu primi vrv med nogami. Boke potisni nazaj in se vzravnaj s stiskom zadnjice. Roki samo držita vrv.
+Žabji most (BW)|Frog pump|BW|odmikalke||3x20/45|Leže združi podplata, kolena padejo narazen. Boke dvigni s stiskom zadnjice. Gib je kratek in hiter, spuščanje nadzorovano.
+# Primikalke in odmikalke
+Primik kolka sede (M)|Seated hip adduction|M||247|3x12-15/60|Sedi vzravnano, blazini sta ob notranji strani kolen. Kolena stisni skupaj in se počasi vrni. Razpon nastavi brez bolečega raztega.
+Odmik kolka sede (M)|Seated hip abduction|M|zadnjica|158|3x15-20/60|Blazini sta ob zunanji strani kolen. Kolena potisni narazen in se počasi vrni. Ne pomagaj si z zamahom trupa.
+Primik kolka s kablom (K)|Cable hip adduction|K|||3x12-15/45|Manšeto pripni na bližnji gleženj. Nogo povleci pred stojno nogo in počasi vrni. Trup ostane pokonci.
+Odmik kolka s kablom (K)|Cable hip abduction|K|zadnjica||3x12-15/45|Manšeto pripni na oddaljeni gleženj. Nogo dvigni v stran in jo počasi vrni. Ne nagibaj trupa.
+Kopenhagenski plank (BW)|Copenhagen plank|BW|trup||3x20s/45|V stranskem planku zgornjo nogo opri na klop. Boke dvigni in zadrži. Lažje je, če se opreš na koleno.
+Hoja v stran (E)|Lateral band walk|E|zadnjica||3x15/15/45|Elastika je nad koleni ali ob gležnjih. V rahlem polčepu stopaj v stran. Elastika naj bo ves čas napeta, kolena ne padajo navznoter.
+Bočni izpadni korak (DB)|Lateral lunge|DB|sprednja stegna, zadnjica||3x8/8/60|Naredi širok korak v stran in sedi na to nogo. Druga noga ostane iztegnjena. Odrini se nazaj v začetni položaj.
+Kolena narazen (BW)|Clamshell|BW|zadnjica||3x15/15/30|Leži na boku s pokrčenimi koleni in skupaj postavljenimi petami. Zgornje koleno dvigni in počasi spusti. Medenica se ne odpira nazaj.
+# Meča
+Dvig na prste stoje (M)|Standing calf raise|M||192|4x10-15/60|Sprednji del stopala postavi na rob. Peto spusti do raztega in se dvigni čim višje. Na vrhu in na dnu se za trenutek ustavi.
+Dvig na prste sede (M)|Seated calf raise|M||190|4x12-20/60|Blazina je nad koleni, sprednji del stopal na robu. Peti spusti in ju dvigni. Pokrčena kolena poudarijo globljo mečno mišico.
+Dvig na prste na leg pressu (M)|Leg press calf raise|M|||3x12-20/60|Sprednji del stopal postavi na spodnji rob ploščadi. Potiskaj samo s stopali, kolena so skoraj iztegnjena. Varovali naprave pusti pripravljeni.
+Dvig na prste (SM)|Smith machine calf raise|SM|||4x10-15/60|Pod sprednji del stopal postavi kolut ali stopničko. Dvigni se na prste in počasi spusti. Kolena mirujejo.
+Dvig na prste na eni nogi (DB)|Single-leg calf raise|DB|||3x10-15/45|Stoj na robu stopnice z eno nogo in ročko v roki. Peto spusti in se dvigni. Z drugo roko lovi ravnotežje.
+Dvig prstov ob steni (BW)|Tibialis raise|BW|||3x15-20/45|S hrbtom se nasloni na steno, stopala so korak naprej. Prste dvigni proti golenim in počasi spusti. Vaja krepi sprednjo stran goleni.
+# Celo telo
+Clean and press (BB)|Clean and press|BB|noge, hrbet, ramena||4x4-6/150|Palico z iztegom bokov dvigni na ramena in jo nato potisni nad glavo. Vsak del giba izvedi nadzorovano. Tehniko se najprej nauči s prazno palico in trenerjem.
+Power clean (BB)|Power clean|BB|zadnjica, zadnja stegna, trapez||5x3/150|Palico dvigni od tal in v bokih eksplozivno iztegni telo. Ulovi jo na ramenih v polčepu. Tehniko se najprej nauči s trenerjem.
+Thruster (DB)|Dumbbell thruster|DB|sprednja stegna, ramena, triceps||3x10-12/90|Ročki drži na ramenih in naredi počep. Iz počepa ju v enem gibu potisni nad glavo. Pete ostanejo na tleh.
+Turški vstanek (KB)|Turkish get-up|KB|trup, ramena, zadnjica||3x2/2/90|Leže drži kettlebell iztegnjen nad ramo in postopoma vstani. Nato se po istih korakih vrni. Pogled je na uteži, začni brez nje.
+Man maker (DB)|Man maker|DB|prsi, hrbet, noge||3x6-8/90|Naredi skleco na ročkah, z vsako roko zaveslaj, vstani in potisni ročki nad glavo. Izberi lahko težo. Hrbet ostane raven.
+Burpee (BW)|Burpee|BW|prsi, noge, kardio||3x10/60|Iz počepa stopi ali skoči v oporo, spusti prsi do tal in se vrni. Na koncu poskoči. Lažja različica je brez sklece in skoka.
+Vojaški poskoki na mestu|Military burpee|BW|prsi, noge, kardio||3x10/60|Spusti se v oporo, se vrni v počep in poskoči na mestu. Pristani mehko na celem stopalu. Tempo prilagodi tako, da je hrbet ves čas raven.
+Snatch s kettlebellom (KB)|Kettlebell snatch|KB|zadnjica, ramena, hrbet||3x8/8/90|Kettlebell iz zamaha v enem gibu dvigni nad glavo. Roka se na vrhu mirno iztegne. Najprej dobro osvoji swing.
+Battle ropes (X)|Battle ropes|X|ramena, trup, kardio||5x30s/45|V polčepu drži konca vrvi in izmenično delaj valove. Trup je napet. Dihaj enakomerno in ohrani hiter ritem.
+# Kardio
+Air Bike|Air bike|X|celo telo||1x10 min/60|Sedež nastavi tako, da je koleno spodaj rahlo pokrčeno. Hkrati potiskaj pedala in ročaja. Hitreje ko voziš, večji je upor.
+SKI erg|Ski erg|X|hrbet, triceps, trup||1x10 min/60|Ročaja povleci navzdol z rokami, trupom in rahlim upogibom kolen. Vzravnaj se in ponovi. Moč naj izhaja iz trupa in ne samo iz rok.
+Veslaški ergometer|Rowing machine|X|hrbet, noge||1x10 min/60|Odrini se z nogami, nagni trup nazaj in šele nato povleci ročaj k rebrom. Vračaj v obratnem vrstnem redu. Hrbet ostane raven.
+Tek na stezi|Treadmill running|X|noge||1x20 min/60|Začni s hojo in hitrost postopoma povečuj. Teci sproščeno, s kratkimi koraki. Pripni varnostno vrvico.
+Hoja v klanec|Incline walking|X|zadnjica, meča||1x20 min/60|Nastavi naklon 5–12 % in hitrost, pri kateri se še lahko pogovarjaš. Za ročaje se ne drži. Primerna je po treningu za moč.
+Sobno kolo|Stationary bike|X|noge||1x20 min/60|Sedež nastavi v višino bokov, da je koleno spodaj rahlo pokrčeno. Upor izberi tako, da lahko tekoče poganjaš. Ramena so sproščena.
+Eliptični trenažer|Elliptical trainer|X|celo telo||1x20 min/60|Stopala ostanejo na pedalih, trup je vzravnan. Hkrati delaj z rokami in nogami. Obremenitev sklepov je majhna.
+Stopniščna naprava|Stair climber|X|zadnjica, meča||1x15 min/60|Stopaj s celim stopalom in vzravnanim trupom. Ročaja uporabljaj samo za ravnotežje. Začni počasi.
+Kolebnica|Jump rope|X|meča, ramena||5x60s/45|Vrti z zapestji, komolca sta ob telesu. Skači nizko in pristajaj mehko na sprednji del stopal. Ritem pospešuj postopoma.
+# Ogrevanje in gibljivost
+Mačka - grba|Cat-cow|BW|spodnji del hrbta||2x10/20|Na vseh štirih izmenično zaokroži in rahlo usloči hrbet. Gib poveži z dihanjem. Ne sili v skrajni položaj.
+Groiner (BW)|Groiner|BW|kolki||2x8/8/30|Iz visoke opore stopi z eno nogo ob dlan. Boke spusti in začuti razteg dimelj. Vrni se in zamenjaj nogo.
+Rotacije v počepu (BW)|Squat thoracic rotation|BW|zgornji del hrbta, kolki||2x8/8/30|V globokem počepu se z eno roko opri na tla. Drugo dvigni proti stropu in sukaj prsni koš. Pete ostanejo na tleh.
+Kroženje v bokih (E)|Banded hip circle|E|zadnjica||2x10/10/30|Elastika je okoli nog, stoj na eni nogi. Z drugo počasi delaj kroge v boku. Trup miruje.
+Razteg upogibalk kolka (BW)|Kneeling hip flexor stretch|BW|sprednja stegna||2x40s/15|Pokleci v izpadni korak in stisni zadnjico zadnje noge. Boke pomakni naprej do blagega raztega. Križa ne usločuj.
+Razteg zadnjih stegen (BW)|Hamstring stretch|BW|meča||2x40s/15|Peto položi na nizko oporo, koleno je skoraj iztegnjeno. Z ravnim hrbtom se nagni naprej v bokih. Zadrži brez poskakovanja.
+Razteg prsi ob okvirju (BW)|Doorway chest stretch|BW|ramena||2x40s/15|Podlaket nasloni na okvir v višini ramen. Trup počasi obrni stran do blagega raztega. Rama ostane spuščena.
+Golobji razteg (BW)|Pigeon stretch|BW|zadnjica||2x40s/15|Sprednjo nogo pokrči pred telo, zadnjo iztegni nazaj. Trup nagni naprej do raztega zadnjice. Če zaboli koleno, vajo naredi leže na hrbtu.
+Razteg meč ob steni (BW)|Wall calf stretch|BW|||2x40s/15|Dlani opri na steno, eno nogo iztegni nazaj s peto na tleh. Nagni se naprej do raztega. Ponovi še z rahlo pokrčenim kolenom.
+Položaj otroka (BW)|Child's pose|BW|hrbet, ramena||2x40s/15|Kleče sedi na pete in roki iztegni naprej po tleh. Sprosti hrbet in dihaj globoko. Kolena so lahko narazen.

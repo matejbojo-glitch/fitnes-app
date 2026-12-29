@@ -1,6 +1,6 @@
 # Moj trening: navodila za objavo
 
-**Stanje 29. 12. 2026:** 1. del je opravljen. V 2. delu so opravljeni koraki 2.1, 2.2, 2.4, 2.5 in 2.6. Ostanejo 2.3 (naslovi), 2.7 (račun), 2.8 (uvoz programa) in 2.9 (preverjanje).
+**Stanje 29. 12. 2026:** 1. in 2. del sta opravljena, aplikacija je objavljena in povezana s Supabase.
 
 Ukaze zaženi v PowerShellu v mapi projekta, enega za drugim.
 
@@ -159,3 +159,11 @@ Objava se zažene samodejno.
 | »Brez povezave z oblakom« | Preveri, ali je bil SQL zagnan (2.2) in ali projekt ni zaustavljen |
 
 Supabase brezplačni projekt po približno tednu nizke uporabe zaustavi. Prej pošlje opozorilo, projekt pa lahko v nadzorni plošči znova zaženeš.
+
+## Katalog vaj
+
+Zavihek **Vaje** vsebuje vaje po mišičnih skupinah s slovenskimi opisi. Izbrane vaje dodaš v obstoječ ali nov trening.
+
+- Vaje so v datotekah `catalog/*.txt`, ena na vrstico: `ime|angleško ime|oprema|pomožne mišice|številka videa|serije x ponovitve/počitek|opis`.
+- Po spremembi zaženi `node catalog/build.mjs`, ki sestavi `src/catalog.json`.
+- Videi se predvajajo s strani [wger.de](https://wger.de) in potrebujejo internetno povezavo. Avtor in licenca (CC BY-SA 4.0) sta izpisana pod vsakim videom, podatki o virih so v `catalog/videos.json`.

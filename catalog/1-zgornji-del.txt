@@ -1,0 +1,90 @@
+# Prsi
+Bench press (BB)|Barbell bench press|BB|triceps, ramena|81|4x6-8/120|Lezi na ravno klop, lopatici stisni skupaj in stopala trdno postavi na tla. Palico nadzorovano spusti na spodnji del prsi, nato jo potisni nad ramena. Komolca naj bosta približno 45–70° od trupa, zapestja nad komolci.
+Bench press (DB)|Dumbbell bench press|DB|triceps, ramena|197|3x8-10/90|Lezi na klop z ročkama nad prsmi. Spusti ju ob prsih, dokler ne začutiš raztega, in ju potisni navzgor. Lopatici ostaneta ves čas stisnjeni, ročk na vrhu ne udarjaj skupaj.
+Bench press (M)|Machine chest press|M|triceps, ramena|87|3x10-12/90|Sedež ali klop nastavi tako, da so ročaji v višini sredine prsi. Potisni stran od sebe do skoraj iztegnjenih komolcev in se počasi vrni. Hrbet in glava ostaneta na naslonu.
+Bench press (SM)|Smith machine bench press|SM|triceps, ramena||3x8-12/90|Klop postavi tako, da palica pride na spodnji del prsi. Odkleni palico, jo počasi spusti in potisni navzgor. Pred serijo nastavi varovali tik pod višino prsi.
+Bench press incline (BB)|Incline barbell bench press|BB|ramena, triceps|193|3x6-10/120|Naslon nastavi na 30–45°. Palico spusti na zgornji del prsi in jo potisni navpično navzgor. Zadnjica in lopatici ostanejo na klopi.
+Bench press incline (DB)|Incline dumbbell bench press|DB|ramena, triceps|200|3x8-10/90|Naslon nastavi na približno 30°. Ročki spusti ob zgornjem delu prsi in ju potisni nad ramena. Če čutiš predvsem ramena, naklon zmanjšaj.
+Bench press incline (M)|Incline machine press|M|ramena, triceps|162|3x10-12/90|Sedež nastavi tako, da so ročaji v višini zgornjega dela prsi. Potisni naprej in navzgor, nato se vrni do raztega prsi. Ramen ne dviguj proti ušesom.
+Bench press incline (SM)|Smith machine incline press|SM|ramena, triceps||3x8-12/90|Klop z naklonom 30° postavi tako, da palica pride na zgornji del prsi. Spusti jo počasi in jo potisni do skoraj iztegnjenih rok. Uporabi varovali.
+Bench press decline (BB)|Decline barbell bench press|BB|triceps, ramena||3x8-10/90|Na klopi z negativnim naklonom zatakni noge. Palico spusti na spodnji del prsi in jo potisni navzgor. Vajo delaj s partnerjem ali v stojalu z varovali.
+Potisk s prsi s kablom na klopi z naklonom (K)|Incline cable chest press|K|ramena, triceps|160|3x10-12/75|Klop z naklonom postavi med spodnja škripca. Ročaja potisni nad zgornji del prsi in ju nadzorovano spusti. Napetost ohrani tudi v spodnjem položaju.
+Potisk s prsi stoje s kablom (K)|Standing cable chest press|K|triceps, trup||3x10-12/75|Škripca nastavi v višino prsi in stopi v korak naprej. Ročaja potisni predse in se počasi vrni. Trup naj bo napet, da te utež ne vleče nazaj.
+Metuljček (DB)|Dumbbell fly|DB|ramena|85|3x10-12/75|Lezi na klop z ročkama nad prsmi in rahlo pokrčenimi komolci. Roki odpri v širokem loku do raztega in ju po isti poti vrni. Kot v komolcih naj bo ves čas enak.
+Metuljček na klopi z naklonom (DB)|Incline dumbbell fly|DB|ramena||3x10-12/75|Na klopi z naklonom 30° odpri roki v loku do raztega zgornjega dela prsi. Vrni ju, kot bi objemal drevo. Uporabi manjšo težo kot pri potisku.
+Metuljček na napravi (M)|Pec deck fly|M|ramena||3x12-15/60|Sedež nastavi tako, da so ročaji v višini prsi. Roki približaj pred prsmi, za trenutek stisni in se počasi vrni. Naprave ne potiskaj čez udoben razteg ramen.
+Metuljček sede s kablom (K)|Seated cable fly|K|ramena|88|3x12-15/60|Klop z naslonom postavi med škripca v višini prsi. Z rahlo pokrčenimi komolci približaj ročaja pred prsmi. Hrbet ostane na naslonu.
+Križni poteg od zgoraj (K)|High to low cable crossover|K|ramena|126|3x12-15/60|Škripca nastavi visoko in stopi korak naprej. Roki povleci navzdol pred boke in stisni prsi. Premik naj bo v ramenih, ne v komolcih.
+Križni poteg od spodaj (K)|Low to high cable fly|K|ramena|90|3x12-15/60|Škripca nastavi nizko. Roki v loku dvigni pred zgornji del prsi in počasi spusti. Trup miruje, komolca sta rahlo pokrčena.
+Metuljček s kablom na klopi z naklonom (K)|Incline cable fly|K|ramena|86|3x12-15/60|Klop z naklonom postavi med spodnja škripca. Ročaja v loku združi nad zgornjim delom prsi. Spuščaj počasi, saj kabel razteg še poudari.
+Sklece (BW)|Push-up|BW|triceps, ramena, trup||3x10-20/60|Dlani postavi malo širše od ramen, telo naj bo v ravni črti od glave do pet. Spusti se, dokler prsi niso tik nad tlemi, in se odrini. Boki ne smejo pasti ali štrleti navzgor.
+Sklece z dvignjenimi dlanmi (BW)|Incline push-up|BW|triceps, ramena||3x10-15/60|Dlani postavi na klop ali palico v stojalu. Telo naj bo ravno, prsi spusti proti opori. Višja kot je opora, lažja je vaja, zato je primerna za začetek.
+Sklece z dvignjenimi nogami (BW)|Decline push-up|BW|ramena, triceps||3x8-15/75|Stopala postavi na klop, dlani na tla. Spusti prsi proti tlom in se odrini. Napni trebuh, da se križ ne usloči.
+Sklece na trakovih (BW)|Suspended push-up|BW|triceps, trup||3x8-12/75|Primi ročaja trakov in se nagni naprej z ravnim telesom. Spusti se med ročaja in se odrini. Bolj ko je telo vodoravno, težja je vaja.
+Dip za prsi (BW)|Chest dip|BW|triceps, ramena|64|3x6-12/90|Opri se na bradljo in trup nagni naprej. Spusti se, dokler nadlakti nista približno vzporedni s tlemi, nato se odrini. Če te bolijo ramena, se spuščaj manj globoko.
+Pullover (DB)|Dumbbell pullover|DB|hrbet, triceps|99|3x10-12/75|Zgornji del hrbta nasloni prečno na klop in ročko drži z obema rokama nad prsmi. Spusti jo za glavo z rahlo pokrčenimi komolci, nato jo vrni nad prsi. Rebra naj ne silijo navzgor.
+Stisk ročk nad prsmi (DB)|Dumbbell squeeze press|DB|triceps||3x10-12/60|Ročki nad prsmi močno stisni eno ob drugo. Spusti ju do prsi in potisni navzgor, ne da bi popustil stisk. Uporabi zmerno težo.
+# Hrbet
+Zgibi s širokim prijemom (BW)|Pull-up|BW|biceps, trapez|244|3x5-10/120|Obesi se na drog s prijemom malo širše od ramen. Najprej spusti lopatici, nato prsi povleci proti drogu. Spusti se nadzorovano do iztegnjenih rok, brez guganja.
+Zgibi s podprijemom (BW)|Chin-up|BW|biceps||3x5-10/120|Drog primi z dlanmi proti sebi v širini ramen. Povleci se, dokler brada ni nad drogom, in se počasi spusti. Trebuh naj bo napet.
+Zgibi s pomočjo naprave (M)|Assisted pull-up machine|M|biceps||3x8-10/90|Nastavi pomoč in poklekni ali stopi na ploščad. Povleci prsi proti drogu in se počasi spusti. Več nastavljene teže pomeni več pomoči.
+Zgibi z elastiko (E)|Band-assisted pull-up|E|biceps||3x6-10/90|Elastiko pripni na drog in vanjo postavi koleno ali stopalo. Povleci se navzgor in se počasi spusti. Ko zmoreš 10 čistih ponovitev, vzemi tanjšo elastiko.
+Lat pulldown širok prijem (K)|Wide-grip lat pulldown|K|biceps, trapez|104|3x8-12/90|Kolena pritrdi pod blazino in primi drog širše od ramen. Povleci ga proti zgornjemu delu prsi, komolca vodi navzdol. Ne vleci za glavo in ne nihaj s trupom.
+Lat pulldown ozek prijem (K)|Close-grip lat pulldown|K|biceps||3x10-12/90|Uporabi ozek ročaj z dlanmi obrnjenimi ena proti drugi. Povleci ga proti prsnici in stisni lopatici. Vračaj počasi do polnega raztega.
+Lat pulldown podprijem (K)|Underhand lat pulldown|K|biceps||3x10-12/90|Drog primi z dlanmi proti sebi v širini ramen. Povleci ga k zgornjemu delu prsi, komolca ostaneta ob telesu. Trup je le rahlo nagnjen nazaj.
+Lat pulldown na napravi (M)|Plate-loaded lat pulldown|M|biceps|101|3x8-12/90|Sedež nastavi tako, da so stegna trdno pod blazino. Ročaja povleci navzdol ob telo in ju počasi vrni. Začni gib s spustom lopatic.
+Lat pulldown z eno roko (K)|Single-arm lat pulldown|K|biceps||3x10-12/60|Pokleci ali sedi pod visok škripec in ročaj primi z eno roko. Komolec povleci proti boku. Trupa ne nagibaj v stran.
+Poteg z iztegnjenimi rokami (K)|Straight-arm pulldown|K|triceps, trup|107|3x12-15/60|Stopi pred visok škripec in se rahlo nagni naprej. Drog z iztegnjenimi rokami povleci k stegnom. Kot v komolcih se ne spreminja, delaj s širokimi hrbtnimi mišicami.
+Poteg od zgoraj na klopi z naklonom (K)|Incline bench cable pulldown|K|biceps|165|3x10-12/75|Sedi na klop z naklonom pred visokim škripcem. Ročaj povleci proti telesu in stisni lopatici. Naslon preprečuje pomoč s trupom.
+Veslanje v predklonu (BB)|Bent-over barbell row|BB|biceps, spodnji del hrbta|94|4x6-10/120|Predkloni se v bokih z ravnim hrbtom, palica visi pod rameni. Povleci jo proti popku in počasi spusti. Trup naj miruje, križa ne zaokroži.
+Veslanje v predklonu (DB)|Two-arm dumbbell row|DB|biceps, spodnji del hrbta|98|3x8-12/90|Predkloni se z ravnim hrbtom in ročki povleci ob boke. Na vrhu stisni lopatici, nato počasi spusti. Vrat naj bo podaljšek hrbta.
+Veslanje z eno roko (DB)|One-arm dumbbell row|DB|biceps|96|3x8-12/75|Z eno roko se opri na klop ali stojalo. Ročko povleci proti boku in jo spusti do polnega raztega. Ramen in trupa ne zasukaj.
+Pendlay veslanje (BB)|Pendlay row|BB|biceps, spodnji del hrbta|163|4x5-8/120|Trup naj bo skoraj vzporeden s tlemi, palica pred vsako ponovitvijo miruje na tleh. Eksplozivno jo povleci proti spodnjemu delu prsi in vrni na tla. Hrbet ostane raven.
+Veslanje T-drog (BB)|T-bar row|BB|biceps, trapez||3x8-10/90|Stopi čez drog, predkloni se z ravnim hrbtom in primi ročaj. Povleci ga proti trebuhu in stisni lopatici. Uteži ne spuščaj sunkovito.
+Meadows veslanje (BB)|Meadows row|BB|biceps, zadnja rama|91|3x8-12/75|Postavi se ob konec palice, vpete v kotu, in se opri na koleno. Konec palice povleci ob bok s komolcem rahlo navzven. Trup miruje.
+Veslanje v opori (DB)|Chest-supported dumbbell row|DB|biceps, zadnja rama||3x10-12/90|S prsmi lezi na klop z naklonom 30–45°. Ročki povleci proti bokom in stisni lopatici. Prsi ostanejo na klopi, zato križ počiva.
+Veslanje sede (K)|Seated cable row|K|biceps, trapez|105|3x10-12/90|Sedi vzravnano z rahlo pokrčenimi koleni. Ročaj povleci proti popku in stisni lopatici, nato roki iztegni. Trup naj se ne ziblje.
+Veslanje sede z ozkim ročajem (K)|V-grip cable row|K|biceps|166|3x10-12/90|Ozek ročaj povleci k spodnjemu delu trebuha, komolca naj drsita ob telesu. Vrni se do raztega med lopaticama. Prsi ostanejo odprte.
+Veslanje na napravi (M)|Machine row|M|biceps, trapez|125|3x10-12/90|Prsi nasloni na blazino in primi ročaja. Povleci ju nazaj, stisni lopatici in se počasi vrni. Prsi ne odmikaj od blazine.
+Veslanje z eno roko na napravi (M)|Iso-lateral machine row|M|biceps|100|3x10-12/75|Prsi nasloni na blazino in vleci z vsako roko posebej. Komolec vodi ob telesu nazaj. Začni s šibkejšo stranjo.
+Veslanje z eno roko s kablom (K)|Single-arm cable row|K|biceps, trup||3x10-12/60|Primi ročaj nizkega škripca in stoj ali sedi vzravnano. Komolec povleci ob bok in se počasi vrni. Trup ostane obrnjen naprej.
+Veslanje inverted (SM)|Inverted row|BW|biceps, trup||3x8-12/90|Palico nastavi v višino pasu, se obesi podnjo in telo drži ravno. Prsi povleci do palice in se počasi spusti. Lažje je s pokrčenimi koleni ali višjo palico.
+Veslanje na trakovih (BW)|Suspended row|BW|biceps, trup||3x10-15/75|Primi ročaja, se nagni nazaj in telo drži ravno. Povleci prsi k ročajem in stisni lopatici. Težavnost spreminjaš s položajem stopal.
+Renegade veslanje (DB)|Renegade row|DB|trup, biceps||3x8/8/75|V opori za sklece se drži za ročki, stopala so široko. Izmenično vleci ročki k boku. Boki naj ostanejo vzporedni s tlemi.
+Aktivno visenje (BW)|Active hang|BW|podlakti, ramena||3x30s/60|Obesi se na drog z iztegnjenimi rokami. Lopatici rahlo potegni navzdol in zadrži. Ramena ne smejo zlesti k ušesom.
+# Trapez
+Skomigi (BB)|Barbell shrug|BB|podlakti||3x10-12/75|Palico drži pred stegni. Ramena dvigni naravnost proti ušesom, zadrži trenutek in počasi spusti. Z rameni ne kroži.
+Skomigi (DB)|Dumbbell shrug|DB|podlakti|129|3x12-15/60|Ročki drži ob telesu. Ramena dvigni naravnost navzgor in jih počasi spusti. Komolca ostaneta iztegnjena.
+Skomigi (SM)|Smith machine shrug|SM|podlakti|241|3x10-12/75|Palico nastavi v višino stegen. Ramena dvigni, zadrži in počasi spusti. Vodena palica olajša nadzor pri večji teži.
+Poteg k bradi (BB)|Upright row|BB|ramena, biceps|127|3x10-12/75|Palico primi vsaj v širini ramen in jo ob telesu povleci do spodnjega dela prsi. Komolca vodita gib. Če te v ramenih ščiplje, vajo zamenjaj z odročenjem.
+Poteg k bradi (K)|Cable upright row|K|ramena, biceps||3x12-15/60|Stopi k nizkemu škripcu in primi drog v širini ramen. Povleci ga ob telesu do spodnjega dela prsi. Komolcev ne dviguj nad ramena.
+Farmerjev sprehod (DB)|Farmer's walk|DB|podlakti, trup, noge||3x40s/90|Dvigni težki ročki z ravnim hrbtom in hodi s kratkimi koraki. Ramena drži nazaj in navzdol, trup vzravnan. Ročki odloži z upogibom v kolenih in bokih.
+# Ramena
+Potisk nad glavo stoje (BB)|Overhead press|BB|triceps, trup|118|4x5-8/120|Palica je na zgornjem delu prsi, prijem malo širši od ramen. Stisni zadnjico in trebuh ter potisni nad glavo. Križa ne usločuj, glavo na koncu pomakni pod palico.
+Potisk nad glavo sede (BB)|Seated barbell shoulder press|BB|triceps|120|3x6-10/120|Sedi z oporo za hrbet. Palico spusti do višine brade in potisni nad glavo. Hrbet ostane na naslonu, podlakti navpični.
+Potisk nad glavo sede (DB)|Seated dumbbell shoulder press|DB|triceps|111|3x8-10/90|Ročki drži v višini ušes, komolca rahlo pred telesom. Potisni ju nad glavo in počasi spusti. Hrbet tišči v naslon.
+Potisk nad glavo stoje (DB)|Standing dumbbell press|DB|triceps, trup||3x8-10/90|Stoj v širini bokov z ročkama v višini ramen. Potisni ju nad glavo z napetim trebuhom in zadnjico. Ne pomagaj si z nogami.
+Potisk nad glavo na napravi (M)|Machine shoulder press|M|triceps|115|3x10-12/90|Sedež nastavi tako, da so ročaji v višini ramen. Potisni navzgor in se počasi vrni. Glava in hrbet ostaneta na naslonu.
+Potisk nad glavo (SM)|Smith machine shoulder press|SM|triceps||3x8-12/90|Klop postavi tako, da palica teče tik pred obrazom. Spusti jo do brade in potisni navzgor. Nastavi varovali.
+Arnold potisk (DB)|Arnold press|DB|triceps||3x8-12/90|Začni z ročkama pred obrazom in dlanmi proti sebi. Med potiskom roki zasukaj, da so dlani na vrhu obrnjene naprej. Vračaj po isti poti.
+Push press (BB)|Push press|BB|triceps, noge||4x4-6/120|Palica je na sprednjem delu ramen. Na kratko pokrči kolena, se odrini z nogami in palico potisni nad glavo. Pristanek palice na ramenih ublaži s koleni.
+Landmine potisk (BB)|Landmine press|BB|prsi, triceps, trup||3x8-10/75|Konec v kotu vpete palice drži pred ramo. Potisni ga naprej in navzgor z eno roko. Vaja je prijaznejša do ramen kot potisk naravnost nad glavo.
+Potisk s kettlebellom nad glavo (KB)|Kettlebell overhead press|KB|triceps, trup||3x6-10/75|Kettlebell drži ob rami, zapestje naj bo ravno. Potisni ga nad glavo ob ušesu in počasi vrni. Telesa ne nagibaj v stran.
+Sklece v obrnjenem V (BW)|Pike push-up|BW|triceps||3x6-12/75|Boke dvigni visoko, telo naredi obliko obrnjenega V. Glavo spusti med dlani in se odrini. Čim višje so stopala, tem težja je vaja.
+Lateral dvig (DB)|Dumbbell lateral raise|DB|trapez|184|3x12-15/60|Ročki drži ob telesu z rahlo pokrčenimi komolci. Dvigni ju v stran do višine ramen in počasi spusti. Ne zamahuj, komolec naj vodi gib.
+Lateral dvig z eno roko (K)|Single-arm cable lateral raise|K|trapez|183|3x12-15/45|Stoj bočno ob nizkem škripcu in primi ročaj z oddaljeno roko. Dvigni jo v stran do višine ramen. Kabel ohranja napetost skozi cel gib.
+Lateral dvig na napravi (M)|Machine lateral raise|M|trapez|123|3x12-15/60|Sedež nastavi tako, da je vrtišče naprave v višini ramen. Komolca potisni v stran do višine ramen in ju počasi spusti. Ramen ne dviguj k ušesom.
+Predročenje (DB)|Dumbbell front raise|DB|prsi|121|3x10-12/60|Ročki dvigni predse do višine ramen in ju počasi spusti. Trup miruje. Če že veliko potiskaš, je sprednja rama običajno dovolj obremenjena.
+Predročenje (K)|Cable front raise|K|prsi|122|3x12-15/60|Stoj s hrbtom ali bokom proti nizkemu škripcu. Roko dvigni predse do višine ramen. Komolec je rahlo pokrčen, trup se ne ziblje.
+Odročenje v predklonu (DB)|Bent-over rear delt raise|DB|trapez, hrbet|178|3x12-15/60|Sedi ali stoj v predklonu z ravnim hrbtom. Ročki dvigni v stran v širokem loku. Misli na komolce in ne stiskaj pretirano lopatic.
+Reverse fly na napravi (M)|Reverse pec deck|M|trapez, hrbet|124|3x12-15/60|Sedi s prsmi proti naslonu, ročaja sta v višini ramen. Roki odpri nazaj v loku in ju počasi vrni. Prsi ostanejo na naslonu.
+Reverse fly (K)|Cable rear delt fly|K|trapez, hrbet||3x12-15/60|Škripca nastavi v višino ramen in kabla prekrižaj. Roki odpri v stran z rahlo pokrčenimi komolci. Vračaj počasi.
+Face Pull (K)|Cable face pull|K|trapez, rotatorji|251|3x12-15/60|Vrv nastavi v višino obraza. Povleci jo proti čelu, komolca sta visoko, dlani na koncu zasukaj nazaj. Uporabi lahko težo in čist gib.
+Face Pull (E)|Band face pull|E|trapez, rotatorji||3x15-20/45|Elastiko pritrdi v višini obraza. Povleci jo proti čelu in razpri roki. Primerna je tudi za ogrevanje.
+BPA (E)|Band pull-apart|E|trapez, hrbet||3x15-20/45|Elastiko drži predse v višini ramen z iztegnjenimi rokami. Raztegni jo, da se dotakne prsi, in se počasi vrni. Ramena ostanejo spuščena.
+Zunanja rotacija (K)|Cable external rotation|K|rotatorji||3x12-15/45|Komolec drži ob telesu pod kotom 90°. Podlaket zasukaj navzven in jo počasi vrni. Uporabi majhno težo, gib naj ne boli.
+Zunanja rotacija (E)|Band external rotation|E|rotatorji||3x15/45|Elastiko drži pred seboj, komolec je ob telesu pod kotom 90°. Podlaket zasukaj navzven in jo počasi vrni. Zvita brisača med komolcem in telesom pomaga ohraniti položaj.
+Notranja rotacija (K)|Cable internal rotation|K|prsi, rotatorji||3x12-15/45|Stoj bočno ob škripcu s komolcem ob telesu. Podlaket povleci proti trebuhu in počasi vrni. Ramo drži nazaj.
+Y dvig na klopi (DB)|Incline Y raise|DB|trapez||3x10-12/60|S prsmi lezi na klop z naklonom. Roki dvigni naprej in navzven v obliko črke Y, palca kažeta navzgor. Dovolj sta že zelo lahki ročki.
+Dislokacije ramena (E)|Band shoulder dislocate|E|prsi||2x10-15/30|Elastiko primi široko pred telesom. Z iztegnjenimi rokami jo nesi čez glavo za hrbet in nazaj. Prijem naj bo tako širok, da gib ne boli.
+Dislokacije ramena, kroženje (E)|Band shoulder circle|E|prsi||2x8/8/30|Elastiko primi široko pred telesom. Čez glavo jo najprej prenesi z eno roko, nato z drugo, da nastane krog. Ponovitve naredi v obe smeri in brez bolečine.

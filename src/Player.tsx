@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Rec, SetLog, Workout } from './types'
 import { fmtSec, lastSet, num, show, steps } from './logic'
 import { activeKey, put } from './store'
-import { Icon } from './ui'
+import { About, find } from './Catalog'
+import { Icon, Sheet } from './ui'
 
 export type Active = { w: Workout; i: number; start: number; sets: (SetLog & { step: number })[]; phase: 'work' | 'rest'; until: number | null }
 export const loadActive = (): Active | null => { try { return JSON.parse(localStorage.getItem(activeKey()) ?? 'null') } catch { return null } }
@@ -27,7 +28,7 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
   const saved = a.sets.find(x => x.step === a.i)
   const prev = useMemo(() => saved ?? [...a.sets].reverse().find(x => x.ex === s.ex.name && x.kg != null) ?? lastSet(recs, s.ex.name, s.set), [a.i])
   const [kg, setKg] = useState(''), [reps, setReps] = useState('')
-  const finished = useRef(false)
+  const finished = useRef(false), [help, setHelp] = useState(false), item = find(s.ex.name)
 
   useEffect(() => { if (!finished.current) saveActive(a) }, [a])
   useEffect(() => {
@@ -84,6 +85,7 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
         <button className="cta" onClick={next}>Preskoči počitek</button></main>
         : <main className="center">{s.group && <span className="tag">{s.group}</span>}<h1>{s.ex.name}</h1>
           <p className="muted">{s.ex.sec ? 'Krog' : 'Serija'} {s.set} od {s.total}</p>
+          {item && <button className="link" onClick={() => setHelp(true)}>Kako se izvaja</button>}
           {s.ex.sec ? <><div className="timer tnum" role="timer">{fmtSec(a.until ? left : s.ex.sec)}</div>
             {a.until ? <button className="cta" onClick={() => complete({ ex: s.ex.name, set: s.set, kg: null, reps: null, sec: Math.max(0, s.ex.sec! - left) })}>Končaj prej</button>
               : <button className="cta" onClick={() => { setNow(Date.now()); setA({ ...a, until: Date.now() + s.ex.sec! * 1000 }) }}>Začni {s.ex.sec} s</button>}</>
@@ -93,6 +95,7 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
               <p className="muted small">{prev && !saved ? `Nazadnje: ${prev.kg != null ? show(prev.kg) + ' kg × ' : ''}${prev.reps ?? '–'}` : 'Polji lahko pustiš prazni.'}</p>
               <button className="cta" disabled={badKg || badReps} onClick={() => complete({ ex: s.ex.name, set: s.set, kg: num(kg), reps: num(reps) })}>Serija opravljena</button></>}
         </main>}
+    {help && item && <Sheet title={item.name} onClose={() => setHelp(false)}><About key={item.name} x={item} /></Sheet>}
     <footer className="pfoot"><button disabled={a.i === 0} onClick={() => go(a.i - 1)}><Icon n="prev" s={18} />Nazaj</button>
       <button onClick={cancel}>Zavrzi</button>
       {done ? <span /> : <button onClick={() => go(list.length)}>Zaključi</button>}
