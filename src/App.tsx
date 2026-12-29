@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Program, Rec, Section, Workout } from './types'
 import { dayKey, fmtDay, groupLabel, groups, isProgram, isRec, nEx, nextWorkout, parseDay, sessions, show, target, volume } from './logic'
-import { exportAll, live, openUser, put, putAll, remove, supabase, sync, useStore } from './store'
+import { exportAll, live, localRecs, moveLocal, openUser, put, putAll, remove, supabase, sync, useStore } from './store'
 import { Icon, Line, Sheet } from './ui'
 import { Auth } from './Auth'
 import { begin, loadActive, Player, saveActive, type Active } from './Player'
@@ -33,6 +33,7 @@ function Main() {
   const [tab, setTab] = useState<Tab>('home'), [day, setDay] = useState(dayKey())
   const [open, setOpen] = useState<string>(), [modal, setModal] = useState<Modal>()
   const [active, setActive] = useState<Active | null>(loadActive), [playing, setPlaying] = useState(false)
+  const [old, setOld] = useState(() => localRecs().length)
   const [msg, setMsg] = useState(''), [all, setAll] = useState(false)
   useEffect(() => { if (msg) { const t = setTimeout(() => setMsg(''), 3500); return () => clearTimeout(t) } }, [msg])
   useEffect(() => { void scrollTo(0, 0) }, [tab, open])
@@ -76,6 +77,9 @@ function Main() {
       : <><header className="top"><b>Moj trening</b><button className="icon" aria-label="Profil" onClick={() => setModal({ t: 'profile' })}><Icon n="user" /></button></header>
         <main className="page">
           {active && <button className="resume" onClick={() => setPlaying(true)}><span><small>Trening v teku</small><b>{active.w.title}</b></span>Nadaljuj</button>}
+          {old > 0 && <div className="card move"><b>Na tej napravi so podatki izpred prijave</b><p className="muted">Zapisov: {old}. Prenesi jih, če so tvoji.</p>
+            <button className="cta" onClick={() => { if (moveLocal()) { setOld(0); setMsg('Podatki so v tvojem računu.') } else setMsg('Prenos ni uspel. Podatki so še na napravi.') }}>Prenesi v moj račun</button>
+            <button className="link wide" onClick={() => setOld(0)}>Ne zdaj</button></div>}
           {tab === 'home' && <><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{dayView(day)}
             {!program ? missing : day === dayKey() && (() => { const n = nextWorkout(program, recs); return n && <><h2>Naslednji v programu</h2><Row w={n} onClick={() => setOpen(n.id)} /></> })()}
             <Progress recs={recs} onLog={k => setModal({ t: 'log', k })} /></>}

@@ -10,7 +10,7 @@ create table if not exists public.records (
   primary key (user_id, id)
 );
 alter table public.records enable row level security;
-revoke all on public.records from anon;
+revoke all on public.records from anon, authenticated;
 grant select, insert, update, delete on public.records to authenticated;
 
 -- Vsak uporabnik bere in spreminja samo svoje zapise.

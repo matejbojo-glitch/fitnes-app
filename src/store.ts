@@ -87,3 +87,20 @@ export async function sync(): Promise<void> {
 }
 window.addEventListener('online', () => void sync())
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void sync() })
+
+const LOCAL = 'trening:local'
+/** Zapisi, shranjeni na napravi, preden je bila vklopljena prijava. */
+export function localRecs(): Rec[] {
+  if (user === 'local') return []
+  try { return live(JSON.parse(localStorage.getItem(LOCAL) ?? '{}').recs ?? []) } catch { return [] }
+}
+/** Prenese jih v prijavljeni račun; izvirnik ostane shranjen pod drugim imenom. */
+export function moveLocal() {
+  const have = new Map(state.recs.map(r => [r.id, r]))
+  putAll(localRecs().filter(r => !have.has(r.id) || Date.parse(r.updated_at) > Date.parse(have.get(r.id)!.updated_at)))
+  const saved = JSON.parse(localStorage.getItem(name()) ?? '{}').recs?.length
+  if (saved !== state.recs.length) return false
+  localStorage.setItem(LOCAL + ':preneseno', localStorage.getItem(LOCAL)!)
+  localStorage.removeItem(LOCAL)
+  return true
+}

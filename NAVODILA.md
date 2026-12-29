@@ -1,6 +1,6 @@
 # Moj trening: navodila za objavo
 
-Najprej uredi GitHub, nato Supabase. Po 1. delu aplikacija že deluje na spletu, vendar shranjuje samo na posamezno napravo. Po 2. delu so podatki v oblaku.
+**Stanje 29. 12. 2026:** 1. del je opravljen. V 2. delu so opravljeni koraki 2.1, 2.2, 2.4, 2.5 in 2.6. Ostanejo 2.3 (naslovi), 2.7 (račun), 2.8 (uvoz programa) in 2.9 (preverjanje).
 
 Ukaze zaženi v PowerShellu v mapi projekta, enega za drugim.
 
@@ -124,7 +124,7 @@ Vpiši isti vrednosti, shrani in ponovno zaženi `npm run dev`.
 Ko imajo račun vsi, ki ga potrebujejo, pod **Authentication > Sign In / Providers** izklopi **Allow new users to sign up**.
 
 ### 2.8 Uvozi program
-Na zavihku **Program** izberi **Uvozi datoteko** in datoteko `private/program.json`. Program se shrani v tvoj račun, zato ga na drugih napravah ne uvažaš znova. Če imaš varnostno kopijo, uvozi njo.
+Na zavihku **Program** izberi **Uvozi datoteko** in datoteko `private/program.json`. Program se shrani v tvoj račun, zato ga na drugih napravah ne uvažaš znova. Če imaš varnostno kopijo, uvozi njo. Podatke, ki so na isti napravi nastali pred prijavo, aplikacija sama ponudi za prenos v račun.
 
 ### 2.9 Preveri
 1. Vpiši testno količino vode. V **Profilu** mora pisati »Shranjeno v oblak«.
