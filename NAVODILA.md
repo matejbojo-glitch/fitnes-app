@@ -167,3 +167,29 @@ Zavihek **Vaje** vsebuje vaje po mišičnih skupinah s slovenskimi opisi. Izbran
 - Vaje so v datotekah `catalog/*.txt`, ena na vrstico: `ime|angleško ime|oprema|pomožne mišice|številka videa|serije x ponovitve/počitek|opis`.
 - Po spremembi zaženi `node catalog/build.mjs`, ki sestavi `src/catalog.json`.
 - Videi se predvajajo s strani [wger.de](https://wger.de) in potrebujejo internetno povezavo. Avtor in licenca (CC BY-SA 4.0) sta izpisana pod vsakim videom, podatki o virih so v `catalog/videos.json`.
+
+## Športna ura (Android)
+
+Podatke ure prenaša aplikacija za Android prek Health Connecta. Preneseni podatki se shranijo v tvoj račun in so vidni tudi v spletni različici.
+
+### Namestitev
+1. Na telefonu odpri https://github.com/matejbojo-glitch/fitnes-app/releases/latest in prenesi `moj-trening.apk`.
+2. Odpri datoteko. Android opozori, da aplikacija ni iz Trgovine Play; dovoli namestitev iz brskalnika.
+3. Prijavi se z istim računom kot na spletu. Staro bližnjico spletne aplikacije lahko odstraniš z začetnega zaslona.
+
+Potrebuješ Android 9 ali novejši, za Garmin pa Android 14. Na nekaterih starejših telefonih moraš najprej namestiti Health Connect iz Trgovine Play.
+
+### Povezava
+1. **Garmin Connect:** v nastavitvah poišči **Povezane aplikacije > Health Connect** in dovoli vse vrste podatkov. Druge ure povežeš v njihovi aplikaciji.
+2. **Moj trening:** Profil > **Športna ura** > **Poveži s Health Connectom** in dovoli vse, tudi pretekle podatke.
+3. Po treningu počakaj, da se ura uskladi s svojo aplikacijo, nato odpri Moj trening. Prenos se zažene ob odprtju, ročno pa z gumbom **Prenesi zdaj**.
+
+### Kaj se prenese
+- Treningi, utrip, kalorije, razdalja, koraki, spanec s fazami, teža in telesna maščoba.
+- Če jih ura pošlje v Health Connect, tudi HRV, kisik v krvi, dihanje in VO2 max. Garmin jih po dostopnih podatkih ne pošilja, prav tako ne Body Battery, stresa, obremenitve treninga in poti GPS.
+- Trening z ure, ki se vsaj polovico časa prekriva s treningom v aplikaciji, se mu pripiše in nima ločenega vnosa.
+
+### Nova različica
+Ob spremembi kode GitHub sam preizkusi in objavi novo različico. Aplikacija to pokaže na začetnem zaslonu; prenesi jo in namesti čez staro.
+
+**Podpisni ključ:** datoteki `private/trening.p12` in `private/trening-geslo.txt` varno shrani še drugam in ju nikoli ne objavi. Brez njiju novih različic ni mogoče namestiti čez staro.

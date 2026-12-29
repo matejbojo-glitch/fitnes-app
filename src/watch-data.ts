@@ -1,11 +1,12 @@
 import type { Kind, Rec } from './types'
-import { dayKey } from './logic'
+import { dayKey, parseDay } from './logic'
 
 export type RawWorkout = { workoutType: string; startDate: string; endDate: string; totalEnergyBurned?: number; totalDistance?: number; sourceName?: string; hrAvg?: number; hrMax?: number }
 export type RawSleep = { value: number; startDate: string; endDate: string; sourceId?: string; sourceName?: string; stages?: { stage: string; durationMinutes: number }[] }
 export type RawPoint = { value: number; startDate: string }
+export type RawSpan = { value: number; startDate: string; endDate: string; sourceId?: string }
 export type RawDay = { startDate: string; value: number; values: Partial<Record<'sum' | 'average' | 'min' | 'max', number>> }
-export type Raw = { workouts: RawWorkout[]; sleep: RawSleep[]; days: Partial<Record<'steps' | 'distance' | 'calories' | 'heartRate' | 'restingHeartRate', RawDay[]>>; points: Partial<Record<'weight' | 'bodyFat' | 'heartRateVariability' | 'oxygenSaturation' | 'vo2Max' | 'respiratoryRate' | 'flightsClimbed', RawPoint[]>> }
+export type Raw = { workouts: RawWorkout[]; sleep: RawSleep[]; days: Partial<Record<'steps' | 'distance' | 'calories' | 'heartRate' | 'restingHeartRate', RawDay[]>>; points: Partial<Record<'weight' | 'bodyFat' | 'heartRateVariability' | 'oxygenSaturation' | 'vo2Max' | 'respiratoryRate' | 'flightsClimbed', RawPoint[]>>; spans: Partial<Record<'steps' | 'distance' | 'calories' | 'totalCalories', RawSpan[]>> }
 export type Draft = { id: string; kind: Kind; date: string; data: any }
 /** Trening z ure. Časi so v milisekundah, razdalja v km. */
 export type WatchData = { type: string; start: number; end: number; min: number; km?: number; kcal?: number; hrAvg?: number; hrMax?: number; source?: string }
@@ -24,11 +25,29 @@ const clean = (o: any) => Object.fromEntries(Object.entries(o).filter(([, v]) =>
 const overlap = (a: { start: number; end: number }, b: { start: number; end: number }) =>
   Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start)) / Math.max(1, Math.min(a.end - a.start, b.end - b.start))
 
+/**
+ * Vsota zapisov v obdobju. Znotraj vira se isti čas šteje enkrat, med viri velja največja vsota (telefon in ura se ne seštejeta).
+ * Seštevki Health Connecta izpustijo aplikacije, ki niso na uporabnikovem prednostnem seznamu, zato jih ne uporabimo samih.
+ */
+export function total(l: RawSpan[] | undefined, from: number, to: number) {
+  const by = new Map<string, { s: number; e: number; v: number }[]>()
+  l?.forEach(x => { const s = ms(x.startDate), e = Math.max(ms(x.endDate), s + 1); if (e > from && s < to) { const k = x.sourceId ?? '', a = by.get(k); a ? a.push({ s, e, v: x.value }) : by.set(k, [{ s, e, v: x.value }]) } })
+  let best = 0
+  for (const a of by.values()) {
+    let sum = 0, seen = from
+    for (const { s, e, v } of a.sort((p, q) => p.s - q.s || p.e - q.e)) { const b = Math.max(s, seen), c = Math.min(e, to); if (c > b) { sum += v * (c - b) / (e - s); seen = c } }
+    best = Math.max(best, sum)
+  }
+  return best
+}
+
 /** Podatke Health Connecta pretvori v zapise aplikacije. `from` je prvi dan, ki je prebran v celoti. */
 export function build(raw: Raw, from: string): Draft[] {
   const out: Draft[] = []
   // Isti trening lahko pošljeta dve aplikaciji (npr. Garmin in Strava): ostane tisti z več podatki.
-  const all = raw.workouts.map(w => ({ start: ms(w.startDate), end: ms(w.endDate), w })).filter(x => x.end > x.start)
+  // Kalorije vtičnika so lahko le ocena iz bazalne presnove, zato veljajo samo zapisane.
+  const all = raw.workouts.map(w => { const start = ms(w.startDate), end = ms(w.endDate); return { start, end, w: { ...w,
+    totalEnergyBurned: total(raw.spans.calories, start, end) || total(raw.spans.totalCalories, start, end), totalDistance: Math.max(w.totalDistance ?? 0, total(raw.spans.distance, start, end)) } } }).filter(x => x.end > x.start)
     .sort((a, b) => score(b.w) - score(a.w) || a.start - b.start)
   const kept: typeof all = []
   for (const x of all) if (!kept.some(k => overlap(k, x) >= .5)) kept.push(x)
@@ -58,6 +77,12 @@ export function build(raw: Raw, from: string): Draft[] {
   each(raw.days.steps, (o, x) => { o.steps = r(x.values.sum) })
   each(raw.days.distance, (o, x) => { o.km = r((x.values.sum ?? 0) / 1000, 2) })
   each(raw.days.calories, (o, x) => { o.kcal = r(x.values.sum) })
+  const dates = new Set((['steps', 'distance', 'calories'] as const).flatMap(k => (raw.spans[k] ?? []).flatMap(x => [dayKey(new Date(x.startDate)), dayKey(new Date(ms(x.endDate) - 1))])).filter(d => d >= from))
+  for (const d of dates) {
+    const a = parseDay(d); a.setHours(0, 0, 0, 0); const b = new Date(a); b.setDate(b.getDate() + 1)
+    const o = day(d), t = (k: 'steps' | 'distance' | 'calories') => total(raw.spans[k], +a, +b)
+    o.steps = Math.max(o.steps ?? 0, r(t('steps'))!) || undefined; o.km = Math.max(o.km ?? 0, r(t('distance') / 1000, 2)!) || undefined; o.kcal = Math.max(o.kcal ?? 0, r(t('calories'))!) || undefined
+  }
   each(raw.days.heartRate, (o, x) => { o.hrAvg = r(x.values.average); o.hrMin = r(x.values.min); o.hrMax = r(x.values.max) })
   each(raw.days.restingHeartRate, (o, x) => { o.rhr = r(x.values.average) })
   const group = (l: RawPoint[] | undefined) => { const m = new Map<string, RawPoint[]>(); l?.forEach(x => { const d = dayKey(new Date(x.startDate)); if (d >= from) m.set(d, [...(m.get(d) ?? []), x]) }); return m }

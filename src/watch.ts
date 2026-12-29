@@ -40,10 +40,17 @@ async function read(s: Saved) {
   const endDate = new Date().toISOString(), startDate = d0.toISOString()
   // Manjkajoče dovoljenje ene vrste podatkov ne ustavi drugih; prava napaka pri branju pa ustavi prenos.
   const agg = async (dataType: HealthDataType, aggregation: any) => ok.has(dataType) ? (await Health.queryAggregated({ dataType, startDate, endDate, bucket: 'day', aggregation })).samples : []
-  const smp = async (dataType: HealthDataType, from = startDate) => ok.has(dataType) ? (await Health.readSamples({ dataType, startDate: from, endDate, limit: 20000, ascending: true })).samples : []
+  const smp = async (dataType: HealthDataType, from = startDate) => ok.has(dataType) ? (await Health.readSamples({ dataType, startDate: from, endDate, limit: 0, ascending: true })).samples : []
+  // Po sedmih dneh naenkrat, da tudi prvi prenos ne preseže omejitev.
+  const all = async (dataType: HealthDataType) => {
+    const out: Awaited<ReturnType<typeof smp>> = []
+    if (ok.has(dataType)) for (let a = +d0; a < Date.parse(endDate); a += 7 * 864e5) out.push(...(await Health.readSamples({ dataType, startDate: new Date(a).toISOString(), endDate: new Date(Math.min(a + 7 * 864e5, Date.parse(endDate))).toISOString(), limit: 0, ascending: true })).samples)
+    return [...new Map(out.map((x, i) => [x.platformId ?? i, x])).values()]
+  }
   const raw: Raw = { workouts: [], sleep: await smp('sleep', before.toISOString()), days: {
     steps: await agg('steps', 'sum'), distance: await agg('distance', 'sum'), calories: await agg('calories', 'sum'), heartRate: await agg('heartRate', ['average', 'min', 'max']), restingHeartRate: await agg('restingHeartRate', 'average') },
-    points: { weight: await smp('weight'), bodyFat: await smp('bodyFat'), heartRateVariability: await smp('heartRateVariability'), oxygenSaturation: await smp('oxygenSaturation'), vo2Max: await smp('vo2Max'), respiratoryRate: await smp('respiratoryRate') } }
+    points: { weight: await all('weight'), bodyFat: await all('bodyFat'), heartRateVariability: await all('heartRateVariability'), oxygenSaturation: await all('oxygenSaturation'), vo2Max: await all('vo2Max'), respiratoryRate: await all('respiratoryRate') },
+    spans: { steps: await all('steps'), distance: await all('distance'), calories: await all('calories'), totalCalories: await all('totalCalories') } }
   if (ok.has('workouts')) for (const w of (await Health.queryWorkouts({ startDate, endDate, limit: 1000 })).workouts) {
     const h = ok.has('heartRate') && w.endDate > w.startDate ? (await Health.queryAggregated({ dataType: 'heartRate', startDate: w.startDate, endDate: w.endDate, bucket: 'day', aggregation: ['average', 'max'] })).samples[0]?.values : undefined
     raw.workouts.push({ ...w, hrAvg: h?.average, hrMax: h?.max })

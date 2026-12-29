@@ -15,7 +15,7 @@ export function Auth({ recovery, onRecovered }: { recovery: boolean; onRecovered
       if (error) setMsg(error.code === 'invalid_credentials' ? 'E-pošta ali geslo ni pravilno.' : error.code === 'email_not_confirmed' ? 'Najprej potrdi e-pošto s povezavo v sporočilu.' : error.code === 'weak_password' ? 'Geslo je prešibko. Izberi daljše.' : 'Ni uspelo: ' + error.message)
       else if (m === 'new') onRecovered()
       else if (m === 'reset') setMsg('Če račun obstaja, smo poslali povezavo za novo geslo.')
-      else if (m === 'up' && !data.session) setMsg('Preveri e-pošto in potrdi račun.')
+      else if (m === 'up' && !data.session) setMsg(native ? 'Potrdi račun s povezavo v e-pošti, nato se prijavi tukaj.' : 'Preveri e-pošto in potrdi račun.')
     } catch { setMsg('Ni povezave. Poskusi znova.') }
     setBusy(false)
   }
@@ -24,6 +24,6 @@ export function Auth({ recovery, onRecovered }: { recovery: boolean; onRecovered
       {m !== 'new' && <label>E-pošta<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>}
       {m !== 'reset' && <label>Geslo<input type="password" required minLength={m === 'in' ? 1 : 8} autoComplete={m === 'in' ? 'current-password' : 'new-password'} value={pw} onChange={e => setPw(e.target.value)} /></label>}
       <p role="status">{msg}</p><button className="cta" disabled={busy}>{{ in: 'Prijavi se', up: 'Ustvari račun', reset: 'Pošlji povezavo', new: 'Shrani geslo' }[m]}</button></form>
-    {!recovery && <div>{(['in', 'up', 'reset'] as const).filter(x => x !== mode).map(x => <button className="link" key={x} onClick={() => { setMode(x); setMsg('') }}>{{ in: 'Prijava', up: 'Ustvari račun', reset: 'Pozabljeno geslo' }[x]}</button>)}</div>}
+    {!recovery && <div>{(['in', 'up', 'reset'] as const).filter(x => x !== mode).map(x => <button className="link" key={x} onClick={() => { if (native && x === 'reset') { setMsg('Geslo ponastavi na spletni strani, nato se prijavi tukaj.'); window.open(WEB, '_blank'); return } setMode(x); setMsg('') }}>{{ in: 'Prijava', up: 'Ustvari račun', reset: 'Pozabljeno geslo' }[x]}</button>)}</div>}
   </main>
 }
