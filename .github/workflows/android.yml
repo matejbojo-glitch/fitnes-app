@@ -1,0 +1,84 @@
+name: Aplikacija za Android
+on:
+  push:
+    branches: [main, android]
+    paths: [src/**, public/**, android/**, test/**, index.html, package-lock.json, capacitor.config.json, .github/workflows/android.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preizkus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm test
+      # Brez povezave s Supabase: preizkus ne uporablja nobenega računa.
+      - run: npm run build && npx cap sync android
+      - run: chmod +x gradlew && ./gradlew assembleDebug assembleDebugAndroidTest --console=plain
+        working-directory: android
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: bash test/android.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: slike, path: slike, if-no-files-found: ignore }
+  gradnja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build && npx cap sync android
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      - run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/k.p12"
+          export KEYSTORE_FILE="$RUNNER_TEMP/k.p12"
+          chmod +x gradlew && ./gradlew assembleRelease --console=plain
+          rm "$KEYSTORE_FILE"
+          T=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/moj-trening.apk"
+          "$T/apksigner" verify --print-certs "$RUNNER_TEMP/moj-trening.apk"
+          "$T/aapt2" dump badging "$RUNNER_TEMP/moj-trening.apk" | grep -E "^package|dkVersion|uses-permission" | tee dovoljenja.txt
+          ! grep -E "health.WRITE" dovoljenja.txt
+        working-directory: android
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - uses: actions/upload-artifact@v6
+        with: { name: apk, path: '${{ runner.temp }}/moj-trening.apk' }
+  objava:
+    if: github.ref == 'refs/heads/main'
+    needs: [preizkus, gradnja]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { name: apk }
+      - run: gh release create "v${{ github.run_number }}" moj-trening.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Moj trening 1.${{ github.run_number }}" --notes "Aplikacija za Android 9 ali novejši. Navodila so v NAVODILA.md."
+        env:
+          GH_TOKEN: ${{ github.token }}

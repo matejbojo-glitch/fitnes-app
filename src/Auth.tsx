@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from './store'
+import { native, WEB } from './watch'
 
 export function Auth({ recovery, onRecovered }: { recovery: boolean; onRecovered: () => void }) {
   const [mode, setMode] = useState<'in' | 'up' | 'reset'>('in')
@@ -7,7 +8,7 @@ export function Auth({ recovery, onRecovered }: { recovery: boolean; onRecovered
   const m = recovery ? 'new' : mode
   const submit = async () => {
     setBusy(true); setMsg('')
-    const a = supabase!.auth, back = location.origin + location.pathname
+    const a = supabase!.auth, back = native ? WEB : location.origin + location.pathname
     try {
       const { data, error }: any = m === 'new' ? await a.updateUser({ password: pw }) : m === 'in' ? await a.signInWithPassword({ email, password: pw })
         : m === 'up' ? await a.signUp({ email, password: pw, options: { emailRedirectTo: back } }) : await a.resetPasswordForEmail(email, { redirectTo: back })

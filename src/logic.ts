@@ -79,4 +79,4 @@ export function isProgram(x: any): x is Program {
 export const isRec = (r: any): r is Rec =>
   !!r && typeof r.id === 'string' && typeof r.date === 'string' && !!r.data && !isNaN(Date.parse(r.updated_at)) &&
   (r.kind !== 'program' || isProgram(r.data)) && (r.kind !== 'session' || Array.isArray(r.data.sets)) &&
-  ['program', 'session', 'plan', 'body', 'water', 'sleep', 'cardio', 'profile'].includes(r.kind)
+  ['program', 'session', 'plan', 'body', 'water', 'sleep', 'cardio', 'profile', 'watch', 'day'].includes(r.kind)

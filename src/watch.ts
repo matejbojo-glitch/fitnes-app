@@ -1,0 +1,73 @@
+import { Capacitor } from '@capacitor/core'
+import { App as Native } from '@capacitor/app'
+import { Health, type HealthDataType } from '@capgo/capacitor-health'
+import { dayKey, parseDay } from './logic'
+import { currentUser, putAll, state } from './store'
+import { build, changed, type Raw } from './watch-data'
+
+export const WEB = 'https://matejbojo-glitch.github.io/fitnes-app/'
+export const APK = 'https://github.com/matejbojo-glitch/fitnes-app/releases/latest/download/moj-trening.apk'
+export const native = Capacitor.getPlatform() === 'android'
+const READ: HealthDataType[] = ['workouts', 'steps', 'distance', 'calories', 'totalCalories', 'heartRate', 'restingHeartRate', 'sleep', 'weight', 'bodyFat', 'heartRateVariability', 'oxygenSaturation', 'vo2Max', 'respiratoryRate']
+type Saved = { on: boolean; last?: number; first?: boolean; denied?: number }
+const key = () => 'trening-ura:' + currentUser()
+export const watchState = (): Saved => { try { return JSON.parse(localStorage.getItem(key()) ?? '{"on":false}') } catch { return { on: false } } }
+const save = (s: Saved) => { localStorage.setItem(key(), JSON.stringify(s)); window.dispatchEvent(new Event('ura')) }
+
+export async function connect() {
+  const a = await Health.isAvailable()
+  if (!a.available) throw Error('Health Connect na tem telefonu ni na voljo. Posodobi ga v Trgovini Play in poskusi znova.')
+  const p = await Health.requestAuthorization({ read: READ, requestHistoryAccess: true })
+  if (!p.readAuthorized.length) throw Error('Dostop ni bil dovoljen. Odpri nastavitve Health Connecta in ga dovoli aplikaciji Moj trening.')
+  save({ on: true, first: true, denied: p.readDenied.length })
+  return pull(true)
+}
+export const disconnect = () => save({ on: false })
+export const openSettings = () => Health.openHealthConnectSettings()
+
+let running: Promise<number> | undefined
+/** Prenese zadnjih 7 dni, ob prvi povezavi 90 dni. Vrne število novih ali spremenjenih zapisov. */
+export function pull(force = false): Promise<number> {
+  const s = watchState()
+  if (!native || !s.on || (!force && Date.now() - (s.last ?? 0) < 120000)) return Promise.resolve(0)
+  return running ??= read(s).finally(() => { running = undefined })
+}
+async function read(s: Saved) {
+  const uid = currentUser(), p = await Health.checkAuthorization({ read: READ, requestHistoryAccess: true }), ok = new Set(p.readAuthorized)
+  if (!ok.size) throw Error('Dostop do Health Connecta je izklopljen. Poveži znova.')
+  const d0 = parseDay(dayKey()); d0.setDate(d0.getDate() - (s.first ? p.historyAccessAuthorized ? 90 : 28 : 7)); d0.setHours(0, 0, 0, 0)
+  const before = new Date(d0); before.setDate(before.getDate() - 1)
+  const endDate = new Date().toISOString(), startDate = d0.toISOString()
+  // Manjkajoče dovoljenje ene vrste podatkov ne ustavi drugih; prava napaka pri branju pa ustavi prenos.
+  const agg = async (dataType: HealthDataType, aggregation: any) => ok.has(dataType) ? (await Health.queryAggregated({ dataType, startDate, endDate, bucket: 'day', aggregation })).samples : []
+  const smp = async (dataType: HealthDataType, from = startDate) => ok.has(dataType) ? (await Health.readSamples({ dataType, startDate: from, endDate, limit: 20000, ascending: true })).samples : []
+  const raw: Raw = { workouts: [], sleep: await smp('sleep', before.toISOString()), days: {
+    steps: await agg('steps', 'sum'), distance: await agg('distance', 'sum'), calories: await agg('calories', 'sum'), heartRate: await agg('heartRate', ['average', 'min', 'max']), restingHeartRate: await agg('restingHeartRate', 'average') },
+    points: { weight: await smp('weight'), bodyFat: await smp('bodyFat'), heartRateVariability: await smp('heartRateVariability'), oxygenSaturation: await smp('oxygenSaturation'), vo2Max: await smp('vo2Max'), respiratoryRate: await smp('respiratoryRate') } }
+  if (ok.has('workouts')) for (const w of (await Health.queryWorkouts({ startDate, endDate, limit: 1000 })).workouts) {
+    const h = ok.has('heartRate') && w.endDate > w.startDate ? (await Health.queryAggregated({ dataType: 'heartRate', startDate: w.startDate, endDate: w.endDate, bucket: 'day', aggregation: ['average', 'max'] })).samples[0]?.values : undefined
+    raw.workouts.push({ ...w, hrAvg: h?.average, hrMax: h?.max })
+  }
+  if (uid !== currentUser()) return 0
+  const recs = changed(state().recs, build(raw, dayKey(d0)))
+  if (recs.length) putAll(recs)
+  save({ on: true, last: Date.now(), denied: p.readDenied.length })
+  return recs.length
+}
+
+/** Zadnja objavljena različica aplikacije, če je novejša od nameščene. */
+export async function newer(): Promise<boolean> {
+  if (!native) return false
+  const [{ build: b }, res] = await Promise.all([Native.getInfo(), fetch('https://api.github.com/repos/matejbojo-glitch/fitnes-app/releases/latest')])
+  return res.ok && Number(String((await res.json()).tag_name).replace(/^v/, '')) > Number(b)
+}
+if (native) {
+  void Native.addListener('resume', () => void pull().catch(() => {}))
+  // Gumb Nazaj: najprej zapre okno, nato zaslon, na koncu aplikacijo.
+  void Native.addListener('backButton', () => {
+    const d = [...document.querySelectorAll('dialog[open]')].pop()
+    if (d) return void d.dispatchEvent(new Event('cancel', { cancelable: true }))
+    const b = document.querySelector<HTMLButtonElement>('.top > .icon:first-child')
+    b ? b.click() : void Native.minimizeApp()
+  })
+}

@@ -6,6 +6,9 @@ import { Icon, Line, Sheet } from './ui'
 import { Auth } from './Auth'
 import { begin, loadActive, Player, saveActive, type Active } from './Player'
 import { AddTo, Picker, type Item } from './Catalog'
+import { useWatchError, WatchSheet } from './WatchSheet'
+import { APK, native, newer } from './watch'
+import { pair, typeName, type WatchData } from './watch-data'
 import { BODY, Editor, History, LogForm, type LogKind } from './Forms'
 
 export function App() {
@@ -24,7 +27,7 @@ export function App() {
 }
 
 type Tab = 'home' | 'cal' | 'gym' | 'list'
-type Modal = { t: 'add' } | { t: 'log'; k: LogKind } | { t: 'profile' } | { t: 'plan'; w: Workout } | { t: 'pick' } | { t: 'edit'; w: Workout } | { t: 'hist'; name: string } | { t: 'session'; r: Rec } | { t: 'addto' } | { t: 'new' }
+type Modal = { t: 'add' } | { t: 'log'; k: LogKind } | { t: 'profile' } | { t: 'plan'; w: Workout } | { t: 'pick' } | { t: 'edit'; w: Workout } | { t: 'hist'; name: string } | { t: 'session'; r: Rec } | { t: 'addto' } | { t: 'new' } | { t: 'watch' }
 const SEC: [Section, string][] = [['ogrevanje', 'Ogrevanje'], ['program', 'Program'], ['abs', 'Trebuh in zaključek']]
 
 function Main() {
@@ -37,6 +40,8 @@ function Main() {
   const [old, setOld] = useState(() => localRecs().length)
   const [msg, setMsg] = useState(''), [all, setAll] = useState(false)
   const [picked, setPicked] = useState<Item[]>([])
+  const watchErr = useWatchError(), pairs = useMemo(() => pair(recs), [recs]), [update, setUpdate] = useState(false)
+  useEffect(() => { void newer().then(setUpdate, () => {}) }, [])
   useEffect(() => { if (msg) { const t = setTimeout(() => setMsg(''), 3500); return () => clearTimeout(t) } }, [msg])
   useEffect(() => { void scrollTo(0, 0) }, [tab, open])
   const close = () => setModal(undefined)
@@ -63,7 +68,7 @@ function Main() {
   if (playing && active) return <Player init={active} recs={recs} onExit={() => { setActive(loadActive()); setPlaying(false) }}
     onDone={() => { const some = loadActive(); setActive(some); setPlaying(false); setOpen(undefined); setDay(dayKey()); setTab('home') }} />
 
-  const dayView = (d: string) => <DayList d={d} recs={recs} onWorkout={setOpen} onSession={r => setModal({ t: 'session', r })} program={program} />
+  const dayView = (d: string) => <DayList d={d} recs={recs} pairs={pairs} onWorkout={setOpen} onSession={r => setModal({ t: 'session', r })} program={program} />
   const missing = <div className="empty"><h2>Dodaj svoj program</h2><p className="muted">Uvozi datoteko s programom ali varnostno kopijo.</p><Import /><button className="link wide" onClick={() => setModal({ t: 'new' })}>Sestavi svoj trening</button></div>
 
   return <>
@@ -79,12 +84,13 @@ function Main() {
       : <><header className="top"><b>Moj trening</b><button className="icon" aria-label="Profil" onClick={() => setModal({ t: 'profile' })}><Icon n="user" /></button></header>
         <main className="page">
           {active && <button className="resume" onClick={() => setPlaying(true)}><span><small>Trening v teku</small><b>{active.w.title}</b></span>Nadaljuj</button>}
+          {update && <a className="resume" href={APK}><span><small>Moj trening za Android</small><b>Na voljo je nova različica</b></span>Prenesi</a>}
           {old > 0 && <div className="card move"><b>Na tej napravi so podatki izpred prijave</b><p className="muted">Zapisov: {old}. Prenesi jih, če so tvoji.</p>
             <button className="cta" onClick={() => { if (moveLocal()) { setOld(0); setMsg('Podatki so v tvojem računu.') } else setMsg('Prenos ni uspel. Podatki so še na napravi.') }}>Prenesi v moj račun</button>
             <button className="link wide" onClick={() => setOld(0)}>Ne zdaj</button></div>}
           {tab === 'home' && <><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{dayView(day)}
             {!program ? missing : day === dayKey() && (() => { const n = nextWorkout(program, recs); return n && <><h2>Naslednji v programu</h2><Row w={n} onClick={() => setOpen(n.id)} /></> })()}
-            <Progress recs={recs} onLog={k => setModal({ t: 'log', k })} /></>}
+            <Progress recs={recs} onLog={k => setModal({ t: 'log', k })} onWatch={() => setModal({ t: 'watch' })} /></>}
           {tab === 'cal' && <><Month day={day} set={setDay} recs={recs} /><h2>{fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>{dayView(day)}</>}
           {tab === 'gym' && (!program ? missing : <><h1>{program.title}</h1><p className="muted">{fmtDay(program.from)} – {fmtDay(program.to, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
             {SEC.map(([s, label]) => { const l = program.workouts.filter(x => x.section === s); return l.length > 0 && <section key={s}><h2>{label}</h2>
@@ -105,13 +111,16 @@ function Main() {
       onDelete={() => { put('program', { ...program, workouts: program.workouts.filter(y => y.id !== modal.w.id) }, dayKey(), 'program'); close(); setOpen(undefined); setMsg('Trening je izbrisan.') }} />}
     {(modal?.t === 'addto' || modal?.t === 'new') && <AddTo items={modal.t === 'new' ? [] : picked} program={program} onClose={close} onDone={(p, x, isNew) => { put('program', p, dayKey(), 'program'); if (modal.t === 'addto') setPicked([]); close(); setMsg(isNew ? `Trening ${x.title} je ustvarjen.` : `Dodano v ${x.title}.`); if (isNew) { setTab('gym'); setOpen(x.id) } }} />}
     {modal?.t === 'session' && <Sheet title={modal.r.data.title} onClose={close}><p className="muted">{fmtDay(modal.r.date)} · {Math.max(1, Math.round((modal.r.data.end - modal.r.data.start) / 60000))} min{volume(modal.r.data) ? ` · ${show(volume(modal.r.data))} kg skupaj` : ''}</p>
+      {pairs.bySession.get(modal.r.id) && <WatchInfo w={pairs.bySession.get(modal.r.id)!} />}
       {[...new Set<string>(modal.r.data.sets.map((s: any) => s.ex))].map(n => <div className="hist" key={n}><b>{n}</b><span>{modal.r.data.sets.filter((s: any) => s.ex === n).map((s: any) => s.sec != null ? `${s.sec} s` : `${s.kg != null ? show(s.kg) + ' kg × ' : ''}${s.reps ?? '–'}`).join(', ')}</span></div>)}
       <button className="danger" onClick={() => { if (confirm('Izbrišem ta trening?')) { remove(modal.r.id); close() } }}>Izbriši trening</button></Sheet>}
     {modal?.t === 'profile' && <Sheet title="Profil" onClose={close}>
       <label>Ime<input defaultValue={profile} onBlur={e => { if (e.target.value.trim() !== (profile ?? '')) put('profile', { name: e.target.value.trim() }, dayKey(), 'profile') }} /></label>
       <p className="muted">{supabase ? `${st.status || 'Usklajujem …'}${st.dirty.length ? ` Čaka zapisov: ${st.dirty.length}.` : ''}` : 'Podatki so samo na tej napravi, ker Supabase še ni povezan.'}</p>
-      <Import cls="ghost" /><button className="ghost" onClick={() => { const u = URL.createObjectURL(new Blob([JSON.stringify({ records: exportAll() })], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = `trening-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000) }}>Prenesi varnostno kopijo</button>
+      <button className="ghost" onClick={() => setModal({ t: 'watch' })}>Športna ura</button>
+      <Import cls="ghost" />{native ? <p className="muted">Varnostno kopijo preneseš v spletni aplikaciji.</p> : <button className="ghost" onClick={() => { const u = URL.createObjectURL(new Blob([JSON.stringify({ records: exportAll() })], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = `trening-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000) }}>Prenesi varnostno kopijo</button>}
       {supabase && <><button className="ghost" onClick={() => void sync()}>Uskladi zdaj</button><button className="danger" onClick={() => void supabase!.auth.signOut({ scope: 'local' })}>Odjava</button></>}</Sheet>}
+    {modal?.t === 'watch' && <WatchSheet error={watchErr} onClose={close} />}
     <div className={msg ? 'toast on' : 'toast'} role="status">{msg}</div>
   </>
 }
@@ -124,7 +133,7 @@ function Week({ day, set, recs }: { day: string; set: (d: string) => void; recs:
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(base); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + i); return dayKey(d) })
   return <div className="week">{days.map(d => <button key={d} aria-pressed={d === day} aria-label={fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' })} className={d === dayKey() ? 'today' : ''} onClick={() => set(d)}><small>{fmtDay(d, { weekday: 'short' })}</small><b>{parseDay(d).getDate()}</b><Dot d={d} recs={recs} /></button>)}</div>
 }
-const Dot = ({ d, recs }: { d: string; recs: Rec[] }) => <i className={recs.some(r => r.kind === 'session' && r.date === d) ? 'dot done' : recs.some(r => r.kind === 'plan' && r.date === d) ? 'dot plan' : 'dot'} />
+const Dot = ({ d, recs }: { d: string; recs: Rec[] }) => <i className={recs.some(r => (r.kind === 'session' || r.kind === 'watch') && r.date === d) ? 'dot done' : recs.some(r => r.kind === 'plan' && r.date === d) ? 'dot plan' : 'dot'} />
 
 function Month({ day, set, recs }: { day: string; set: (d: string) => void; recs: Rec[] }) {
   const [m, setM] = useState(() => { const d = parseDay(day); return new Date(d.getFullYear(), d.getMonth(), 1, 12) })
@@ -135,13 +144,20 @@ function Month({ day, set, recs }: { day: string; set: (d: string) => void; recs
       {Array.from({ length: n }, (_, i) => { const d = dayKey(new Date(m.getFullYear(), m.getMonth(), i + 1, 12)); return <button key={d} aria-pressed={d === day} aria-label={fmtDay(d)} className={d === dayKey() ? 'today' : ''} onClick={() => set(d)}>{i + 1}<Dot d={d} recs={recs} /></button> })}</div></>
 }
 
-function DayList({ d, recs, program, onWorkout, onSession }: { d: string; recs: Rec[]; program?: Program; onWorkout: (id: string) => void; onSession: (r: Rec) => void }) {
-  const l = recs.filter(r => r.date === d && ['session', 'plan', 'cardio', 'water', 'sleep', 'body'].includes(r.kind))
+const watchText = (w: WatchData) => [`${w.min} min`, w.km && `${show(w.km)} km`, w.kcal && `${show(w.kcal)} kcal`, w.hrAvg && `utrip ${w.hrAvg}`, w.hrMax && `najvišji ${w.hrMax}`].filter(Boolean).join(' · ')
+const WatchInfo = ({ w }: { w: WatchData }) => <div className="card watchinfo"><b>Z ure: {typeName(w.type)}</b><small>{watchText(w)}</small></div>
+const dur = (min: number) => `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`
+
+function DayList({ d, recs, pairs, program, onWorkout, onSession }: { d: string; recs: Rec[]; pairs: ReturnType<typeof pair>; program?: Program; onWorkout: (id: string) => void; onSession: (r: Rec) => void }) {
+  const l = recs.filter(r => r.date === d && ['session', 'plan', 'cardio', 'water', 'sleep', 'body', 'watch', 'day'].includes(r.kind) && !pairs.used.has(r.id))
+    .sort((a, b) => Number(a.kind === 'day') - Number(b.kind === 'day'))
   if (!l.length) return <p className="none">Za ta dan ni vnosov.</p>
   const text = (r: Rec): [string, string] => r.kind === 'cardio' ? [r.data.type, [`${show(r.data.min)} min`, r.data.km && `${show(r.data.km)} km`, r.data.kcal && `${show(r.data.kcal)} kcal`].filter(Boolean).join(' · ')]
-    : r.kind === 'water' ? ['Voda', `${show(r.data.ml)} ml`] : r.kind === 'sleep' ? ['Spanec', `${show(r.data.hours)} h`] : ['Meritve', BODY.filter(([k]) => r.data[k] != null).map(([k, n, u]) => `${n} ${show(r.data[k])} ${u}`).join(' · ')]
+    : r.kind === 'water' ? ['Voda', `${show(r.data.ml)} ml`] : r.kind === 'watch' ? [typeName(r.data.type), 'Z ure · ' + watchText(r.data)]
+    : r.kind === 'sleep' ? ['Spanec', [dur(r.data.hours * 60), r.data.deep && `globok ${dur(r.data.deep)}`, r.data.rem && `REM ${dur(r.data.rem)}`].filter(Boolean).join(' · ')] : ['Meritve', BODY.filter(([k]) => r.data[k] != null).map(([k, n, u]) => `${n} ${show(r.data[k])} ${u}`).join(' · ')]
   return <div className="daylist">{l.map(r => {
-    if (r.kind === 'session') return <button key={r.id} className="card item" onClick={() => onSession(r)}><i className="ok"><Icon n="check" s={18} /></i><span><b>{r.data.title}</b><small>Opravljeno · {r.data.sets.length} vpisanih serij</small></span></button>
+    if (r.kind === 'day') return <div key={r.id} className="card item"><span><b>Dnevna aktivnost</b><small>{([['steps', 'korakov', ''], ['km', '', 'km'], ['kcal', 'aktivno', 'kcal'], ['rhr', 'utrip v mirovanju', ''], ['hrAvg', 'povprečni utrip', ''], ['hrv', 'HRV', 'ms'], ['spo2', 'kisik', '%'], ['breath', 'dihanje', '/min'], ['vo2', 'VO2 max', '']] as const).filter(([k]) => r.data[k] != null).map(([k, a, u]) => k === 'steps' ? `${show(r.data[k])} korakov` : `${a} ${show(r.data[k])} ${u}`.trim()).join(' · ')}</small></span></div>
+    if (r.kind === 'session') return <button key={r.id} className="card item" onClick={() => onSession(r)}><i className="ok"><Icon n="check" s={18} /></i><span><b>{r.data.title}</b><small>Opravljeno · {r.data.sets.length} vpisanih serij</small>{pairs.bySession.get(r.id) && <small>Ura: {watchText(pairs.bySession.get(r.id)!)}</small>}</span></button>
     const plan = r.kind === 'plan', wk = plan && program?.workouts.find(x => x.id === r.data.workoutId), [t, s] = plan ? [r.data.title, 'Načrtovano'] : text(r)
     return <div key={r.id} className="card item"><button className="grow" disabled={!wk} onClick={() => wk && onWorkout(wk.id)}><b>{t}</b><small>{s}</small></button><button className="icon" aria-label={`Odstrani: ${t}`} onClick={() => { if (plan || confirm(`Izbrišem vnos ${t}?`)) remove(r.id) }}><Icon n="del" s={20} /></button></div>
   })}</div>
@@ -153,17 +169,20 @@ function Plan({ w, onClose, onDone }: { w: Workout; onClose: () => void; onDone:
     <button className="cta" disabled={!d || d < dayKey()} onClick={() => { put('plan', { workoutId: w.id, title: w.title }, d); onDone(d) }}>Dodaj na koledar</button></Sheet>
 }
 
-function Progress({ recs, onLog }: { recs: Rec[]; onLog: (k: LogKind) => void }) {
+function Progress({ recs, onLog, onWatch }: { recs: Rec[]; onLog: (k: LogKind) => void; onWatch: () => void }) {
   const by = (k: string) => recs.filter(r => r.kind === k).sort((a, b) => a.date.localeCompare(b.date) || a.updated_at.localeCompare(b.updated_at))
   const body = by('body'), weight = body.filter(r => r.data.weight != null), fat = body.filter(r => r.data.fat != null), sleep = by('sleep')
   const today = by('water').filter(r => r.date === dayKey()).reduce((a, r) => a + r.data.ml, 0)
   const vols = sessions(recs).slice(0, 12).reverse().map(s => volume(s.data)).filter(Boolean)
-  const C = (label: string, k: LogKind, v?: number, unit?: string, sub?: string, line: number[] = []) => <button className="card stat" onClick={() => onLog(k)}><b>{label}</b><small>{sub ?? 'Dodaj prvi vnos'}</small><strong>{v != null ? show(v) : '–'}<em>{v != null && unit}</em></strong><Line v={line} /></button>
+  const day = by('day'), steps = day.filter(r => r.data.steps != null), rhr = day.filter(r => r.data.rhr != null)
+  const C = (label: string, k: LogKind | 'watch', v?: number, unit?: string, sub?: string, line: number[] = []) => <button className="card stat" onClick={() => k === 'watch' ? onWatch() : onLog(k)}><b>{label}</b><small>{sub ?? 'Dodaj prvi vnos'}</small><strong>{v != null ? show(v) : '–'}<em>{v != null && unit}</em></strong><Line v={line} /></button>
   const last = (l: Rec[]) => l[l.length - 1]
   return <><h2>Napredek</h2><div className="grid2">
     {C('Teža', 'body', last(weight)?.data.weight, 'kg', weight.length ? fmtDay(last(weight).date) : undefined, weight.slice(-20).map(r => r.data.weight))}
     {C('Maščoba', 'body', last(fat)?.data.fat, '%', fat.length ? fmtDay(last(fat).date) : undefined, fat.slice(-20).map(r => r.data.fat))}
     {C('Spanec', 'sleep', last(sleep)?.data.hours, 'h', sleep.length ? fmtDay(last(sleep).date) : undefined, sleep.slice(-20).map(r => r.data.hours))}
-    {C('Voda danes', 'water', today / 1000, 'l', 'Dotakni se za vnos')}</div>
+    {C('Voda danes', 'water', today / 1000, 'l', 'Dotakni se za vnos')}
+    {C('Koraki', 'watch', last(steps)?.data.steps, '', steps.length ? fmtDay(last(steps).date) : 'Poveži uro', steps.slice(-20).map(r => r.data.steps))}
+    {rhr.length > 0 && C('Utrip v mirovanju', 'watch', last(rhr).data.rhr, '/min', fmtDay(last(rhr).date), rhr.slice(-20).map(r => r.data.rhr))}</div>
     {vols.length > 0 && <div className="card stat wide"><b>Dvignjena teža na trening</b><small>Zadnji trening</small><strong>{show(vols[vols.length - 1])}<em>kg</em></strong><Line v={vols} /></div>}</>
 }

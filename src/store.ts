@@ -8,15 +8,17 @@ export const supabase = url && key ? createClient(url, key, { auth: { flowType: 
 
 type State = { recs: Rec[]; dirty: string[]; status: string }
 let user = 'local'
-let state: State = { recs: [], dirty: [], status: '' }
+let st: State = { recs: [], dirty: [], status: '' }
+export const state = () => st
+export const currentUser = () => user
 const subs = new Set<() => void>()
 const name = () => 'trening:' + user
 export const activeKey = () => 'trening-aktiven:' + user
 
 function set(p: Partial<State>) {
-  state = { ...state, ...p }
-  try { localStorage.setItem(name(), JSON.stringify({ recs: state.recs, dirty: state.dirty })) }
-  catch { state.status = 'Shranjevanje v telefon ni uspelo (ni prostora).' }
+  st = { ...st, ...p }
+  try { localStorage.setItem(name(), JSON.stringify({ recs: st.recs, dirty: st.dirty })) }
+  catch { st.status = 'Shranjevanje v telefon ni uspelo (ni prostora).' }
   subs.forEach(f => f())
 }
 /** Podatki vsakega uporabnika so na napravi ločeni. */
@@ -24,27 +26,27 @@ export function openUser(id: string) {
   user = id
   let d: any = {}
   try { d = JSON.parse(localStorage.getItem(name()) ?? '{}') } catch { /* pokvarjen zapis */ }
-  state = { recs: d.recs ?? [], dirty: d.dirty ?? [], status: '' }
+  st = { recs: d.recs ?? [], dirty: d.dirty ?? [], status: '' }
   subs.forEach(f => f())
   void sync()
 }
-export const useStore = () => useSyncExternalStore(f => (subs.add(f), () => { subs.delete(f) }), () => state)
+export const useStore = () => useSyncExternalStore(f => (subs.add(f), () => { subs.delete(f) }), () => st)
 export const live = (recs: Rec[]) => recs.filter(r => !r.deleted)
 
 export function putAll(list: Rec[]) {
-  const m = new Map(state.recs.map(r => [r.id, r]))
+  const m = new Map(st.recs.map(r => [r.id, r]))
   list.forEach(r => m.set(r.id, r))
-  set({ recs: [...m.values()], dirty: [...new Set([...state.dirty, ...list.map(r => r.id)])] })
+  set({ recs: [...m.values()], dirty: [...new Set([...st.dirty, ...list.map(r => r.id)])] })
   void sync()
 }
 export function put(kind: Kind, data: any, date = dayKey(), id: string = crypto.randomUUID()) {
   putAll([{ id, kind, date, data, updated_at: new Date().toISOString(), deleted: false }])
 }
 export function remove(id: string) {
-  const r = state.recs.find(x => x.id === id)
+  const r = st.recs.find(x => x.id === id)
   if (r) putAll([{ ...r, deleted: true, updated_at: new Date().toISOString() }])
 }
-export const exportAll = () => state.recs
+export const exportAll = () => st.recs
 
 let running = false, again = false
 /** Najprej prenese spremembe iz oblaka, nato pošlje lokalne. Velja novejši zapis. */
@@ -62,20 +64,20 @@ export async function sync(): Promise<void> {
       if (data.length < 1000) break
     }
     if (uid !== user) return
-    const m = new Map(state.recs.map(r => [r.id, r])), dirty = new Set(state.dirty)
+    const m = new Map(st.recs.map(r => [r.id, r])), dirty = new Set(st.dirty)
     for (const r of remote) {
       const l = m.get(r.id)
       if (!l || Date.parse(r.updated_at) > Date.parse(l.updated_at)) { m.set(r.id, r); dirty.delete(r.id) }
     }
     set({ recs: [...m.values()], dirty: [...dirty] })
-    const push = state.recs.filter(r => state.dirty.includes(r.id))
+    const push = st.recs.filter(r => st.dirty.includes(r.id))
     for (let i = 0; i < push.length; i += 200) {
       const part = push.slice(i, i + 200)
       const { error } = await supabase.from('records').upsert(part.map(r => ({ ...r, user_id: uid })), { onConflict: 'user_id,id' })
       if (error) throw error
       if (uid !== user) return
       const sent = new Map(part.map(r => [r.id, r.updated_at]))
-      set({ dirty: state.dirty.filter(id => sent.get(id) !== state.recs.find(r => r.id === id)?.updated_at) })
+      set({ dirty: st.dirty.filter(id => sent.get(id) !== st.recs.find(r => r.id === id)?.updated_at) })
     }
     set({ status: 'Shranjeno v oblak' })
   } catch {
@@ -96,10 +98,10 @@ export function localRecs(): Rec[] {
 }
 /** Prenese jih v prijavljeni račun; izvirnik ostane shranjen pod drugim imenom. */
 export function moveLocal() {
-  const have = new Map(state.recs.map(r => [r.id, r]))
+  const have = new Map(st.recs.map(r => [r.id, r]))
   putAll(localRecs().filter(r => !have.has(r.id) || Date.parse(r.updated_at) > Date.parse(have.get(r.id)!.updated_at)))
   const saved = JSON.parse(localStorage.getItem(name()) ?? '{}').recs?.length
-  if (saved !== state.recs.length) return false
+  if (saved !== st.recs.length) return false
   localStorage.setItem(LOCAL + ':preneseno', localStorage.getItem(LOCAL)!)
   localStorage.removeItem(LOCAL)
   return true
