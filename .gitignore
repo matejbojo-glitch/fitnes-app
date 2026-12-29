@@ -1,0 +1,7 @@
+node_modules
+dist
+.env*
+!.env.example
+# Osebni program treningov: ne objavljaj v javnem repozitoriju
+private/
+.claude/
