@@ -213,3 +213,11 @@ Odpri **Profil > Športna ura > Stari treningi**. Uvoz deluje na telefonu in ra�
 - **Health Connect (samo Android):** gumb **Poišči stare v Health Connectu** prenese vse starejše treninge, ki so tam že shranjeni.
 
 Obliki izvozov nista uradno dokumentirani in se lahko spremenita. Pretvorba je v `src/import.ts`, preizkusi v `test/import.test.ts`.
+
+## Predlogi, tedenski pregled in AI-trener
+
+- **Predlog teže** se pokaže pri vaji, ko je vsaj enkrat opravljena z vpisano težo in ponovitvami. Če uspejo vse serije, predlaga več. Po dveh zaporednih neuspehih predlaga približno 10 % manj. Vpišeš lahko tudi drugo težo. Za kardio, vaje na čas, »max« in dropset predloga ni.
+- **Tedenski pregled** odpreš na zavihku Domov pod **Ta teden**.
+- **Pripravljenost** na zavihku Domov primerja današnji spanec, utrip v mirovanju in HRV s povprečjem zadnjih 28 dni. Potrebuje vsaj 7 dni podatkov. To je groba ocena, ne zdravstveni nasvet.
+- **AI-trener** je na dnu zavihka Program. Izberi **Kopiraj moj napredek**, besedilo prilepi v ChatGPT in odgovor vrni z gumbom **Prilepi spremembe programa**. Pred shranjevanjem vidiš vse spremembe.
+- **Jedilnik:** obrok označi z gumbom **Pojedeno**. **Nakupovalni seznam** sešteje količine za 1 do 14 dni.

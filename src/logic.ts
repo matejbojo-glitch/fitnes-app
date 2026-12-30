@@ -29,7 +29,7 @@ export function groups(list: Exercise[]): Exercise[][] {
 export const groupLabel = (g: Exercise[]) =>
   g[0].sec ? `Krožni trening · ${plural(g[0].sets, 'krog', 'kroga', 'krogi', 'krogov')}` : `Superset · ${nSets(g[0].sets)}`
 
-const pick = (reps: string, i: number) => {
+export const pick = (reps: string, i: number) => {
   const p = reps.split(',').map(x => x.trim())
   return p[Math.min(i, p.length - 1)]
 }
@@ -79,4 +79,4 @@ export function isProgram(x: any): x is Program {
 export const isRec = (r: any): r is Rec =>
   !!r && typeof r.id === 'string' && typeof r.date === 'string' && !!r.data && !isNaN(Date.parse(r.updated_at)) &&
   (r.kind !== 'program' || isProgram(r.data)) && (r.kind !== 'session' || Array.isArray(r.data.sets)) &&
-  ['program', 'session', 'plan', 'body', 'water', 'sleep', 'cardio', 'profile', 'watch', 'day', 'menu'].includes(r.kind) && (r.kind !== 'menu' || Array.isArray(r.data.meals))
+  ['program', 'session', 'plan', 'body', 'water', 'sleep', 'cardio', 'profile', 'watch', 'day', 'menu', 'eaten', 'shop'].includes(r.kind) && (r.kind !== 'menu' || Array.isArray(r.data.meals)) && (!['eaten', 'shop'].includes(r.kind) || Array.isArray(r.data.done))

@@ -3,6 +3,7 @@ import type { Rec, SetLog, Workout } from './types'
 import { fmtSec, lastSet, num, show, steps } from './logic'
 import { activeKey, put } from './store'
 import { About, find } from './Catalog'
+import { advise } from './insights'
 import { Icon, Sheet } from './ui'
 
 export type Active = { w: Workout; i: number; start: number; sets: (SetLog & { step: number })[]; phase: 'work' | 'rest'; until: number | null }
@@ -27,12 +28,16 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
   const s = list[Math.min(a.i, list.length - 1)], done = a.i >= list.length
   const saved = a.sets.find(x => x.step === a.i)
   const prev = useMemo(() => saved ?? [...a.sets].reverse().find(x => x.ex === s.ex.name && x.kg != null) ?? lastSet(recs, s.ex.name, s.set), [a.i])
+  const advice = useMemo(() => advise(recs, a.w.id, s.ex), [a.i])
+  // Predlog velja, dokler v tem treningu ne izbereš druge teže.
+  const mine = [...a.sets].reverse().find(x => x.ex === s.ex.name && x.kg != null), hint = !saved && advice && (!mine || mine.kg === advice.kg[mine.set - 1]) ? advice.kg[s.set - 1] : undefined
   const [kg, setKg] = useState(''), [reps, setReps] = useState('')
   const finished = useRef(false), [help, setHelp] = useState(false), item = find(s.ex.name)
 
   useEffect(() => { if (!finished.current) saveActive(a) }, [a])
   useEffect(() => {
-    setKg(prev?.kg != null ? show(prev.kg).replace(/\./g, '') : '')
+    const k = hint ?? prev?.kg
+    setKg(k != null ? show(k).replace(/\./g, '') : '')
     setReps(saved?.reps != null ? String(saved.reps) : /^\d+$/.test(s.target) ? s.target : prev?.reps != null ? String(prev.reps) : '')
   }, [a.i])
   useEffect(() => {
@@ -93,7 +98,8 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
               <div className="inputs"><label>Teža (kg)<input inputMode="decimal" value={kg} onChange={e => setKg(e.target.value)} placeholder="–" aria-invalid={badKg} /></label>
                 <label>{/kcal/.test(s.target) ? 'Kalorije' : 'Ponovitve'}<input inputMode="numeric" value={reps} onChange={e => setReps(e.target.value)} placeholder="–" aria-invalid={badReps} /></label></div>
               <p className="muted small">{prev && !saved ? `Nazadnje: ${prev.kg != null ? show(prev.kg) + ' kg × ' : ''}${prev.reps ?? '–'}` : 'Polji lahko pustiš prazni.'}</p>
-              <button className="cta" disabled={badKg || badReps} onClick={() => complete({ ex: s.ex.name, set: s.set, kg: num(kg), reps: num(reps) })}>Serija opravljena</button></>}
+              {hint != null && advice && <p className={`advice ${advice.dir}`}><b>Predlog: {show(hint)} kg</b> {advice.why}</p>}
+              <button className="cta" disabled={badKg || badReps} onClick={() => complete({ ex: s.ex.name, set: s.set, kg: num(kg), reps: num(reps), goal: s.target })}>Serija opravljena</button></>}
         </main>}
     {help && item && <Sheet title={item.name} onClose={() => setHelp(false)}><About key={item.name} x={item} /></Sheet>}
     <footer className="pfoot"><button disabled={a.i === 0} onClick={() => go(a.i - 1)}><Icon n="prev" s={18} />Nazaj</button>

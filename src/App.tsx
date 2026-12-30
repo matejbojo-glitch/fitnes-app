@@ -10,6 +10,9 @@ import { useWatchError, WatchSheet } from './WatchSheet'
 import { APK, native, newer } from './watch'
 import { pair, typeName, type WatchData } from './watch-data'
 import { MenuTab } from './MenuTab'
+import { adviceKg, advise } from './insights'
+import { ReadyCard, WeekCard } from './WeekSheet'
+import { CoachBox } from './CoachBox'
 import { BODY, Editor, History, LogForm, type LogKind } from './Forms'
 
 export function App() {
@@ -78,7 +81,7 @@ function Main() {
       <main className="page detail"><h1>{w.title}</h1><p className="muted">{w.focus}</p><p className="meta"><Icon n="clock" s={18} />pribl. {w.min} min<Icon n="gym" s={18} />{w.exercises.length ? nEx(w.exercises.length) : 'vaje manjkajo'}</p>
         {!w.exercises.length && <div className="empty"><h2>Vaje še niso vpisane</h2><p className="muted">Vpiši jih ali začni s kopijo podobnega treninga.</p><button className="cta" onClick={() => setModal({ t: 'edit', w })}>Vpiši vaje</button></div>}
         {groups(w.exercises).map((g, i, arr) => <section key={i}><div className={g.length > 1 ? 'group multi' : 'group'}>{g.length > 1 && <h3>{groupLabel(g)}</h3>}
-          {g.map((e, k) => <div key={k}><button className="ex" onClick={() => setModal({ t: 'hist', name: e.name })}><Tile name={e.name} /><span><b>{e.name}</b><small>{g.length > 1 && !e.sec ? target(e).replace(/^\d+ × /, '') : target(e)}</small></span></button>
+          {g.map((e, k) => <div key={k}><button className="ex" onClick={() => setModal({ t: 'hist', name: e.name })}><Tile name={e.name} /><span><b>{e.name}</b><small>{g.length > 1 && !e.sec ? target(e).replace(/^\d+ × /, '') : target(e)}</small>{(a => a && <small className={`advice ${a.dir}`}>Predlog: {adviceKg(a)}</small>)(advise(recs, w.id, e))}</span></button>
             {k < g.length - 1 && e.rest > 0 && <p className="rest">Počitek {e.rest} s</p>}</div>)}</div>
           {i < arr.length - 1 && g[g.length - 1].rest > 0 && <p className="rest">Počitek {g[g.length - 1].rest} s</p>}</section>)}</main>
       {w.exercises.length > 0 && <div className="startbar"><button className="cta" onClick={() => active?.w.id === w.id ? setPlaying(true) : start(w)}>{active?.w.id === w.id ? 'Nadaljuj trening' : 'Začni trening'}</button></div>}</>
@@ -89,14 +92,15 @@ function Main() {
           {old > 0 && <div className="card move"><b>Na tej napravi so podatki izpred prijave</b><p className="muted">Zapisov: {old}. Prenesi jih, če so tvoji.</p>
             <button className="cta" onClick={() => { if (moveLocal()) { setOld(0); setMsg('Podatki so v tvojem računu.') } else setMsg('Prenos ni uspel. Podatki so še na napravi.') }}>Prenesi v moj račun</button>
             <button className="link wide" onClick={() => setOld(0)}>Ne zdaj</button></div>}
-          {tab === 'home' && <><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{dayView(day)}
+          {tab === 'home' && <><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{day === dayKey() && <ReadyCard recs={recs} />}{dayView(day)}
             {!program ? missing : day === dayKey() && (() => { const n = nextWorkout(program, recs); return n && <><h2>Naslednji v programu</h2><Row w={n} onClick={() => setOpen(n.id)} /></> })()}
+            <WeekCard recs={recs} program={program} />
             <Progress recs={recs} onLog={k => setModal({ t: 'log', k })} onWatch={() => setModal({ t: 'watch' })} /></>}
           {tab === 'cal' && <><Month day={day} set={setDay} recs={recs} /><h2>{fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>{dayView(day)}</>}
           {tab === 'gym' && (!program ? missing : <><h1>{program.title}</h1><p className="muted">{fmtDay(program.from)} – {fmtDay(program.to, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
             {SEC.map(([s, label]) => { const l = program.workouts.filter(x => x.section === s); return l.length > 0 && <section key={s}><h2>{label}</h2>
               {s === 'program' ? <>{(all ? l : l.slice(0, 6)).map(x => <Row key={x.id} w={x} onClick={() => setOpen(x.id)} />)}{l.length > 6 && <button className="link wide" onClick={() => setAll(!all)}>{all ? 'Pokaži manj' : `Pokaži vse (${l.length})`}</button>}</>
-                : <div className="tiles">{l.map(x => <button key={x.id} className="card" onClick={() => setOpen(x.id)}><b>{x.title}</b><small>{x.min} min · {nEx(x.exercises.length)}</small></button>)}</div>}</section> })}<button className="ghost wide" onClick={() => setModal({ t: 'new' })}>Nov trening</button></>)}
+                : <div className="tiles">{l.map(x => <button key={x.id} className="card" onClick={() => setOpen(x.id)}><b>{x.title}</b><small>{x.min} min · {nEx(x.exercises.length)}</small></button>)}</div>}</section> })}<button className="ghost wide" onClick={() => setModal({ t: 'new' })}>Nov trening</button><CoachBox recs={recs} program={program} say={setMsg} /></>)}
           {tab === 'food' && <MenuTab recs={recs} say={setMsg} />}
           {tab === 'list' && <><h1>Vaje</h1><Picker picked={picked} onPick={setPicked} /></>}
         </main>
@@ -151,10 +155,11 @@ const WatchInfo = ({ w }: { w: WatchData }) => <div className="card watchinfo"><
 const dur = (min: number) => `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`
 
 function DayList({ d, recs, pairs, program, onWorkout, onSession }: { d: string; recs: Rec[]; pairs: ReturnType<typeof pair>; program?: Program; onWorkout: (id: string) => void; onSession: (r: Rec) => void }) {
-  const l = recs.filter(r => r.date === d && ['session', 'plan', 'cardio', 'water', 'sleep', 'body', 'watch', 'day'].includes(r.kind) && !pairs.used.has(r.id))
+  const l = recs.filter(r => r.date === d && ['session', 'plan', 'cardio', 'water', 'sleep', 'body', 'watch', 'day', 'eaten'].includes(r.kind) && (r.kind !== 'eaten' || r.data.done.length > 0) && !pairs.used.has(r.id))
     .sort((a, b) => Number(a.kind === 'day') - Number(b.kind === 'day'))
   if (!l.length) return <p className="none">Za ta dan ni vnosov.</p>
   const text = (r: Rec): [string, string] => r.kind === 'cardio' ? [r.data.type, [`${show(r.data.min)} min`, r.data.km && `${show(r.data.km)} km`, r.data.kcal && `${show(r.data.kcal)} kcal`].filter(Boolean).join(' · ')]
+    : r.kind === 'eaten' ? ['Jedilnik', `Pojedeni obroki: ${r.data.done.length} od ${r.data.total}`]
     : r.kind === 'water' ? ['Voda', `${show(r.data.ml)} ml`] : r.kind === 'watch' ? [typeName(r.data.type), 'Z ure · ' + watchText(r.data)]
     : r.kind === 'sleep' ? ['Spanec', [dur(r.data.hours * 60), r.data.deep && `globok ${dur(r.data.deep)}`, r.data.rem && `REM ${dur(r.data.rem)}`].filter(Boolean).join(' · ')] : ['Meritve', BODY.filter(([k]) => r.data[k] != null).map(([k, n, u]) => `${n} ${show(r.data[k])} ${u}`).join(' · ')]
   return <div className="daylist">{l.map(r => {
