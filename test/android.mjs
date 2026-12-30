@@ -11,12 +11,15 @@ for (let i = 0; i < 40 && !page; i++) { await wait(1000); try { const pid = Stri
 assert(page, 'Aplikacija se ni odprla')
 const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => ws.addEventListener('open', r))
 let n = 0
-const js = async text => { const id = ++n; ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: `(async()=>{${text}})()`, awaitPromise: true, returnByValue: true } })); const m = await new Promise(r => ws.addEventListener('message', function f(e) { const x = JSON.parse(e.data); if (x.id === id) { ws.removeEventListener('message', f); r(x) } })); if (m.result.exceptionDetails) throw Error(JSON.stringify(m.result.exceptionDetails.exception)); return m.result.result.value }
+const js = async text => { const id = ++n; ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: `(async()=>{${text}})()`, awaitPromise: true, returnByValue: true } })); const m = await new Promise(r => ws.addEventListener('message', function f(e) { const x = JSON.parse(e.data); if (x.id === id) { ws.removeEventListener('message', f); r(x) } })); if (m.error) throw Error('DevTools: ' + m.error.message); if (m.result.exceptionDetails) throw Error(JSON.stringify(m.result.exceptionDetails.exception)); return m.result.result.value }
+// Med nalaganjem se okolje strani zamenja, zato prvi ukazi še ne uspejo.
+const ready = async () => { let e; for (let i = 0; i < 60; i++) { try { if (await js("return document.readyState==='complete'&&!!document.querySelector('nav button')")) return } catch (x) { e = x } await wait(500) } throw Error('Stran se ni naložila. ' + (e?.message ?? '')) }
+await ready(); await wait(500)
 const H = `const W=ms=>new Promise(r=>setTimeout(r,ms)),top=()=>[...document.querySelectorAll('dialog[open]')].pop()||document,B=t=>[...top().querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||b.textContent).trim().startsWith(t)),C=async t=>{const b=B(t);if(!b)throw Error('ni gumba '+t);b.click();await W(400)};`
 // Trening, vpisan v aplikaciji včeraj 17:05-17:55; ura ga je beležila 17:00-18:00.
 await js(`${H} for(let i=0;i<40&&!B('Profil');i++)await W(500); const d=new Date();d.setDate(d.getDate()-1);d.setHours(17,5,0,0);const p=n=>String(n).padStart(2,'0');
 localStorage.setItem('trening:local',JSON.stringify({recs:[{id:'t1',kind:'session',date:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),updated_at:new Date().toISOString(),deleted:false,data:{workoutId:'A1',title:'A1 Full Body',start:+d,end:+d+50*60000,sets:[{ex:'RDL (BB)',set:1,kg:80,reps:8}]}}],dirty:[]}));setTimeout(()=>location.reload(),50)`)
-await wait(4000)
+await wait(1500); await ready()
 const text = await js(`${H} await C('Profil'); await C('Športna ura'); await C('Poveži s Health'); for(let i=0;i<60&&!/Preneseno|Ni novih/.test(top().innerText);i++)await W(500); return top().innerText`)
 console.log(text); shot('1-povezava')
 assert.match(text, /Preneseno/)
