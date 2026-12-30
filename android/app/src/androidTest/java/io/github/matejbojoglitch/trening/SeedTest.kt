@@ -24,7 +24,10 @@ class SeedTest {
         val off = zone.rules.getOffset(at(12))
         val meta = Metadata.manualEntry()
         val sleepStart = at(0).minus(Duration.ofMinutes(60))
+        val old = LocalDate.now(zone).minusDays(200).atTime(10, 0).atZone(zone)
         val list = listOf(
+            ExerciseSessionRecord(startTime = old.toInstant(), startZoneOffset = old.offset, endTime = old.plusHours(1).toInstant(), endZoneOffset = old.offset, metadata = meta, exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_HIKING),
+            ActiveCaloriesBurnedRecord(startTime = old.toInstant(), startZoneOffset = old.offset, endTime = old.plusHours(1).toInstant(), endZoneOffset = old.offset, energy = Energy.kilocalories(333.0), metadata = meta),
             ExerciseSessionRecord(startTime = at(17), startZoneOffset = off, endTime = at(18), endZoneOffset = off, metadata = meta, exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING),
             ExerciseSessionRecord(startTime = at(8), startZoneOffset = off, endTime = at(8, 30), endZoneOffset = off, metadata = meta, exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_RUNNING),
             HeartRateRecord(startTime = at(17), startZoneOffset = off, endTime = at(18), endZoneOffset = off, metadata = meta,

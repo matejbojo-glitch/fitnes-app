@@ -12,7 +12,7 @@ export type Draft = { id: string; kind: Kind; date: string; data: any }
 export type WatchData = { type: string; start: number; end: number; min: number; km?: number; kcal?: number; hrAvg?: number; hrMax?: number; source?: string }
 
 const NAMES: Record<string, string> = {
-  running: 'Tek', runningTreadmill: 'Tek na stezi', trackAndField: 'Tek', walking: 'Hoja', hiking: 'Pohod', cycling: 'Kolesarjenje', bikingStationary: 'Sobno kolo', swimming: 'Plavanje', swimmingPool: 'Plavanje v bazenu', swimmingOpenWater: 'Plavanje v odprti vodi',
+  other: 'Trening', cardio: 'Kardio', running: 'Tek', runningTreadmill: 'Tek na stezi', trackAndField: 'Tek', walking: 'Hoja', hiking: 'Pohod', cycling: 'Kolesarjenje', bikingStationary: 'Sobno kolo', swimming: 'Plavanje', swimmingPool: 'Plavanje v bazenu', swimmingOpenWater: 'Plavanje v odprti vodi',
   rowing: 'Veslanje', rowingMachine: 'Veslaški ergometer', elliptical: 'Eliptik', stairClimbing: 'Stopnice', stairs: 'Stopnice', stairClimbingMachine: 'Stopniščna naprava', strengthTraining: 'Trening za moč', traditionalStrengthTraining: 'Trening za moč', functionalStrengthTraining: 'Funkcionalna vadba', weightlifting: 'Dvigovanje uteži', calisthenics: 'Vadba z lastno težo',
   highIntensityIntervalTraining: 'Intervalni trening', crossTraining: 'Križni trening', bootCamp: 'Vodena vadba', exerciseClass: 'Vodena vadba', yoga: 'Joga', pilates: 'Pilates', stretching: 'Raztezanje', flexibility: 'Raztezanje', guidedBreathing: 'Dihalne vaje', meditation: 'Meditacija', dancing: 'Ples', dance: 'Ples', boxing: 'Boks', martialArts: 'Borilne veščine',
   soccer: 'Nogomet', basketball: 'Košarka', volleyball: 'Odbojka', handball: 'Rokomet', tennis: 'Tenis', tableTennis: 'Namizni tenis', badminton: 'Badminton', squash: 'Skvoš', hockey: 'Hokej', iceHockey: 'Hokej na ledu', skating: 'Drsanje', iceSkating: 'Drsanje', skatingSports: 'Drsanje', skiing: 'Smučanje', downhillSkiing: 'Smučanje', crossCountrySkiing: 'Tek na smučeh', snowboarding: 'Deskanje na snegu', snowshoeing: 'Krpljanje', climbing: 'Plezanje', rockClimbing: 'Plezanje', golf: 'Golf', paddling: 'Veslanje na vodi', jumpRope: 'Kolebnica',
@@ -22,7 +22,7 @@ const r = (n: number | undefined, d = 0) => n == null || !Number.isFinite(n) ? u
 const ms = (s: string) => Date.parse(s)
 const clean = (o: any) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null))
 /** Delež prekrivanja glede na krajši interval. */
-const overlap = (a: { start: number; end: number }, b: { start: number; end: number }) =>
+export const overlap = (a: { start: number; end: number }, b: { start: number; end: number }) =>
   Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start)) / Math.max(1, Math.min(a.end - a.start, b.end - b.start))
 
 /**
@@ -101,8 +101,9 @@ const score = (w: RawWorkout) => (w.totalEnergyBurned ? 1 : 0) + (w.hrAvg ? 1 : 
 const canon = (o: any) => JSON.stringify(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1))
 /** Samo novi in spremenjeni zapisi. Kar je uporabnik izbrisal, ostane izbrisano. */
 export function changed(have: Rec[], drafts: Draft[], now = new Date().toISOString()): Rec[] {
-  const m = new Map(have.map(x => [x.id, x]))
-  return drafts.filter(d => { const h = m.get(d.id); return !h || (!h.deleted && canon(h.data) !== canon(d.data)) }).map(d => ({ ...d, updated_at: now, deleted: false }))
+  const m = new Map(have.map(x => [x.id, x])), watch = have.filter(x => x.kind === 'watch')
+  // Isti trening je lahko že uvožen iz datoteke ali druge aplikacije z malo drugačnim začetkom.
+  return drafts.filter(d => { const h = m.get(d.id); return h ? (!h.deleted && canon(h.data) !== canon(d.data)) : !(d.kind === 'watch' && watch.some(x => overlap(x.data, d.data) >= .5)) }).map(d => ({ ...d, updated_at: now, deleted: false }))
 }
 
 /** Trening z ure pripiše treningu iz aplikacije, če se časa prekrivata. Izračuna se sproti, zato vrstni red prenosa ni pomemben. */

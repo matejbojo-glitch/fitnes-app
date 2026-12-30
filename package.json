@@ -7,7 +7,7 @@
     "dev": "vite --port 5173 --strictPort",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vite build --ssr test/watch-data.test.ts --outDir node_modules/.test --logLevel error && node node_modules/.test/watch-data.test.js && vite build --ssr test/menu.test.ts --outDir node_modules/.test --logLevel error && node node_modules/.test/menu.test.js"
+    "test": "node test/run.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",

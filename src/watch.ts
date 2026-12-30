@@ -3,7 +3,7 @@ import { App as Native } from '@capacitor/app'
 import { Health, type HealthDataType } from '@capgo/capacitor-health'
 import { dayKey, parseDay } from './logic'
 import { currentUser, putAll, state } from './store'
-import { build, changed, type Raw } from './watch-data'
+import { build, changed, total, type Raw, type RawWorkout } from './watch-data'
 
 export const WEB = 'https://matejbojo-glitch.github.io/fitnes-app/'
 export const APK = 'https://github.com/matejbojo-glitch/fitnes-app/releases/latest/download/moj-trening.apk'
@@ -59,6 +59,32 @@ async function read(s: Saved) {
   const recs = changed(state().recs, build(raw, dayKey(d0)))
   if (recs.length) putAll(recs)
   save({ on: true, last: Date.now(), denied: p.readDenied.length })
+  return recs.length
+}
+
+/** Starejši treningi, če jih je ura ali Samsung Health zapisal v Health Connect. Podrobnosti se nehajo brati, ko Health Connect omeji število branj. */
+export async function history(): Promise<number> {
+  const uid = currentUser(), p = await Health.requestAuthorization({ read: READ, requestHistoryAccess: true })
+  if (!p.readAuthorized.includes('workouts')) throw Error('Dostop do treningov ni dovoljen.')
+  if (!p.historyAccessAuthorized) throw Error('Dovoli tudi dostop do preteklih podatkov, nato poskusi znova.')
+  const end = new Date(), list = (await Health.queryWorkouts({ startDate: '2010-01-01T00:00:00.000Z', endDate: end.toISOString(), limit: 0, ascending: false })).workouts
+  const raw: Raw = { workouts: [], sleep: [], days: {}, points: {}, spans: { calories: [], totalCalories: [], distance: [] } }
+  let more = true
+  for (const w of list) {
+    const x: RawWorkout = { ...w }, q = { startDate: w.startDate, endDate: w.endDate }
+    if (more && w.endDate > w.startDate) try {
+      const h = (await Health.queryAggregated({ dataType: 'heartRate', ...q, bucket: 'day', aggregation: ['average', 'max'] })).samples[0]?.values
+      x.hrAvg = h?.average; x.hrMax = h?.max
+      const kcal = (await Health.readSamples({ dataType: 'calories', ...q, limit: 0 })).samples
+      raw.spans.calories!.push(...kcal)
+      if (!total(kcal, Date.parse(w.startDate), Date.parse(w.endDate))) raw.spans.totalCalories!.push(...(await Health.readSamples({ dataType: 'totalCalories', ...q, limit: 0 })).samples)
+    } catch { more = false }
+    raw.workouts.push(x)
+  }
+  if (uid !== currentUser()) return 0
+  // Zapisi, ki že obstajajo, ostanejo, kot so.
+  const have = new Set(state().recs.map(r => r.id)), recs = changed(state().recs, build(raw, '2010-01-01').filter(d => d.kind === 'watch' && !have.has(d.id)))
+  if (recs.length) putAll(recs)
   return recs.length
 }
 

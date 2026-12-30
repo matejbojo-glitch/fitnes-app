@@ -32,6 +32,12 @@ assert.deepEqual([moc.min, moc.kcal, moc.hrAvg, moc.hrMax], [60, 410, 120, 140])
 assert.deepEqual([by('sleep').hours, by('sleep').deep, by('body').weight, by('day').steps, by('day').rhr], [6.5, 120, 82.4, 8432, 52])
 const again = await js(`${H} await C('Prenesi zdaj'); for(let i=0;i<60&&!/Preneseno|Ni novih/.test(top().innerText);i++)await W(500); return top().innerText`)
 assert.match(again, /Ni novih podatkov/); assert.equal((await read()).length, recs.length)
+// Starejši treningi iz Health Connecta in uvoz datoteke.
+const old = await js(`${H} await C('Poišči stare'); for(let i=0;i<60&&!/Preneseno|Ni novih/.test(top().innerText);i++)await W(500); return top().innerText`)
+assert.match(old, /Preneseno/)
+const hik = (await read()).filter(r => r.kind === 'watch' && r.data.type === 'hiking'); assert.deepEqual(hik.map(r => [r.data.min, r.data.kcal]), [[60, 333]])
+const imp = await js(`${H} window.confirm=()=>true; const j=JSON.stringify([{summarizedActivitiesExport:[{activityType:'running',startTimeGmt:Date.UTC(2022,3,1,8),duration:36e5,distance:1e6,calories:2095}]}]); const t=new DataTransfer(); t.items.add(new File([j],'a_summarizedActivities.json')); const e=top().querySelector('input[type=file]'); e.files=t.files; e.dispatchEvent(new Event('change',{bubbles:true})); for(let i=0;i<40&&!/Uvoženo/.test(top().innerText);i++)await W(250); return top().querySelector('.old').textContent`)
+console.log(imp); assert.match(imp, /Uvoženo.*: 1\./); shot('5-uvoz')
 // Sistemski gumb Nazaj zapre okno.
 adb('shell', 'input', 'keyevent', 'BACK')
 assert.equal(await js(`for(let i=0;i<20&&document.querySelector('dialog[open]');i++)await new Promise(r=>setTimeout(r,250)); return document.querySelectorAll('dialog[open]').length`), 0)

@@ -203,3 +203,13 @@ Vsak uporabnik ima na zavihku **Jedilnik** svoj jedilnik.
 3. V aplikaciji izberi **Prilepi nov jedilnik**, nato **Preglej** in **Shrani**.
 
 Prilepiš lahko tudi besedilo ali tabelo iz e-pošte. Vrstica `Velja od: 5. 1. 2027` določi začetek; do takrat velja prejšnji jedilnik. Brez nje velja od danes. Prejšnji jedilniki ostanejo shranjeni.
+
+## Stari treningi iz ure
+
+Odpri **Profil > Športna ura > Stari treningi**. Uvoz deluje na telefonu in računalniku. Pred uvozom vidiš število treningov in obdobje, ponovni uvoz pa ne naredi dvojnikov.
+
+- **Garmin:** na https://www.garmin.com/account/datamanagement/ zahtevaj izvoz podatkov. Povezava pride po e-pošti, navadno v nekaj dneh, lahko pa traja do 30 dni. Prejeto datoteko ZIP izberi v aplikaciji, brez razpakiranja. Uvozijo se treningi, spanec, koraki in utrip.
+- **Samsung Health:** ⋮ > **Nastavitve** > **Prenos osebnih podatkov**. V mapi **Prenosi > Samsung Health** izberi datoteko `com.samsung.shealth.exercise.` z datumom na koncu. Uvozijo se treningi.
+- **Health Connect (samo Android):** gumb **Poišči stare v Health Connectu** prenese vse starejše treninge, ki so tam že shranjeni.
+
+Obliki izvozov nista uradno dokumentirani in se lahko spremenita. Pretvorba je v `src/import.ts`, preizkusi v `test/import.test.ts`.
