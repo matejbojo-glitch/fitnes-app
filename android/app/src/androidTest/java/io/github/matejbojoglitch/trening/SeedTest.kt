@@ -15,9 +15,10 @@ class SeedTest {
     @Test fun seed() = runBlocking {
         val ins = InstrumentationRegistry.getInstrumentation()
         val ctx = ins.targetContext
-        ctx.packageManager.getPackageInfo(ctx.packageName, android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions!!
+        val wanted = ctx.packageManager.getPackageInfo(ctx.packageName, android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions!!
             .filter { it.startsWith("android.permission.health.") }
-            .forEach { p -> runCatching { ins.uiAutomation.grantRuntimePermission(ctx.packageName, p) }.onFailure { println("brez dovoljenja: " + p) } }
+        fun grant() = wanted.forEach { p -> runCatching { ins.uiAutomation.grantRuntimePermission(ctx.packageName, p) }.onFailure { println("brez dovoljenja: " + p) } }
+        grant()
         val zone = ZoneId.systemDefault()
         val day = LocalDate.now(zone).minusDays(1)
         fun at(h: Int, m: Int = 0): Instant = day.atTime(h, m).atZone(zone).toInstant()
@@ -42,6 +43,20 @@ class SeedTest {
                 SleepSessionRecord.Stage(at(2), at(4), SleepSessionRecord.STAGE_TYPE_DEEP),
                 SleepSessionRecord.Stage(at(4), at(4, 30), SleepSessionRecord.STAGE_TYPE_AWAKE),
                 SleepSessionRecord.Stage(at(4, 30), at(6), SleepSessionRecord.STAGE_TYPE_REM))))
-        assertEquals(list.size, HealthConnectClient.getOrCreate(ctx).insertRecords(list).recordIdsList.size)
+        // Takoj po zagonu telefona dovoljenja lahko začnejo veljati z zamikom; zavrnjen vnos ne zapiše ničesar.
+        val client = HealthConnectClient.getOrCreate(ctx)
+        val until = System.currentTimeMillis() + 90_000
+        var saved = -1
+        while (saved < 0) {
+            try {
+                saved = client.insertRecords(list).recordIdsList.size
+            } catch (e: SecurityException) {
+                if (System.currentTimeMillis() > until) throw e
+                println("Health Connect še ni pripravljen: " + e.message)
+                kotlinx.coroutines.delay(3000)
+                grant()
+            }
+        }
+        assertEquals(list.size, saved)
     }
 }
