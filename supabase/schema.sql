@@ -2,7 +2,7 @@
 create table if not exists public.records (
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   id text not null,
-  kind text not null check (kind in ('program','session','plan','body','water','sleep','cardio','profile','watch','day')),
+  kind text not null check (kind in ('program','session','plan','body','water','sleep','cardio','profile','watch','day','menu')),
   date date not null,
   data jsonb not null,
   updated_at timestamptz not null,

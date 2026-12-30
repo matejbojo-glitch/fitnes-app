@@ -9,6 +9,7 @@ import { AddTo, Picker, type Item } from './Catalog'
 import { useWatchError, WatchSheet } from './WatchSheet'
 import { APK, native, newer } from './watch'
 import { pair, typeName, type WatchData } from './watch-data'
+import { MenuTab } from './MenuTab'
 import { BODY, Editor, History, LogForm, type LogKind } from './Forms'
 
 export function App() {
@@ -26,7 +27,7 @@ export function App() {
   return open === uid ? <Main key={uid} /> : null
 }
 
-type Tab = 'home' | 'cal' | 'gym' | 'list'
+type Tab = 'home' | 'cal' | 'gym' | 'list' | 'food'
 type Modal = { t: 'add' } | { t: 'log'; k: LogKind } | { t: 'profile' } | { t: 'plan'; w: Workout } | { t: 'pick' } | { t: 'edit'; w: Workout } | { t: 'hist'; name: string } | { t: 'session'; r: Rec } | { t: 'addto' } | { t: 'new' } | { t: 'watch' }
 const SEC: [Section, string][] = [['ogrevanje', 'Ogrevanje'], ['program', 'Program'], ['abs', 'Trebuh in zaključek']]
 
@@ -96,10 +97,11 @@ function Main() {
             {SEC.map(([s, label]) => { const l = program.workouts.filter(x => x.section === s); return l.length > 0 && <section key={s}><h2>{label}</h2>
               {s === 'program' ? <>{(all ? l : l.slice(0, 6)).map(x => <Row key={x.id} w={x} onClick={() => setOpen(x.id)} />)}{l.length > 6 && <button className="link wide" onClick={() => setAll(!all)}>{all ? 'Pokaži manj' : `Pokaži vse (${l.length})`}</button>}</>
                 : <div className="tiles">{l.map(x => <button key={x.id} className="card" onClick={() => setOpen(x.id)}><b>{x.title}</b><small>{x.min} min · {nEx(x.exercises.length)}</small></button>)}</div>}</section> })}<button className="ghost wide" onClick={() => setModal({ t: 'new' })}>Nov trening</button></>)}
+          {tab === 'food' && <MenuTab recs={recs} say={setMsg} />}
           {tab === 'list' && <><h1>Vaje</h1><Picker picked={picked} onPick={setPicked} /></>}
         </main>
-        {tab === 'list' ? picked.length > 0 && <div className="pickbar"><button className="link" onClick={() => setPicked([])}>Počisti</button><button className="cta" onClick={() => setModal({ t: 'addto' })}>Dodaj v trening ({picked.length})</button></div> : <button className="fab" aria-label="Dodaj" onClick={() => setModal({ t: 'add' })}><Icon n="plus" s={28} /></button>}
-        <nav>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program'], ['list', 'Vaje']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}><Icon n={t} />{l}</button>)}</nav></>}
+        {tab === 'list' ? picked.length > 0 && <div className="pickbar"><button className="link" onClick={() => setPicked([])}>Počisti</button><button className="cta" onClick={() => setModal({ t: 'addto' })}>Dodaj v trening ({picked.length})</button></div> : tab !== 'food' && <button className="fab" aria-label="Dodaj" onClick={() => setModal({ t: 'add' })}><Icon n="plus" s={28} /></button>}
+        <nav>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program'], ['food', 'Jedilnik'], ['list', 'Vaje']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}><Icon n={t} />{l}</button>)}</nav></>}
 
     {modal?.t === 'add' && <Sheet title="Dodaj" onClose={close}><div className="menu"><button onClick={() => setModal({ t: 'pick' })}><Icon n="gym" />Trening</button>
       {([['cardio', 'Kardio', 'run'], ['water', 'Voda', 'water'], ['body', 'Meritve', 'body'], ['sleep', 'Spanec', 'moon']] as const).map(([k, l, i]) => <button key={k} onClick={() => setModal({ t: 'log', k })}><Icon n={i} />{l}</button>)}</div></Sheet>}

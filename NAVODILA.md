@@ -193,3 +193,13 @@ Potrebuješ Android 9 ali novejši, za Garmin pa Android 14. Na nekaterih starej
 Ob spremembi kode GitHub sam preizkusi in objavi novo različico. Aplikacija to pokaže na začetnem zaslonu; prenesi jo in namesti čez staro.
 
 **Podpisni ključ:** datoteki `private/trening.p12` in `private/trening-geslo.txt` varno shrani še drugam in ju nikoli ne objavi. Brez njiju novih različic ni mogoče namestiti čez staro.
+
+## Jedilnik
+
+Vsak uporabnik ima na zavihku **Jedilnik** svoj jedilnik.
+
+1. Izberi **Kopiraj za ChatGPT** in besedilo prilepi v pogovor. Vsebuje pravila zapisa in trenutni jedilnik.
+2. S ChatGPT se dogovori o spremembah in kopiraj končni jedilnik.
+3. V aplikaciji izberi **Prilepi nov jedilnik**, nato **Preglej** in **Shrani**.
+
+Prilepiš lahko tudi besedilo ali tabelo iz e-pošte. Vrstica `Velja od: 5. 1. 2027` določi začetek; do takrat velja prejšnji jedilnik. Brez nje velja od danes. Prejšnji jedilniki ostanejo shranjeni.
