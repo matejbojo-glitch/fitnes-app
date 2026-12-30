@@ -48,9 +48,9 @@ await js(`${H} await C('Domov'); [...document.querySelectorAll('h2')].find(x=>x.
 assert.equal(await js(`return document.documentElement.scrollWidth>innerWidth`), false)
 const menu = await js(`${H} await C('Jedilnik'); await C('Prilepi'); const e=top().querySelector('textarea'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Preizkus\\nObrok 1\\n- Jajca | 100 g | kuhana'); e.dispatchEvent(new Event('input',{bubbles:true})); await W(200); await C('Preglej'); await C('Shrani'); await W(300); scrollTo(0,0); return document.querySelector('main').innerText`); shot('4-jedilnik')
 assert.match(menu, /Preizkus[\s\S]*Obrok 1[\s\S]*Jajca[\s\S]*100 g/)
-// Odkljukan obrok, nakupovalni seznam in tedenski pregled.
+// Odkljukan obrok, nakupovalni seznam in tedenski pregled. Izbran je še včerajšnji dan; pripravljenost se pokaže le pri današnjem.
 const buy = await js(`${H} await C('Obrok 1: pojedeno'); await C('Nakupovalni'); return top().innerText`); shot('6-nakup')
 assert.match(buy, /Jajca[\s\S]*700 g/); assert.deepEqual((await read()).filter(r => r.kind === 'eaten').map(r => [r.data.done.length, r.data.total]), [[1, 1]])
-const wk = await js(`${H} await C('Zapri'); await C('Domov'); document.querySelector('.weekcard').click(); await W(400); if(!/Dvignjeno skupaj/.test(top().innerText))throw Error(top().innerText); return top().innerText+document.querySelector('.ready')?.innerText`); console.log(wk); shot('7-teden')
+const wk = await js(`${H} await C('Zapri'); await C('Domov'); if(document.querySelector('.ready'))throw Error('pripravljenost pri včerajšnjem dnevu'); document.querySelector('.week .today').click(); await W(400); document.querySelector('.weekcard').click(); await W(400); if(!/Dvignjeno skupaj/.test(top().innerText))throw Error(top().innerText); return top().innerText+document.querySelector('.ready')?.innerText`); console.log(wk); shot('7-teden')
 assert.match(wk, /Pojedeni obroki/); assert.match(wk, /Zbiram podatke/)
 ws.close(); console.log('Preizkus v emulatorju je uspel.')
