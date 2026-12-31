@@ -137,6 +137,11 @@ Na zavihku **Program** izberi **Uvozi datoteko** in datoteko `private/program.js
 - **Android (Chrome):** meni ⋮ > **Dodaj na začetni zaslon**
 - **iPhone (Safari):** Deli > **Dodaj na začetni zaslon**
 
+## Računalnik
+Odpri https://matejbojo-glitch.github.io/fitnes-app/ in se prijavi z istim računom kot na telefonu. Na širokem zaslonu se pokažeta stranski meni in postavitev v več stolpcih.
+
+Za svoje okno in ikono odpri **Profil > Namesti na računalnik** (Chrome ali Edge). Če gumba ni, uporabi namestitev v meniju brskalnika. Na Macu v Safariju izberi **Dodaj v Dock**. Spletna različica se posodablja sama. Podatke z ure še vedno prenaša telefon.
+
 ## Poznejše spremembe
 ```powershell
 git add .

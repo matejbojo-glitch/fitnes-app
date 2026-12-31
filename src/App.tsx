@@ -8,6 +8,7 @@ import { begin, loadActive, Player, saveActive, type Active } from './Player'
 import { AddTo, Picker, type Item } from './Catalog'
 import { useWatchError, WatchSheet } from './WatchSheet'
 import { native } from './watch'
+import { InstallInfo } from './install'
 import { ready, UpdateCard, VersionInfo } from './update'
 import { pair, typeName, type WatchData } from './watch-data'
 import { MenuTab } from './MenuTab'
@@ -95,20 +96,20 @@ function Main() {
           {old > 0 && <div className="card move"><b>Na tej napravi so podatki izpred prijave</b><p className="muted">Zapisov: {old}. Prenesi jih, če so tvoji.</p>
             <button className="cta" onClick={() => { if (moveLocal()) { setOld(0); setMsg('Podatki so v tvojem računu.') } else setMsg('Prenos ni uspel. Podatki so še na napravi.') }}>Prenesi v moj račun</button>
             <button className="link wide" onClick={() => setOld(0)}>Ne zdaj</button></div>}
-          {tab === 'home' && <><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{day === dayKey() && <ReadyCard recs={recs} />}{dayView(day)}
-            {!program ? missing : day === dayKey() && (() => { const n = nextWorkout(program, recs); return n && <><h2>Naslednji v programu</h2><Row w={n} onClick={() => setOpen(n.id)} /></> })()}
-            <WeekCard recs={recs} program={program} />
-            <Progress recs={recs} onLog={k => setModal({ t: 'log', k })} onWatch={() => setModal({ t: 'watch' })} /></>}
-          {tab === 'cal' && <><Month day={day} set={setDay} recs={recs} /><h2>{fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>{dayView(day)}</>}
+          {tab === 'home' && <div className="cols"><div><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{day === dayKey() && <ReadyCard recs={recs} />}{dayView(day)}
+            {!program ? missing : day === dayKey() && (() => { const n = nextWorkout(program, recs); return n && <><h2>Naslednji v programu</h2><Row w={n} onClick={() => setOpen(n.id)} /></> })()}</div>
+            <div><WeekCard recs={recs} program={program} />
+            <Progress recs={recs} onLog={k => setModal({ t: 'log', k })} onWatch={() => setModal({ t: 'watch' })} /></div></div>}
+          {tab === 'cal' && <div className="cols"><div><Month day={day} set={setDay} recs={recs} /></div><div><h2>{fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>{dayView(day)}</div></div>}
           {tab === 'gym' && (!program ? missing : <><h1>{program.title}</h1><p className="muted">{fmtDay(program.from)} – {fmtDay(program.to, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
             {SEC.map(([s, label]) => { const l = program.workouts.filter(x => x.section === s); return l.length > 0 && <section key={s}><h2>{label}</h2>
-              {s === 'program' ? <>{(all ? l : l.slice(0, 6)).map(x => <Row key={x.id} w={x} onClick={() => setOpen(x.id)} />)}{l.length > 6 && <button className="link wide" onClick={() => setAll(!all)}>{all ? 'Pokaži manj' : `Pokaži vse (${l.length})`}</button>}</>
+              {s === 'program' ? <><div className="rows">{(all ? l : l.slice(0, 6)).map(x => <Row key={x.id} w={x} onClick={() => setOpen(x.id)} />)}</div>{l.length > 6 && <button className="link wide" onClick={() => setAll(!all)}>{all ? 'Pokaži manj' : `Pokaži vse (${l.length})`}</button>}</>
                 : <div className="tiles">{l.map(x => <button key={x.id} className="card" onClick={() => setOpen(x.id)}><b>{x.title}</b><small>{x.min} min · {nEx(x.exercises.length)}</small></button>)}</div>}</section> })}<button className="ghost wide" onClick={() => setModal({ t: 'new' })}>Nov trening</button><CoachBox recs={recs} program={program} say={setMsg} /></>)}
           {tab === 'food' && <MenuTab recs={recs} say={setMsg} />}
           {tab === 'list' && <><h1>Vaje</h1><Picker picked={picked} onPick={setPicked} /></>}
         </main>
-        {tab === 'list' ? picked.length > 0 && <div className="pickbar"><button className="link" onClick={() => setPicked([])}>Počisti</button><button className="cta" onClick={() => setModal({ t: 'addto' })}>Dodaj v trening ({picked.length})</button></div> : tab !== 'food' && <button className="fab" aria-label="Dodaj" onClick={() => setModal({ t: 'add' })}><Icon n="plus" s={28} /></button>}
-        <nav>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program'], ['food', 'Jedilnik'], ['list', 'Vaje']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}><Icon n={t} />{l}</button>)}</nav></>}
+        {tab === 'list' ? picked.length > 0 && <div className="pickbar"><button className="link" onClick={() => setPicked([])}>Počisti</button><button className="cta" onClick={() => setModal({ t: 'addto' })}>Dodaj v trening ({picked.length})</button></div> : tab !== 'food' && <button className="fab" aria-label="Dodaj" onClick={() => setModal({ t: 'add' })}><Icon n="plus" s={28} /></button>}</>}
+    <nav className={w && 'sub'}>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program'], ['food', 'Jedilnik'], ['list', 'Vaje']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => { setOpen(undefined); setTab(t) }}><Icon n={t} />{l}</button>)}</nav>
 
     {modal?.t === 'add' && <Sheet title="Dodaj" onClose={close}><div className="menu"><button onClick={() => setModal({ t: 'pick' })}><Icon n="gym" />Trening</button>
       {([['cardio', 'Kardio', 'run'], ['water', 'Voda', 'water'], ['body', 'Meritve', 'body'], ['sleep', 'Spanec', 'moon']] as const).map(([k, l, i]) => <button key={k} onClick={() => setModal({ t: 'log', k })}><Icon n={i} />{l}</button>)}</div></Sheet>}
@@ -127,7 +128,7 @@ function Main() {
       <label>Ime<input defaultValue={profile} onBlur={e => { if (e.target.value.trim() !== (profile ?? '')) put('profile', { name: e.target.value.trim() }, dayKey(), 'profile') }} /></label>
       <p className="muted">{supabase ? `${st.status || 'Usklajujem …'}${st.dirty.length ? ` Čaka zapisov: ${st.dirty.length}.` : ''}` : 'Podatki so samo na tej napravi, ker Supabase še ni povezan.'}</p>
       <button className="ghost" onClick={() => setModal({ t: 'watch' })}>Športna ura</button>
-      <VersionInfo />
+      <VersionInfo /><InstallInfo />
       <Import cls="ghost" />{native ? <p className="muted">Varnostno kopijo preneseš v spletni aplikaciji.</p> : <button className="ghost" onClick={() => { const u = URL.createObjectURL(new Blob([JSON.stringify({ records: exportAll() })], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = `trening-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000) }}>Prenesi varnostno kopijo</button>}
       {supabase && <><button className="ghost" onClick={() => void sync()}>Uskladi zdaj</button><button className="danger" onClick={() => void supabase!.auth.signOut({ scope: 'local' })}>Odjava</button></>}</Sheet>}
     {modal?.t === 'watch' && <WatchSheet error={watchErr} onClose={close} />}
@@ -192,7 +193,7 @@ function Progress({ recs, onLog, onWatch }: { recs: Rec[]; onLog: (k: LogKind) =
     {C('Teža', 'body', last(weight)?.data.weight, 'kg', weight.length ? fmtDay(last(weight).date) : undefined, weight.slice(-20).map(r => r.data.weight))}
     {C('Maščoba', 'body', last(fat)?.data.fat, '%', fat.length ? fmtDay(last(fat).date) : undefined, fat.slice(-20).map(r => r.data.fat))}
     {C('Spanec', 'sleep', last(sleep)?.data.hours, 'h', sleep.length ? fmtDay(last(sleep).date) : undefined, sleep.slice(-20).map(r => r.data.hours))}
-    {C('Voda danes', 'water', today / 1000, 'l', 'Dotakni se za vnos')}
+    {C('Voda danes', 'water', today / 1000, 'l', 'Izberi za vnos')}
     {C('Koraki', 'watch', last(steps)?.data.steps, '', steps.length ? fmtDay(last(steps).date) : 'Poveži uro', steps.slice(-20).map(r => r.data.steps))}
     {rhr.length > 0 && C('Utrip v mirovanju', 'watch', last(rhr).data.rhr, '/min', fmtDay(last(rhr).date), rhr.slice(-20).map(r => r.data.rhr))}</div>
     {vols.length > 0 && <div className="card stat wide"><b>Dvignjena teža na trening</b><small>Zadnji trening</small><strong>{show(vols[vols.length - 1])}<em>kg</em></strong><Line v={vols} /></div>}</>

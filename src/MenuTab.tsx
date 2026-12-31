@@ -7,7 +7,7 @@ import { Icon, Sheet } from './ui'
 import { ShopSheet } from './ShopSheet'
 
 const mealKey = (x: Menu['meals'][number], i: number) => `${i}:${x.title}`
-const View = ({ m, done, tick }: { m: Menu; done?: string[]; tick?: (k: string) => void }) => <>{m.note && <p className="muted note">{m.note}</p>}{m.meals.map((x, i) => <section className="card meal" key={i}><div className="row between"><h2>{x.title}</h2>{tick && <button className="eat" aria-pressed={done!.includes(mealKey(x, i))} aria-label={`${x.title}: pojedeno`} onClick={() => tick(mealKey(x, i))}><Icon n="check" s={18} />Pojedeno</button>}</div><ul>{x.foods.map((f, k) => <li key={k}><span><b>{f.name}</b>{f.note && <small>{f.note}</small>}</span><strong>{f.qty}</strong></li>)}</ul></section>)}</>
+const View = ({ m, done, tick }: { m: Menu; done?: string[]; tick?: (k: string) => void }) => <>{m.note && <p className="muted note">{m.note}</p>}<div className="meals">{m.meals.map((x, i) => <section className="card meal" key={i}><div className="row between"><h2>{x.title}</h2>{tick && <button className="eat" aria-pressed={done!.includes(mealKey(x, i))} aria-label={`${x.title}: pojedeno`} onClick={() => tick(mealKey(x, i))}><Icon n="check" s={18} />Pojedeno</button>}</div><ul>{x.foods.map((f, k) => <li key={k}><span><b>{f.name}</b>{f.note && <small>{f.note}</small>}</span><strong>{f.qty}</strong></li>)}</ul></section>)}</div></>
 
 export function MenuTab({ recs, say }: { recs: Rec[]; say: (s: string) => void }) {
   const { now, next, old } = menus(recs)

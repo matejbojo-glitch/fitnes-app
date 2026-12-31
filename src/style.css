@@ -51,3 +51,20 @@ details{border-bottom:1px solid var(--line);padding:4px 0}summary{min-height:44p
 .eat{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #bdb6a6;border-radius:22px;font-size:.9rem;font-weight:600;color:var(--mut);flex:none}.eat[aria-pressed=true]{background:#2b7d4f!important;border-color:#2b7d4f!important;color:#fff}.shopbtn.wide{margin-top:8px}
 .buy{list-style:none;margin:0;padding:0}.buy label{display:flex;align-items:center;gap:12px;min-height:52px;margin:0;padding:7px 0;border-bottom:1px solid var(--line);font-size:1rem;font-weight:400}.buy input{width:22px;height:22px;flex:none;accent-color:#2b7d4f}.buy span{flex:1;min-width:0;overflow-wrap:anywhere}.buy b,.buy small{display:block}.buy strong{text-align:right}.buy label:has(:checked){opacity:.55}.buy label:has(:checked) b{text-decoration:line-through}
 .icon:disabled{opacity:.3}.ready>small:last-child:first-letter{text-transform:uppercase}
+nav.sub{display:none}
+/* Računalnik: stranski meni in več stolpcev. Višina izloči ležeče telefone. */
+@media(min-width:960px) and (min-height:500px){
+#root{max-width:none}#root:has(>nav){--side:232px;padding-left:var(--side)}
+nav,nav.sub{top:0;left:0;translate:none;width:var(--side);display:flex;flex-direction:column;gap:4px;padding:18px 12px;border:0;background:var(--dark)}nav:before{content:"Moj trening";color:#fff;font-weight:700;font-size:1.15rem;padding:4px 14px 18px}nav button{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border-radius:12px;font-size:1rem;color:#cfcbc2}nav [aria-current]{background:#2b2924;color:var(--gold)}
+#root:has(>nav)>.top{background:var(--bg);color:var(--ink);padding:8px 32px 0;min-height:60px}#root:has(>nav)>.top>b{visibility:hidden}
+.page{max-width:1144px;margin:auto;padding:8px 32px 110px}.detail{max-width:784px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.cols>*{min-width:0}.cols>div:last-child>h2:first-child{margin-top:.6em}
+.rows,.page .meals,.catlist{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.rows .wrow{margin:0}.page .meals{align-items:start;margin-top:14px}.page .meal{margin:0}.catlist{row-gap:0}.page .tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.page>.cta,.page>.ghost.wide,.page>.link.wide,.page>.menuacts{max-width:460px}
+.fab{right:32px;bottom:32px;width:auto;padding:0 24px 0 18px;border-radius:28px;display:flex;align-items:center;gap:8px;font-weight:700;color:#1c1608}.fab:after{content:"Dodaj"}
+.startbar,.pickbar:not(.in){left:var(--side);right:0;bottom:0;translate:none;width:auto;max-width:none;justify-content:center}.startbar .cta{max-width:460px;margin:auto}.pickbar:not(.in) .cta{max-width:460px}
+.sheet{margin:auto;max-height:88dvh}.sheet-in{border-radius:20px;padding:12px 24px 24px;max-height:88dvh}.pickbar.in{bottom:-24px;margin:0 -24px}
+.toast{left:calc(var(--side,0px) + 16px);bottom:100px}
+.auth{max-width:460px;margin:auto}.center{width:100%;max-width:560px;margin:auto}.pfoot{justify-content:center;gap:32px;padding:6px}
+}
+@media(hover:hover) and (pointer:fine){button.card:hover,.week button:hover,.ghost:hover{border-color:var(--gold)}.cta:hover:not(:disabled),.fab:hover{filter:brightness(1.06)}.cal button:hover,.icon:hover:not(:disabled){background:#8883}nav button:hover{color:var(--gold)}.link:hover{text-decoration:underline}}

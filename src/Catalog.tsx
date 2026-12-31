@@ -40,8 +40,8 @@ export function Picker({ picked, onPick }: { picked: Item[]; onPick: (l: Item[])
     {tiles ? <div className="tiles">{GROUPS.map(g => <button key={g} className="card" onClick={() => setGroup(g)}><b>{g}</b><small>{nEx(catalog.filter(x => x.group === g).length)}</small></button>)}</div>
       : <><div className="row between"><span className="muted">{nEx(list.length)}</span><button className="link" onClick={() => { setQ(''); setGroup(''); setEq('') }}>Vse skupine</button></div>
         {!list.length && <p className="none">Ni zadetkov. Poskusi s krajšim imenom ali drugo opremo.</p>}
-        {list.map(x => <div className="catrow" key={x.name}><button onClick={() => setOpen(x)}><b>{x.name}</b><small>{[group ? '' : x.group, EQ[x.eq], x.video && 'video'].filter(Boolean).join(' · ')}</small></button>
-          <button className="icon pick" aria-pressed={has(x)} aria-label={`${has(x) ? 'Odstrani iz izbora' : 'Izberi'}: ${x.name}`} onClick={() => toggle(x)}><Icon n={has(x) ? 'check' : 'plus'} s={20} /></button></div>)}</>}
+        <div className="catlist">{list.map(x => <div className="catrow" key={x.name}><button onClick={() => setOpen(x)}><b>{x.name}</b><small>{[group ? '' : x.group, EQ[x.eq], x.video && 'video'].filter(Boolean).join(' · ')}</small></button>
+          <button className="icon pick" aria-pressed={has(x)} aria-label={`${has(x) ? 'Odstrani iz izbora' : 'Izberi'}: ${x.name}`} onClick={() => toggle(x)}><Icon n={has(x) ? 'check' : 'plus'} s={20} /></button></div>)}</div></>}
     {open && <Sheet title={open.name} onClose={() => setOpen(undefined)}><About x={open} /><button className="cta" onClick={() => { toggle(open); setOpen(undefined) }}>{has(open) ? 'Odstrani iz izbora' : 'Izberi vajo'}</button></Sheet>}
   </>
 }

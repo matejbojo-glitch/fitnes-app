@@ -18,7 +18,7 @@ export const activeKey = () => 'trening-aktiven:' + user
 function set(p: Partial<State>) {
   st = { ...st, ...p }
   try { localStorage.setItem(name(), JSON.stringify({ recs: st.recs, dirty: st.dirty })) }
-  catch { st.status = 'Shranjevanje v telefon ni uspelo (ni prostora).' }
+  catch { st.status = 'Shranjevanje na napravo ni uspelo (ni prostora).' }
   subs.forEach(f => f())
 }
 /** Podatki vsakega uporabnika so na napravi ločeni. */

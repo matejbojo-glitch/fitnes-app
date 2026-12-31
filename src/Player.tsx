@@ -95,7 +95,7 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
             {a.until ? <button className="cta" onClick={() => complete({ ex: s.ex.name, set: s.set, kg: null, reps: null, sec: Math.max(0, s.ex.sec! - left) })}>Končaj prej</button>
               : <button className="cta" onClick={() => { setNow(Date.now()); setA({ ...a, until: Date.now() + s.ex.sec! * 1000 }) }}>Začni {s.ex.sec} s</button>}</>
             : <><div className="target">{s.target || 'Po občutku'}</div><p className="muted">{[s.ex.load, s.ex.note].filter(Boolean).join(' · ')}</p>
-              <div className="inputs"><label>Teža (kg)<input inputMode="decimal" value={kg} onChange={e => setKg(e.target.value)} placeholder="–" aria-invalid={badKg} /></label>
+              <div className="inputs" onKeyDown={e => { if (e.key === 'Enter' && !e.repeat && !badKg && !badReps) complete({ ex: s.ex.name, set: s.set, kg: num(kg), reps: num(reps), goal: s.target }) }}><label>Teža (kg)<input inputMode="decimal" value={kg} onChange={e => setKg(e.target.value)} placeholder="–" aria-invalid={badKg} /></label>
                 <label>{/kcal/.test(s.target) ? 'Kalorije' : 'Ponovitve'}<input inputMode="numeric" value={reps} onChange={e => setReps(e.target.value)} placeholder="–" aria-invalid={badReps} /></label></div>
               <p className="muted small">{prev && !saved ? `Nazadnje: ${prev.kg != null ? show(prev.kg) + ' kg × ' : ''}${prev.reps ?? '–'}` : 'Polji lahko pustiš prazni.'}</p>
               {hint != null && advice && <p className={`advice ${advice.dir}`}><b>Predlog: {show(hint)} kg</b> {advice.why}</p>}
