@@ -1,6 +1,7 @@
 set -e
 # Okna drugih aplikacij (npr. neodziven začetni zaslon) ne smejo prestreči gumba Nazaj.
 adb shell settings put global hide_error_dialogs 1
+adb shell pm disable-user --user 0 com.google.android.googlesdksetup || true
 A=android/app/build/outputs/apk
 adb install -r $A/debug/app-debug.apk
 adb install -r $A/androidTest/debug/app-debug-androidTest.apk
