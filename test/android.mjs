@@ -1,6 +1,6 @@
 // Preizkus nameščene aplikacije v emulatorju: poveže Health Connect in preveri prenesene podatke.
 import assert from 'node:assert/strict'
-import { adb, H, open, shot, wait } from './telefon.mjs'
+import { back, H, open, shot, wait } from './telefon.mjs'
 const { js, ready, close } = await open()
 await ready()
 // Trening, vpisan v aplikaciji včeraj 17:05-17:55; ura ga je beležila 17:00-18:00.
@@ -26,8 +26,7 @@ const hik = (await read()).filter(r => r.kind === 'watch' && r.data.type === 'hi
 const imp = await js(`${H} window.confirm=()=>true; const j=JSON.stringify([{summarizedActivitiesExport:[{activityType:'running',startTimeGmt:Date.UTC(2022,3,1,8),duration:36e5,distance:1e6,calories:2095}]}]); const t=new DataTransfer(); t.items.add(new File([j],'a_summarizedActivities.json')); const e=top().querySelector('input[type=file]'); e.files=t.files; e.dispatchEvent(new Event('change',{bubbles:true})); for(let i=0;i<40&&!/Uvoženo/.test(top().innerText);i++)await W(250); return top().querySelector('.old').textContent`)
 console.log(imp); assert.match(imp, /Uvoženo.*: 1\./); shot('5-uvoz')
 // Sistemski gumb Nazaj zapre okno.
-adb('shell', 'am', 'force-stop', 'com.google.android.googlesdksetup'); await wait(500); adb('shell', 'input', 'keyevent', 'BACK')
-assert.equal(await js(`for(let i=0;i<20&&document.querySelector('dialog[open]');i++)await new Promise(r=>setTimeout(r,250)); return document.querySelectorAll('dialog[open]').length`), 0)
+assert(await back(async () => await js(`for(let i=0;i<20&&document.querySelector('dialog[open]');i++)await new Promise(r=>setTimeout(r,250)); return document.querySelectorAll('dialog[open]').length`) === 0), 'Gumb Nazaj ni zaprl okna')
 const day = await js(`${H} await C('Koledar'); const d=new Date(),y=new Date(d);y.setDate(d.getDate()-1); if(y.getMonth()!==d.getMonth())await C('Prejšnji mesec'); [...document.querySelectorAll('.cal button')].find(b=>parseInt(b.textContent)===y.getDate()).click(); await W(400); document.querySelector('.daylist').scrollIntoView(); return document.querySelector('.daylist').innerText`)
 console.log(day); shot('2-koledar')
 assert.match(day, /A1 Full Body[\s\S]*Ura: 60 min/); assert.match(day, /Tek/); assert.equal((day.match(/60 min/g) ?? []).length, 1)

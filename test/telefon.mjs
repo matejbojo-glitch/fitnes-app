@@ -5,6 +5,19 @@ export const ID = 'io.github.matejbojoglitch.trening', adb = (...a) => execFileS
 mkdirSync('slike', { recursive: true })
 export const shot = n => writeFileSync(`slike/${n}.png`, adb('exec-out', 'screencap', '-p'))
 export const H = `const W=ms=>new Promise(r=>setTimeout(r,ms)),top=()=>[...document.querySelectorAll('dialog[open]')].pop()||document,B=t=>[...top().querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||b.textContent).trim().startsWith(t)),C=async t=>{const b=B(t);if(!b)throw Error('ni gumba '+t);b.click();await W(400)};`
+/** Zapre okna »se ne odziva« drugih programov; če se ne odziva naša aplikacija, preizkus pade. Vrne, ali je bilo kaj zaprto. */
+export async function clear() {
+  const l = [...new Set([...String(adb('shell', 'dumpsys', 'window', 'windows')).matchAll(/Application Not Responding: ([\w.]+)/g)].map(m => m[1]))]
+  if (l.includes(ID)) throw Error('Aplikacija se ne odziva')
+  for (const p of l) { console.log('Zapiram okno programa ' + p); adb('shell', 'am', 'force-stop', p) }
+  if (l.length) await wait(1500)
+  return l.length > 0
+}
+/** Pritisne sistemski gumb Nazaj; ponovi le, če ga je prestreglo tuje okno. */
+export async function back(done) {
+  for (let i = 0; i < 4; i++) { await clear(); adb('shell', 'input', 'keyevent', 'BACK'); if (await done()) return true; if (!await clear()) return false }
+  return false
+}
 /** Odpre aplikacijo in vrne funkcijo za izvajanje ukazov na strani. */
 export async function open(start = true) {
   if (start) adb('shell', 'am', 'start', '-n', `${ID}/.MainActivity`)
