@@ -5,3 +5,6 @@ dist
 # Osebni program treningov: ne objavljaj v javnem repozitoriju
 private/
 .claude/
+paketi
+slike
+zapis.txt

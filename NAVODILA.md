@@ -190,7 +190,13 @@ Potrebuješ Android 9 ali novejši, za Garmin pa Android 14. Na nekaterih starej
 - Trening z ure, ki se vsaj polovico časa prekriva s treningom v aplikaciji, se mu pripiše in nima ločenega vnosa.
 
 ### Nova različica
-Ob spremembi kode GitHub sam preizkusi in objavi novo različico. Aplikacija to pokaže na začetnem zaslonu; prenesi jo in namesti čez staro.
+Ob spremembi kode GitHub sam preizkusi in objavi novo različico.
+
+- **Vsebina** (zasloni, vaje, popravki) se posodobi sama. Aplikacija jo prenese ob odprtju, veljati pa začne ob naslednjem zagonu ali z gumbom **Uporabi** na začetnem zaslonu. Če se nova vsebina ne zažene pravilno, se aplikacija vrne na prejšnjo.
+- **Android del** (dovoljenja, povezava z uro, knjižnice Capacitor) potrebuje novo namestitev. Aplikacija takrat pokaže **Na voljo je nova različica**; prenesi jo in namesti čez staro.
+- Različico in ročno preverjanje najdeš v Profilu pod **Preveri posodobitve**.
+
+Kdaj je potrebna nova namestitev, določi oznaka iz `android/jedro.mjs`, ki se spremeni z Android delom.
 
 **Podpisni ključ:** datoteki `private/trening.p12` in `private/trening-geslo.txt` varno shrani še drugam in ju nikoli ne objavi. Brez njiju novih različic ni mogoče namestiti čez staro.
 

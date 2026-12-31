@@ -24,6 +24,8 @@
 
         </activity>
 
+        <meta-data android:name="jedro" android:value="${jedro}" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

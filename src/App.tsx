@@ -7,7 +7,8 @@ import { Auth } from './Auth'
 import { begin, loadActive, Player, saveActive, type Active } from './Player'
 import { AddTo, Picker, type Item } from './Catalog'
 import { useWatchError, WatchSheet } from './WatchSheet'
-import { APK, native, newer } from './watch'
+import { native } from './watch'
+import { ready, UpdateCard, VersionInfo } from './update'
 import { pair, typeName, type WatchData } from './watch-data'
 import { MenuTab } from './MenuTab'
 import { adviceKg, advise } from './insights'
@@ -25,6 +26,9 @@ export function App() {
   }, [])
   const [open, setOpen] = useState<string>()
   useEffect(() => { if (uid) { openUser(uid); setOpen(uid) } }, [uid])
+  // Prikazan zaslon pomeni uspešen zagon; brez povezave lahko prijava traja dlje. Ob napaki se časovnik prekine.
+  const shown = uid === null || (!!uid && open === uid)
+  useEffect(() => { const t = setTimeout(ready, shown ? 1000 : 8000); return () => clearTimeout(t) }, [shown])
   if (uid === undefined) return <div className="auth muted">Nalagam …</div>
   if (!uid || recovery) return <Auth recovery={recovery} onRecovered={() => setRecovery(false)} />
   return open === uid ? <Main key={uid} /> : null
@@ -44,8 +48,7 @@ function Main() {
   const [old, setOld] = useState(() => localRecs().length)
   const [msg, setMsg] = useState(''), [all, setAll] = useState(false)
   const [picked, setPicked] = useState<Item[]>([])
-  const watchErr = useWatchError(), pairs = useMemo(() => pair(recs), [recs]), [update, setUpdate] = useState(false)
-  useEffect(() => { void newer().then(setUpdate, () => {}) }, [])
+  const watchErr = useWatchError(), pairs = useMemo(() => pair(recs), [recs])
   useEffect(() => { if (msg) { const t = setTimeout(() => setMsg(''), 3500); return () => clearTimeout(t) } }, [msg])
   useEffect(() => { void scrollTo(0, 0) }, [tab, open])
   const close = () => setModal(undefined)
@@ -88,7 +91,7 @@ function Main() {
       : <><header className="top"><b>Moj trening</b><button className="icon" aria-label="Profil" onClick={() => setModal({ t: 'profile' })}><Icon n="user" /></button></header>
         <main className="page">
           {active && <button className="resume" onClick={() => setPlaying(true)}><span><small>Trening v teku</small><b>{active.w.title}</b></span>Nadaljuj</button>}
-          {update && <a className="resume" href={APK}><span><small>Moj trening za Android</small><b>Na voljo je nova različica</b></span>Prenesi</a>}
+          <UpdateCard />
           {old > 0 && <div className="card move"><b>Na tej napravi so podatki izpred prijave</b><p className="muted">Zapisov: {old}. Prenesi jih, če so tvoji.</p>
             <button className="cta" onClick={() => { if (moveLocal()) { setOld(0); setMsg('Podatki so v tvojem računu.') } else setMsg('Prenos ni uspel. Podatki so še na napravi.') }}>Prenesi v moj račun</button>
             <button className="link wide" onClick={() => setOld(0)}>Ne zdaj</button></div>}
@@ -124,6 +127,7 @@ function Main() {
       <label>Ime<input defaultValue={profile} onBlur={e => { if (e.target.value.trim() !== (profile ?? '')) put('profile', { name: e.target.value.trim() }, dayKey(), 'profile') }} /></label>
       <p className="muted">{supabase ? `${st.status || 'Usklajujem …'}${st.dirty.length ? ` Čaka zapisov: ${st.dirty.length}.` : ''}` : 'Podatki so samo na tej napravi, ker Supabase še ni povezan.'}</p>
       <button className="ghost" onClick={() => setModal({ t: 'watch' })}>Športna ura</button>
+      <VersionInfo />
       <Import cls="ghost" />{native ? <p className="muted">Varnostno kopijo preneseš v spletni aplikaciji.</p> : <button className="ghost" onClick={() => { const u = URL.createObjectURL(new Blob([JSON.stringify({ records: exportAll() })], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = `trening-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000) }}>Prenesi varnostno kopijo</button>}
       {supabase && <><button className="ghost" onClick={() => void sync()}>Uskladi zdaj</button><button className="danger" onClick={() => void supabase!.auth.signOut({ scope: 'local' })}>Odjava</button></>}</Sheet>}
     {modal?.t === 'watch' && <WatchSheet error={watchErr} onClose={close} />}

@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
-      - run: npm run build && npx cap sync android
+      - run: npm run build && npx cap sync android && echo "JEDRO=$(node android/jedro.mjs)" >> "$GITHUB_ENV"
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
@@ -63,13 +63,16 @@ jobs:
           "$T/apksigner" verify --print-certs "$RUNNER_TEMP/moj-trening.apk"
           "$T/aapt2" dump badging "$RUNNER_TEMP/moj-trening.apk" | grep -E "^package|dkVersion|uses-permission" | tee dovoljenja.txt
           ! grep -E "health.WRITE" dovoljenja.txt
+          "$T/aapt2" dump xmltree --file AndroidManifest.xml "$RUNNER_TEMP/moj-trening.apk" | grep -q "$JEDRO"
+          # Ista vsebina za samodejno posodobitev že nameščenih aplikacij.
+          (cd ../dist && zip -qr "$RUNNER_TEMP/splet-$JEDRO.zip" .)
         working-directory: android
         env:
           BUILD_NUMBER: ${{ github.run_number }}
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       - uses: actions/upload-artifact@v6
-        with: { name: apk, path: '${{ runner.temp }}/moj-trening.apk' }
+        with: { name: apk, path: "${{ runner.temp }}/moj-trening.apk\n${{ runner.temp }}/splet-*.zip" }
   objava:
     if: github.ref == 'refs/heads/main'
     needs: [preizkus, gradnja]
@@ -79,6 +82,6 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with: { name: apk }
-      - run: gh release create "v${{ github.run_number }}" moj-trening.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Moj trening 1.${{ github.run_number }}" --notes "Aplikacija za Android 9 ali novejši. Navodila so v NAVODILA.md."
+      - run: gh release create "v${{ github.run_number }}" moj-trening.apk splet-*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Moj trening 1.${{ github.run_number }}" --notes "Aplikacija za Android 9 ali novejši. Navodila so v NAVODILA.md."
         env:
           GH_TOKEN: ${{ github.token }}

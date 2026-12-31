@@ -1,21 +1,8 @@
 // Preizkus nameščene aplikacije v emulatorju: poveže Health Connect in preveri prenesene podatke.
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
-const ID = 'io.github.matejbojoglitch.trening', adb = (...a) => execFileSync('adb', a, { maxBuffer: 1e8 }), wait = ms => new Promise(r => setTimeout(r, ms))
-mkdirSync('slike', { recursive: true })
-const shot = n => writeFileSync(`slike/${n}.png`, adb('exec-out', 'screencap', '-p'))
-adb('shell', 'am', 'start', '-n', `${ID}/.MainActivity`)
-let page
-for (let i = 0; i < 40 && !page; i++) { await wait(1000); try { const pid = String(adb('shell', 'pidof', ID)).trim(); adb('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`); page = (await (await fetch('http://127.0.0.1:9222/json')).json()).find(x => x.type === 'page' && x.url.startsWith('https://localhost')) } catch { /* še ni pripravljeno */ } }
-assert(page, 'Aplikacija se ni odprla')
-const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => ws.addEventListener('open', r))
-let n = 0
-const js = async text => { const id = ++n; ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: `(async()=>{${text}})()`, awaitPromise: true, returnByValue: true } })); const m = await new Promise(r => ws.addEventListener('message', function f(e) { const x = JSON.parse(e.data); if (x.id === id) { ws.removeEventListener('message', f); r(x) } })); if (m.error) throw Error('DevTools: ' + m.error.message); if (m.result.exceptionDetails) throw Error(JSON.stringify(m.result.exceptionDetails.exception)); return m.result.result.value }
-// Med nalaganjem se okolje strani zamenja, zato prvi ukazi še ne uspejo.
-const ready = async () => { let e; for (let i = 0; i < 60; i++) { try { if (await js("return document.readyState==='complete'&&!!document.querySelector('nav button')")) return } catch (x) { e = x } await wait(500) } throw Error('Stran se ni naložila. ' + (e?.message ?? '')) }
-await ready(); await wait(500)
-const H = `const W=ms=>new Promise(r=>setTimeout(r,ms)),top=()=>[...document.querySelectorAll('dialog[open]')].pop()||document,B=t=>[...top().querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||b.textContent).trim().startsWith(t)),C=async t=>{const b=B(t);if(!b)throw Error('ni gumba '+t);b.click();await W(400)};`
+import { adb, H, open, shot, wait } from './telefon.mjs'
+const { js, ready, close } = await open()
+await ready()
 // Trening, vpisan v aplikaciji včeraj 17:05-17:55; ura ga je beležila 17:00-18:00.
 await js(`${H} for(let i=0;i<40&&!B('Profil');i++)await W(500); const d=new Date();d.setDate(d.getDate()-1);d.setHours(17,5,0,0);const p=n=>String(n).padStart(2,'0');
 localStorage.setItem('trening:local',JSON.stringify({recs:[{id:'t1',kind:'session',date:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),updated_at:new Date().toISOString(),deleted:false,data:{workoutId:'A1',title:'A1 Full Body',start:+d,end:+d+50*60000,sets:[{ex:'RDL (BB)',set:1,kg:80,reps:8}]}}],dirty:[]}));setTimeout(()=>location.reload(),50)`)
@@ -53,4 +40,4 @@ const buy = await js(`${H} await C('Obrok 1: pojedeno'); await C('Nakupovalni');
 assert.match(buy, /Jajca[\s\S]*700 g/); assert.deepEqual((await read()).filter(r => r.kind === 'eaten').map(r => [r.data.done.length, r.data.total]), [[1, 1]])
 const wk = await js(`${H} await C('Zapri'); await C('Domov'); if(document.querySelector('.ready'))throw Error('pripravljenost pri včerajšnjem dnevu'); document.querySelector('.week .today').click(); await W(400); document.querySelector('.weekcard').click(); await W(400); if(!/Dvignjeno skupaj/.test(top().innerText))throw Error(top().innerText); return top().innerText+document.querySelector('.ready')?.innerText`); console.log(wk); shot('7-teden')
 assert.match(wk, /Pojedeni obroki/); assert.match(wk, /Zbiram podatke/)
-ws.close(); console.log('Preizkus v emulatorju je uspel.')
+close(); console.log('Preizkus v emulatorju je uspel.')

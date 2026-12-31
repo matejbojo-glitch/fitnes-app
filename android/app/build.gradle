@@ -16,6 +16,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode((System.getenv('BUILD_NUMBER') ?: '1').toInteger())
         versionName "1.${System.getenv('BUILD_NUMBER') ?: '0'}"
+        // Oznaka Android dela (android/jedro.mjs); po njej aplikacija izbere ustrezno vsebino.
+        manifestPlaceholders = [jedro: System.getenv('JEDRO') ?: 'razvoj']
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

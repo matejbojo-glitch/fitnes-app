@@ -88,12 +88,6 @@ export async function history(): Promise<number> {
   return recs.length
 }
 
-/** Zadnja objavljena različica aplikacije, če je novejša od nameščene. */
-export async function newer(): Promise<boolean> {
-  if (!native) return false
-  const [{ build: b }, res] = await Promise.all([Native.getInfo(), fetch('https://api.github.com/repos/matejbojo-glitch/fitnes-app/releases/latest')])
-  return res.ok && Number(String((await res.json()).tag_name).replace(/^v/, '')) > Number(b)
-}
 if (native) {
   void Native.addListener('resume', () => void pull().catch(() => {}))
   // Gumb Nazaj: najprej zapre okno, nato zaslon, na koncu aplikacijo.
