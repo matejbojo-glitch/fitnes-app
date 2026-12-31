@@ -8,7 +8,7 @@ import { begin, loadActive, Player, saveActive, type Active } from './Player'
 import { AddTo, Picker, type Item } from './Catalog'
 import { useWatchError, WatchSheet } from './WatchSheet'
 import { native } from './watch'
-import { InstallInfo } from './install'
+import { Install } from './install'
 import { ready, UpdateCard, VersionInfo } from './update'
 import { pair, typeName, type WatchData } from './watch-data'
 import { MenuTab } from './MenuTab'
@@ -109,7 +109,7 @@ function Main() {
           {tab === 'list' && <><h1>Vaje</h1><Picker picked={picked} onPick={setPicked} /></>}
         </main>
         {tab === 'list' ? picked.length > 0 && <div className="pickbar"><button className="link" onClick={() => setPicked([])}>Počisti</button><button className="cta" onClick={() => setModal({ t: 'addto' })}>Dodaj v trening ({picked.length})</button></div> : tab !== 'food' && <button className="fab" aria-label="Dodaj" onClick={() => setModal({ t: 'add' })}><Icon n="plus" s={28} /></button>}</>}
-    <nav className={w && 'sub'}>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program'], ['food', 'Jedilnik'], ['list', 'Vaje']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => { setOpen(undefined); setTab(t) }}><Icon n={t} />{l}</button>)}</nav>
+    <nav className={w && 'sub'}>{([['home', 'Domov'], ['cal', 'Koledar'], ['gym', 'Program'], ['food', 'Jedilnik'], ['list', 'Vaje']] as const).map(([t, l]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => { setOpen(undefined); setTab(t) }}><Icon n={t} />{l}</button>)}<Install cls="side" /></nav>
 
     {modal?.t === 'add' && <Sheet title="Dodaj" onClose={close}><div className="menu"><button onClick={() => setModal({ t: 'pick' })}><Icon n="gym" />Trening</button>
       {([['cardio', 'Kardio', 'run'], ['water', 'Voda', 'water'], ['body', 'Meritve', 'body'], ['sleep', 'Spanec', 'moon']] as const).map(([k, l, i]) => <button key={k} onClick={() => setModal({ t: 'log', k })}><Icon n={i} />{l}</button>)}</div></Sheet>}
@@ -128,7 +128,7 @@ function Main() {
       <label>Ime<input defaultValue={profile} onBlur={e => { if (e.target.value.trim() !== (profile ?? '')) put('profile', { name: e.target.value.trim() }, dayKey(), 'profile') }} /></label>
       <p className="muted">{supabase ? `${st.status || 'Usklajujem …'}${st.dirty.length ? ` Čaka zapisov: ${st.dirty.length}.` : ''}` : 'Podatki so samo na tej napravi, ker Supabase še ni povezan.'}</p>
       <button className="ghost" onClick={() => setModal({ t: 'watch' })}>Športna ura</button>
-      <VersionInfo /><InstallInfo />
+      <VersionInfo /><Install cls="ghost inst" />
       <Import cls="ghost" />{native ? <p className="muted">Varnostno kopijo preneseš v spletni aplikaciji.</p> : <button className="ghost" onClick={() => { const u = URL.createObjectURL(new Blob([JSON.stringify({ records: exportAll() })], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = `trening-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000) }}>Prenesi varnostno kopijo</button>}
       {supabase && <><button className="ghost" onClick={() => void sync()}>Uskladi zdaj</button><button className="danger" onClick={() => void supabase!.auth.signOut({ scope: 'local' })}>Odjava</button></>}</Sheet>}
     {modal?.t === 'watch' && <WatchSheet error={watchErr} onClose={close} />}

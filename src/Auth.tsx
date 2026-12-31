@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from './store'
+import { Install } from './install'
 import { native, WEB } from './watch'
 
 export function Auth({ recovery, onRecovered }: { recovery: boolean; onRecovered: () => void }) {
@@ -25,5 +26,6 @@ export function Auth({ recovery, onRecovered }: { recovery: boolean; onRecovered
       {m !== 'reset' && <label>Geslo<input type="password" required minLength={m === 'in' ? 1 : 8} autoComplete={m === 'in' ? 'current-password' : 'new-password'} value={pw} onChange={e => setPw(e.target.value)} /></label>}
       <p role="status">{msg}</p><button className="cta" disabled={busy}>{{ in: 'Prijavi se', up: 'Ustvari račun', reset: 'Pošlji povezavo', new: 'Shrani geslo' }[m]}</button></form>
     {!recovery && <div>{(['in', 'up', 'reset'] as const).filter(x => x !== mode).map(x => <button className="link" key={x} onClick={() => { if (native && x === 'reset') { setMsg('Geslo ponastavi na spletni strani, nato se prijavi tukaj.'); window.open(WEB, '_blank'); return } setMode(x); setMsg('') }}>{{ in: 'Prijava', up: 'Ustvari račun', reset: 'Pozabljeno geslo' }[x]}</button>)}</div>}
+    <Install cls="ghost inst" />
   </main>
 }

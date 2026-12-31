@@ -51,11 +51,11 @@ details{border-bottom:1px solid var(--line);padding:4px 0}summary{min-height:44p
 .eat{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #bdb6a6;border-radius:22px;font-size:.9rem;font-weight:600;color:var(--mut);flex:none}.eat[aria-pressed=true]{background:#2b7d4f!important;border-color:#2b7d4f!important;color:#fff}.shopbtn.wide{margin-top:8px}
 .buy{list-style:none;margin:0;padding:0}.buy label{display:flex;align-items:center;gap:12px;min-height:52px;margin:0;padding:7px 0;border-bottom:1px solid var(--line);font-size:1rem;font-weight:400}.buy input{width:22px;height:22px;flex:none;accent-color:#2b7d4f}.buy span{flex:1;min-width:0;overflow-wrap:anywhere}.buy b,.buy small{display:block}.buy strong{text-align:right}.buy label:has(:checked){opacity:.55}.buy label:has(:checked) b{text-decoration:line-through}
 .icon:disabled{opacity:.3}.ready>small:last-child:first-letter{text-transform:uppercase}
-nav.sub{display:none}
+nav.sub,nav .side{display:none}.inst{display:flex;align-items:center;justify-content:center;gap:10px}.auth .inst{margin:24px auto 0}
 /* Računalnik: stranski meni in več stolpcev. Višina izloči ležeče telefone. */
 @media(min-width:960px) and (min-height:500px){
 #root{max-width:none}#root:has(>nav){--side:232px;padding-left:var(--side)}
-nav,nav.sub{top:0;left:0;translate:none;width:var(--side);display:flex;flex-direction:column;gap:4px;padding:18px 12px;border:0;background:var(--dark)}nav:before{content:"Moj trening";color:#fff;font-weight:700;font-size:1.15rem;padding:4px 14px 18px}nav button{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border-radius:12px;font-size:1rem;color:#cfcbc2}nav [aria-current]{background:#2b2924;color:var(--gold)}
+nav,nav.sub{top:0;left:0;translate:none;width:var(--side);display:flex;flex-direction:column;gap:4px;padding:18px 12px;border:0;background:var(--dark)}nav:before{content:"Moj trening";color:#fff;font-weight:700;font-size:1.15rem;padding:4px 14px 18px}nav button{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border-radius:12px;font-size:1rem;color:#cfcbc2}nav .side{display:flex;margin-top:auto;border:1px solid #57503f;color:var(--gold);font-size:.92rem;gap:10px}nav [aria-current]{background:#2b2924;color:var(--gold)}
 #root:has(>nav)>.top{background:var(--bg);color:var(--ink);padding:8px 32px 0;min-height:60px}#root:has(>nav)>.top>b{visibility:hidden}
 .page{max-width:1144px;margin:auto;padding:8px 32px 110px}.detail{max-width:784px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.cols>*{min-width:0}.cols>div:last-child>h2:first-child{margin-top:.6em}

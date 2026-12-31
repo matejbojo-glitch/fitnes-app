@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
 const P: Record<string, string> = {
+  down: 'M12 3v12M7 10l5 5 5-5M4 20h16',
   home: 'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', gym: 'M8 12h8M6 7v10M18 7v10M3 9.5v5M21 9.5v5',
   food: 'M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 21v-7M17 14c-2.500 0-3-3-3-5 0-3 1.500-6 3-6z',
   plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6 6 18', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-5 4-6 8-6s7 1 8 6', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
