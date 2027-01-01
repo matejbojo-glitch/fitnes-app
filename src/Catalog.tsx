@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Exercise, Program, Section, Workout } from './types'
 import { dayKey, nEx } from './logic'
 import data from './catalog.json'
+import koraki from './koraki.json'
 import { Icon, Sheet } from './ui'
 
-export type Item = { name: string; en: string; group: string; eq: string; second: string; sets: number; reps: string; sec?: number; rest: number; how: string; video?: string; author?: string; wger?: number }
+export type Item = { name: string; en: string; group: string; eq: string; second: string; sets: number; reps: string; sec?: number; rest: number; how: string; video?: string; author?: string; wger?: number; yt?: string }
 const catalog = data as Item[]
 const EQ: Record<string, string> = { BB: 'Palica', DB: 'Ročke', K: 'Kabel', M: 'Naprava', SM: 'Smith naprava', KB: 'Kettlebell', BW: 'Lastna teža', E: 'Elastika', X: 'Drugi pripomočki' }
 const GROUPS = [...new Set(catalog.map(x => x.group))]
@@ -15,15 +16,57 @@ export const find = (name: string) => byName.get(norm(name))
 export const toExercise = (x: Item): Exercise => ({ name: x.name, sets: x.sets, reps: x.reps, load: x.eq === 'X' ? '' : x.eq, note: '', rest: x.rest, ...(x.sec && { sec: x.sec }) })
 const dose = (x: Item) => `${x.sets} × ${x.sec ? x.sec + ' s' : x.reps}`
 
+const files = import.meta.glob<string>('./koraki/*', { eager: true, query: '?url', import: 'default' })
+const shots = koraki as Record<string, { file: string; steps: string[] }>
+/** Slike po korakih, ki so del aplikacije in delujejo brez povezave. */
+export const stepsOf = (x: Item) => shots[x.name]?.steps.map((text, i) => ({ text, src: (b => files[b + '.webp'] ?? files[b + '.svg'])(`./koraki/${shots[x.name].file}-${i + 1}`) }))
+/** V brskalniku slike shrani vnaprej; v aplikaciji za Android so že nameščene. */
+export async function saveSteps() {
+  const c = await caches.open('trening-v1')
+  for (const u of Object.values(files)) if (!u.startsWith('data:') && !await c.match(u)) await c.add(u)
+}
+const wger = (x: Item) => <><a href={`https://wger.de/en/exercise/${x.wger}/view/`} target="_blank" rel="noreferrer">wger.de</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></>
+const StepCredit = ({ x }: { x: Item }) => x.video ? <p className="credit">Slike: izrezi iz videa, {x.author}, {wger(x)}</p> : null
+export function Steps({ x }: { x: Item }) {
+  const l = stepsOf(x), [i, setI] = useState(0)
+  if (!l) return null
+  const go = (d: number) => setI((i + d + l.length) % l.length)
+  return <div className="clip steps"><div className="shot"><img src={l[i].src} alt={`${x.name}, korak ${i + 1}`} onClick={() => go(1)} />
+    <button aria-label="Prejšnja slika" onClick={() => go(-1)}><i>‹</i></button><button aria-label="Naslednja slika" onClick={() => go(1)}><i>›</i></button><span>{i + 1}/{l.length}</span></div>
+    <p className="cap" aria-live="polite">{l[i].text}</p><StepCredit x={x} /></div>
+}
+/** Video; če se v nekaj sekundah ne naloži, pokaže slike. */
+export function Media({ x }: { x: Item }) {
+  const [st, setSt] = useState(navigator.onLine ? 'čakam' : 'slike'), pics = stepsOf(x)
+  useEffect(() => {
+    if (st !== 'čakam' || !pics) return
+    const t = setTimeout(() => setSt('slike'), 6000)
+    if (x.yt) fetch('https://www.youtube-nocookie.com/favicon.ico', { mode: 'no-cors', cache: 'no-store' }).then(() => setSt(s => s === 'čakam' ? 'video' : s), () => setSt('slike'))
+    return () => clearTimeout(t)
+  }, [st])
+  if (!pics) return <Clip x={x} auto />
+  if (st === 'slike') return <Steps x={x} />
+  return x.yt && st === 'čakam' ? <div className="clip"><div className="wait">Nalagam video …</div></div> : <Clip x={x} auto onReady={() => setSt('video')} onFail={() => setSt('slike')} />
+}
+/** Video vaje z navedbo avtorja. Z auto se predvaja sam, brez zvoka in v zanki. */
+export function Clip({ x, auto, onReady, onFail }: { x: Item; auto?: boolean; onReady?: () => void; onFail?: () => void }) {
+  const [fail, setFail] = useState(!navigator.onLine)
+  if (!x.video && !x.yt) return null
+  return <div className="clip">
+    {fail ? <p className="muted">Videa ni mogoče naložiti. Preveri internetno povezavo. <button className="link" onClick={() => setFail(false)}>Poskusi znova</button></p>
+      : x.video ? <video controls={!auto} autoPlay={auto} muted loop playsInline preload="metadata" src={`https://wger.de/media/exercise-video/${x.video}#t=0.5`} aria-label={`Video: ${x.name}`} onLoadedData={onReady} onError={() => { setFail(true); onFail?.() }} />
+        : <iframe title={`Video: ${x.name}`} src={`https://www.youtube-nocookie.com/embed/${x.yt}?playsinline=1&rel=0&hl=sl&mute=1&loop=1&playlist=${x.yt}${auto ? '&autoplay=1' : ''}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" />}
+    <p className="credit">Video: {x.author}, {x.yt ? <a href={`https://www.youtube.com/watch?v=${x.yt}`} target="_blank" rel="noreferrer">odpri na YouTubu</a>
+      : wger(x)}</p></div>
+}
 export function About({ x }: { x: Item }) {
-  const [fail, setFail] = useState(false)
+  const steps = stepsOf(x)
   return <div className="about">
-    {x.video && (fail ? <p className="muted">Videa ni mogoče naložiti. Preveri internetno povezavo.</p>
-      : <video controls muted loop playsInline preload="metadata" src={`https://wger.de/media/exercise-video/${x.video}#t=0.5`} aria-label={`Video: ${x.name}`} onError={() => setFail(true)} />)}
-    {x.video && <p className="credit">Video: {x.author}, <a href={`https://wger.de/en/exercise/${x.wger}/view/`} target="_blank" rel="noreferrer">wger.de</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>}
+    <Clip x={x} />
     <p>{x.how}</p>
+    {steps && <><h2>Po korakih</h2><ol className="koraki">{steps.map((s, i) => <li key={i}><img src={s.src} alt="" loading="lazy" /><p><b>{i + 1}.</b> {s.text}</p></li>)}</ol><StepCredit x={x} /></>}
     <p className="muted">{x.group}{x.second && `, pomagajo: ${x.second}`}<br />{EQ[x.eq]} · priporočilo {dose(x)}, počitek {x.rest} s</p>
-    <a className="yt" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(x.en + ' proper form')}`} target="_blank" rel="noreferrer">{x.video ? 'Več videov na YouTubu' : 'Poišči video na YouTubu'}</a>
+    <a className="yt" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(x.en + ' proper form')}`} target="_blank" rel="noreferrer">{x.video || x.yt ? 'Več videov na YouTubu' : 'Poišči video na YouTubu'}</a>
   </div>
 }
 
@@ -40,7 +83,7 @@ export function Picker({ picked, onPick }: { picked: Item[]; onPick: (l: Item[])
     {tiles ? <div className="tiles">{GROUPS.map(g => <button key={g} className="card" onClick={() => setGroup(g)}><b>{g}</b><small>{nEx(catalog.filter(x => x.group === g).length)}</small></button>)}</div>
       : <><div className="row between"><span className="muted">{nEx(list.length)}</span><button className="link" onClick={() => { setQ(''); setGroup(''); setEq('') }}>Vse skupine</button></div>
         {!list.length && <p className="none">Ni zadetkov. Poskusi s krajšim imenom ali drugo opremo.</p>}
-        <div className="catlist">{list.map(x => <div className="catrow" key={x.name}><button onClick={() => setOpen(x)}><b>{x.name}</b><small>{[group ? '' : x.group, EQ[x.eq], x.video && 'video'].filter(Boolean).join(' · ')}</small></button>
+        <div className="catlist">{list.map(x => <div className="catrow" key={x.name}><button onClick={() => setOpen(x)}><b>{x.name}</b><small>{[group ? '' : x.group, EQ[x.eq], (x.video || x.yt) && 'video'].filter(Boolean).join(' · ')}</small></button>
           <button className="icon pick" aria-pressed={has(x)} aria-label={`${has(x) ? 'Odstrani iz izbora' : 'Izberi'}: ${x.name}`} onClick={() => toggle(x)}><Icon n={has(x) ? 'check' : 'plus'} s={20} /></button></div>)}</div></>}
     {open && <Sheet title={open.name} onClose={() => setOpen(undefined)}><About x={open} /><button className="cta" onClick={() => { toggle(open); setOpen(undefined) }}>{has(open) ? 'Odstrani iz izbora' : 'Izberi vajo'}</button></Sheet>}
   </>

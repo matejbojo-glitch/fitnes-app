@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Rec, SetLog, Step, Workout } from './types'
 import { fmtSec, lastSet, num, show, steps } from './logic'
 import { activeKey, put } from './store'
-import { About, find } from './Catalog'
+import { About, find, Media, Steps, stepsOf } from './Catalog'
 import { advise, stepOf } from './insights'
 import { Icon, Sheet } from './ui'
 
@@ -44,6 +44,9 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
     return adv && (!own || own.kg === adv.kg[own.set - 1]) ? adv.kg[n.set - 1] : own?.kg ?? lastSet(recs, n.ex.name, n.set)?.kg
   }
   const finished = useRef(false), [help, setHelp] = useState(false), item = find(s.ex.name)
+  const [view, setViewRaw] = useState(() => localStorage.getItem('trening-prikaz') ?? 'video')
+  const setView = (v: string) => { const w = v === view ? 'nič' : v; localStorage.setItem('trening-prikaz', w); setViewRaw(w) }
+  const hasVideo = !!(item?.video || item?.yt), hasSteps = !!(item && stepsOf(item))
 
   useEffect(() => { if (!finished.current) saveActive(a) }, [a])
   useEffect(() => {
@@ -111,7 +114,8 @@ export function Player({ init, recs, onExit, onDone }: { init: Active; recs: Rec
         <button className="cta" onClick={next}>Preskoči počitek</button></main>
         : <main className="center">{s.group && <span className="tag">{s.group}</span>}<h1>{s.ex.name}</h1>
           <p className="muted">{s.ex.sec ? 'Krog' : 'Serija'} {s.set} od {s.total}</p>
-          {item && <button className="link" onClick={() => setHelp(true)}>Kako se izvaja</button>}
+          {item && !help && (view === 'video' && hasVideo ? <Media key={item.name} x={item} /> : view !== 'nič' && <Steps key={item.name} x={item} />)}
+          {item && <div className="row"><button className="link" onClick={() => setHelp(true)}>Kako se izvaja</button>{hasVideo && <button className="link" aria-pressed={view === 'video'} onClick={() => setView('video')}>Video</button>}{hasSteps && <button className="link" aria-pressed={view === 'slike'} onClick={() => setView('slike')}>Slike</button>}</div>}
           {s.ex.sec ? <><div className="timer tnum" role="timer">{fmtSec(a.until ? left : s.ex.sec)}</div>
             {s.ex.note && <p className="muted">{s.ex.note}</p>}
             {a.until ? <button className="cta" onClick={() => complete({ ex: s.ex.name, set: s.set, kg: null, reps: null, sec: Math.max(0, s.ex.sec! - left) })}>Končaj prej</button>

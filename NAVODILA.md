@@ -172,6 +172,9 @@ Zavihek **Vaje** vsebuje vaje po mišičnih skupinah s slovenskimi opisi. Izbran
 - Vaje so v datotekah `catalog/*.txt`, ena na vrstico: `ime|angleško ime|oprema|pomožne mišice|številka videa|serije x ponovitve/počitek|opis`.
 - Po spremembi zaženi `node catalog/build.mjs`, ki sestavi `src/catalog.json`.
 - Videi se predvajajo s strani [wger.de](https://wger.de) in potrebujejo internetno povezavo. Avtor in licenca (CC BY-SA 4.0) sta izpisana pod vsakim videom, podatki o virih so v `catalog/videos.json`.
+- Za vaje brez takega videa lahko v `catalog/youtube.json` vpišeš oznako posnetka z YouTuba. Predvaja se v YouTubovem predvajalniku.
+- Med treningom se video pokaže pri vaji. Z gumboma **Video** in **Slike** izbereš prikaz, še en dotik istega gumba ga skrije.
+- Vaje za klet imajo 6 ali 7 slik z opisi, ki so shranjene v aplikaciji. Če se video v 6 sekundah ne naloži ali ni povezave, se slike pokažejo same. Besedila so v `src/koraki.json`, risbe nariše `node catalog/risbe.mjs`. Fotografije so izrezi iz videov z wger.de in ostajajo pod licenco CC BY-SA 4.0.
 
 ## Športna ura (Android)
 

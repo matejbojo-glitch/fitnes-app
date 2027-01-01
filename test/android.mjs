@@ -1,6 +1,6 @@
 // Preizkus nameščene aplikacije v emulatorju: poveže Health Connect in preveri prenesene podatke.
 import assert from 'node:assert/strict'
-import { back, H, open, shot, wait } from './telefon.mjs'
+import { adb, back, H, ID, open, shot, wait } from './telefon.mjs'
 const { js, ready, close } = await open()
 await ready()
 // Trening, vpisan v aplikaciji včeraj 17:05-17:55; ura ga je beležila 17:00-18:00.
@@ -39,4 +39,15 @@ const buy = await js(`${H} await C('Obrok 1: pojedeno'); await C('Nakupovalni');
 assert.match(buy, /Jajca[\s\S]*700 g/); assert.deepEqual((await read()).filter(r => r.kind === 'eaten').map(r => [r.data.done.length, r.data.total]), [[1, 1]])
 const wk = await js(`${H} await C('Zapri'); await C('Domov'); if(document.querySelector('.ready'))throw Error('pripravljenost pri včerajšnjem dnevu'); document.querySelector('.week .today').click(); await W(400); document.querySelector('.weekcard').click(); await W(400); if(!/Dvignjeno skupaj/.test(top().innerText))throw Error(top().innerText); return top().innerText+document.querySelector('.ready')?.innerText`); console.log(wk); shot('7-teden')
 assert.match(wk, /Pojedeni obroki/); assert.match(wk, /Zbiram podatke/)
+// Video z YouTuba se odpre v aplikaciji in je ne zamenja z brskalnikom.
+await js(`localStorage.setItem('trening-aktiven:local',JSON.stringify({w:{id:'V',title:'Video',section:'program',min:5,focus:'',exercises:[{name:'Plank (BW)',sets:1,reps:'',load:'BW',note:'',rest:0,sec:30},{name:'RDL (BB)',sets:1,reps:'8',load:'BB',note:'',rest:60}]},i:0,start:Date.now(),sets:[],phase:'work',until:null}));setTimeout(()=>location.reload(),50)`)
+await wait(1500); await ready()
+assert.match(await js(`${H} document.querySelector('.resume').click(); await W(6000); return document.querySelector('.clip iframe').src`), /youtube-nocookie\.com\/embed\//); shot('8-video')
+const top = String(adb('shell', 'dumpsys', 'activity', 'activities')).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[=:].*/)?.[0] ?? ''; console.log(top); assert.ok(top.includes(ID), 'V ospredju ni aplikacija: ' + top)
+await js(`${H} [...document.querySelectorAll('.pfoot button')].pop().click(); await W(300); if(!document.querySelector('.clip video'))throw Error('ni videa wger')`)
+// Brez povezave se namesto videa same pokažejo slike, ki so del aplikacije.
+adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await wait(3000)
+const off = await js(`${H} const o=[]; for(let k=0;k<2;k++){ for(let i=0;i<20&&!document.querySelector('.shot img');i++)await W(500); const m=document.querySelector('.shot img'); await W(500); o.push([document.querySelector('h1').textContent,m?.naturalWidth??0,document.querySelector('.cap')?.textContent??'']); if(!k){[...document.querySelectorAll('.pfoot button')][0].click(); await W(300)} } return o`)
+console.log(off); shot('9-brez-povezave'); adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable')
+assert.equal(off.length, 2); for (const [, w, cap] of off) { assert.ok(w > 0); assert.ok(cap.length > 20) }
 close(); console.log('Preizkus v emulatorju je uspel.')
