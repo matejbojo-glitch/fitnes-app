@@ -218,6 +218,19 @@ Vsak uporabnik ima na zavihku **Jedilnik** svoj jedilnik.
 
 Prilepiš lahko tudi besedilo ali tabelo iz e-pošte. Vrstica `Velja od: 5. 1. 2027` določi začetek; do takrat velja prejšnji jedilnik. Brez nje velja od danes. Prejšnji jedilniki ostanejo shranjeni.
 
+### Načrt po dnevih
+
+Načrt je več zapisov `menu`, po eden za vsak datum, z oznako `plan: true`. Dokler traja, zavihek pokaže teden, dan in obroke z risbami, kalorijami in beljakovinami.
+
+- **Dan** izbereš z dotikom datuma ali s potegom levo in desno.
+- **Zamenjaj** v odprtem obroku ponudi druge jedi iz načrta, ki se razlikujejo za največ 100 kcal. Velja samo za ta dan, **Vrni prvotno** zamenjavo prekliče.
+- **Spremeni jedilnik > Uredi ta dan** spremeni samo izbrani dan. Obroku s spremenjenimi sestavinami se kalorije ne prikažejo več.
+- **Prilepi nov jedilnik** vpraša, ali velja za en dan ali za vse dni od izbranega datuma.
+- **Nakup** sešteje živila izbranih dni in jih razdeli po oddelkih.
+- Na zavihku **Domov** je naslednji neoznačeni obrok današnjega dne.
+
+Risbe jedi so v `src/dish.tsx`, pravila načrta v `src/menu.ts`.
+
 ## Stari treningi iz ure
 
 Odpri **Profil > Športna ura > Stari treningi**. Uvoz deluje na telefonu in računalniku. Pred uvozom vidiš število treningov in obdobje, ponovni uvoz pa ne naredi dvojnikov.

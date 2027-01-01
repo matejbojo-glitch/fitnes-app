@@ -11,7 +11,7 @@ import { native } from './watch'
 import { Install } from './install'
 import { ready, UpdateCard, VersionInfo } from './update'
 import { pair, typeName, type WatchData } from './watch-data'
-import { MenuTab } from './MenuTab'
+import { MenuTab, NextMeal } from './MenuTab'
 import { adviceKg, advise } from './insights'
 import { ReadyCard, WeekCard } from './WeekSheet'
 import { CoachBox } from './CoachBox'
@@ -96,7 +96,7 @@ function Main() {
           {old > 0 && <div className="card move"><b>Na tej napravi so podatki izpred prijave</b><p className="muted">Zapisov: {old}. Prenesi jih, če so tvoji.</p>
             <button className="cta" onClick={() => { if (moveLocal()) { setOld(0); setMsg('Podatki so v tvojem računu.') } else setMsg('Prenos ni uspel. Podatki so še na napravi.') }}>Prenesi v moj račun</button>
             <button className="link wide" onClick={() => setOld(0)}>Ne zdaj</button></div>}
-          {tab === 'home' && <div className="cols"><div><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{day === dayKey() && <ReadyCard recs={recs} />}{dayView(day)}
+          {tab === 'home' && <div className="cols"><div><h1>{profile ? `Živjo, ${profile}` : 'Danes'}</h1><Week day={day} set={setDay} recs={recs} />{day === dayKey() && <ReadyCard recs={recs} />}{dayView(day)}{day === dayKey() && <NextMeal recs={recs} onOpen={() => setTab('food')} />}
             {!program ? missing : day === dayKey() && (() => { const n = nextWorkout(program, recs); return n && <><h2>Naslednji v programu</h2><Row w={n} onClick={() => setOpen(n.id)} /></> })()}</div>
             <div><WeekCard recs={recs} program={program} />
             <Progress recs={recs} onLog={k => setModal({ t: 'log', k })} onWatch={() => setModal({ t: 'watch' })} /></div></div>}

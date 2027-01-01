@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { addDays, advise, monday, muscles, ready, week } from '../src/insights'
 import { coachText, parseProgram, programText } from '../src/coach'
-import { amount, shopping } from '../src/shop'
+import { amount, dept, DEPTS, shopping } from '../src/shop'
 import { isProgram, parseDay, restText, steps } from '../src/logic'
 import type { Exercise, Program, Rec } from '../src/types'
 
@@ -61,8 +61,9 @@ const ct = coachText(all, P, T); assert.match(ct, /Od 28\. 12\. 2026: aktivnosti
 
 // Nakup
 assert.deepEqual([amount('100 g'), amount('1,5 kg'), amount('1/2 kosa'), amount('2-3 kos'), amount('2 žlici'), amount('po želji')], [{ n: 100, unit: 'g' }, { n: 1500, unit: 'g' }, { n: .5, unit: 'kos' }, { n: 3, unit: 'kos' }, { n: 2, unit: 'žlica' }, undefined])
-const f = (name: string, qty: string, note = '') => ({ name, qty, note }), s = shopping({ title: '', note: '', meals: [{ title: '1', foods: [f('Jajca', '100 g', 'kuhana'), f('Omaka', ''), f('Banana', '1 kos')] }, { title: '2', foods: [f('jajca', '50 g'), f('Med', '1 žlička'), f('Sol', 'ščepec')] }] }, 7)
+const f = (name: string, qty: string, note = '') => ({ name, qty, note }), s = shopping(Array(7).fill({ title: '', note: '', meals: [{ title: '1', foods: [f('Jajca', '100 g', 'kuhana'), f('Omaka', ''), f('Banana', '1 kos')] }, { title: '2', foods: [f('jajca', '50 g'), f('Med', '1 žlička'), f('Sol', 'ščepec')] }] }))
 assert.deepEqual(s.map(x => [x.name, x.qty, x.note]), [['Jajca', '1,05 kg', 'kuhana'], ['Omaka', '', ''], ['Banana', '7 kosov', ''], ['Med', '7 žličk', ''], ['Sol', '7 × ščepec', '']])
+assert.deepEqual(['Banana', 'Zelena solata', 'Por', 'Puranja šunka', 'Oslič (file)', 'Jajca', 'Feta', 'Kokosovo mleko light', 'Tuna v lastnem soku', 'Olivno olje', 'Koruza, konzerva', 'Riž'].map(x => DEPTS.indexOf(dept(x))), [0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3])
 // Počitki: med serijami, pred naslednjo vajo in brez počitka na koncu.
 {
   const l = [E(X, '8', 'BB', 2, { rest: 120, next: 150 }), E('A', '10', 'EZ', 2, { rest: 15 }), E('B', '10', 'EZ', 2, { rest: 75, next: 90, link: true }), E('C', '5', 'DB', 2, { rest: 60, next: 90 })]

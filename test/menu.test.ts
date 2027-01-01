@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { menuPrompt, menus, menuText, parseMenu } from '../src/menu'
+import { keepInfo, menuOn, menuPrompt, menus, menuText, parseMenu, steps, swaps, total } from '../src/menu'
 import type { Rec } from '../src/types'
 
 const T = `Jedilnik 4
@@ -38,4 +38,18 @@ const r = (id: string, date: string, updated_at = '1'): Rec => ({ id, kind: 'men
 const m = menus([r('a', '2026-12-01'), r('b', '2026-12-16'), r('b2', '2026-12-16', '2'), r('c', '2027-01-05')], '2026-12-30')
 assert.deepEqual([m.now?.id, m.next.map(x => x.id), m.old.map(x => x.id)], ['b2', ['c'], ['b', 'a']])
 assert.equal(menus([r('c', '2027-01-05')], '2027-01-05').now?.id, 'c')
+// Načrt po dnevih: vsak dan svoj jedilnik, po koncu spet običajni; pozneje vpisan običajni ga zamenja od svojega datuma.
+const d = (date: string, updated_at = '2'): Rec => ({ ...r('d' + date, date, updated_at), data: { ...p.menu, plan: true } }), pl = [d('2027-01-04'), d('2027-01-05'), d('2027-01-06'), r('a', '2026-12-01')]
+const on = (l: Rec[], x: string) => menuOn(l, x)?.id
+assert.deepEqual(['2027-01-03', '2027-01-04', '2027-01-05', '2027-01-07'].map(x => on(pl, x)), ['a', 'd2027-01-04', 'd2027-01-05', 'a'])
+assert.deepEqual([r('n', '2027-01-05', '3')].flatMap(n => ['2027-01-04', '2027-01-05', '2027-01-06'].map(x => on([...pl, n], x))), ['d2027-01-04', 'n', 'n'])
+assert.equal(on([...pl, r('n', '2027-01-05', '1')], '2027-01-05'), 'd2027-01-05'); assert.equal(menus(pl, '2027-01-05').next.length, 0)
+const q = { title: 'X', note: '', meals: [{ title: 'Zajtrk', foods: [{ name: 'Jajca', qty: '3 kosi', note: '' }], dish: 'Omleta s sirom', how: 'Popeci 5 minut.' }] }
+assert.deepEqual(parseMenu(menuText(q, '2027-01-04')), { menu: q, date: '2027-01-04' })
+const o = [{ ...q.meals[0], short: 'Omleta', kcal: 300, protein: 20 }]
+assert.deepEqual(keepInfo(q.meals, o), o); assert.equal(total(o, 'kcal'), 300)
+const x2 = keepInfo([{ ...q.meals[0], foods: [{ name: 'Jajca', qty: '2 kosa', note: '' }] }], o); assert.equal(x2[0].kcal, undefined); assert.equal(x2[0].short, 'Omleta'); assert.equal(total(x2, 'kcal'), undefined)
+const w = (dish: string, kcal: number, title = 'Kosilo', when?: string) => ({ title, dish, kcal, foods: [], ...(when && { when }) })
+assert.deepEqual(swaps(w('A', 700), [w('A', 700), w('B', 790), w('B', 720), w('C', 690), w('D', 801), w('E', 700, 'Večerja'), w('F', 700, 'Kosilo', 'v nahrbtniku')]).map(x => [x.dish, x.kcal]), [['C', 690], ['B', 720]])
+assert.deepEqual(steps('Peci 12 do 15 minut pri 190 °C. Špinačo poduši s česnom.'), ['Peci 12 do 15 minut pri 190 °C.', 'Špinačo poduši s česnom.']); assert.equal(steps('Pojej 1,5 do 2 uri pred košarko.').length, 1)
 console.log('Vsi preizkusi jedilnika so uspeli.')
