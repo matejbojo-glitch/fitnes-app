@@ -72,3 +72,4 @@ out.pospeski = [run(8, [16, F], [-50, 226, 1], [-18, 52], [42, 34], 146, go(25))
 function mir2(s) { return s.replace(/(<path d="M0 268H400V300H0z"[^>]*>)([\s\S]*)<\/svg>/, (_, a, b) => a + mir(b) + '</svg>') }
 for (const [k, l] of Object.entries(out)) l.forEach((s, i) => writeFileSync(new URL(`../src/koraki/${k}-${i + 1}.svg`, import.meta.url), s + '\n'))
 console.log(Object.values(out).flat().length, 'risb')
+export { C, r, L, ik, leg, arm, head, svg, arrow, db, sp, ok, no, mir }

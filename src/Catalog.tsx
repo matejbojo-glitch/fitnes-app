@@ -20,13 +20,16 @@ const files = import.meta.glob<string>('./koraki/*', { eager: true, query: '?url
 const shots = koraki as Record<string, { file: string; steps: string[] }>
 /** Slike po korakih, ki so del aplikacije in delujejo brez povezave. */
 export const stepsOf = (x: Item) => shots[x.name]?.steps.map((text, i) => ({ text, src: (b => files[b + '.webp'] ?? files[b + '.svg'])(`./koraki/${shots[x.name].file}-${i + 1}`) }))
-/** V brskalniku slike shrani vnaprej; v aplikaciji za Android so že nameščene. */
-export async function saveSteps() {
-  const c = await caches.open('trening-v1')
-  for (const u of Object.values(files)) if (!u.startsWith('data:') && !await c.match(u)) await c.add(u)
+/** V brskalniku vnaprej shrani najprej slike vaj iz programa, ostale pa le, če telefon ne varčuje s prenosom podatkov. V aplikaciji za Android so že nameščene. */
+export async function saveSteps(mine: string[]) {
+  const c = await caches.open('trening-v1'), net = (navigator as { connection?: { type?: string; saveData?: boolean } }).connection
+  const own = mine.flatMap(n => { const x = find(n); return (x && stepsOf(x)) ?? [] }).map(s => s.src)
+  const done = new Set((await c.keys()).map(r => r.url)), rest = net?.saveData || net?.type === 'cellular' ? [] : Object.values(files)
+  const todo = [...new Set([...own, ...rest])].filter(u => !done.has(new URL(u, location.href).href))
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let u; (u = todo.shift());) await c.add(u) }))
 }
 const wger = (x: Item) => <><a href={`https://wger.de/en/exercise/${x.wger}/view/`} target="_blank" rel="noreferrer">wger.de</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></>
-const StepCredit = ({ x }: { x: Item }) => x.video ? <p className="credit">Slike: izrezi iz videa, {x.author}, {wger(x)}</p> : null
+const StepCredit = ({ x }: { x: Item }) => x.video && stepsOf(x)?.[0].src.includes('.webp') ? <p className="credit">Slike: izrezi iz videa, {x.author}, {wger(x)}</p> : null
 export function Steps({ x }: { x: Item }) {
   const l = stepsOf(x), [i, setI] = useState(0)
   if (!l) return null

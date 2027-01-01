@@ -172,9 +172,9 @@ Zavihek **Vaje** vsebuje vaje po mišičnih skupinah s slovenskimi opisi. Izbran
 - Vaje so v datotekah `catalog/*.txt`, ena na vrstico: `ime|angleško ime|oprema|pomožne mišice|številka videa|serije x ponovitve/počitek|opis`.
 - Po spremembi zaženi `node catalog/build.mjs`, ki sestavi `src/catalog.json`.
 - Videi se predvajajo s strani [wger.de](https://wger.de) in potrebujejo internetno povezavo. Avtor in licenca (CC BY-SA 4.0) sta izpisana pod vsakim videom, podatki o virih so v `catalog/videos.json`.
-- Za vaje brez takega videa lahko v `catalog/youtube.json` vpišeš oznako posnetka z YouTuba. Predvaja se v YouTubovem predvajalniku.
+- Vaje brez takega videa imajo posnetek z YouTuba, oznake so v `catalog/youtube.json`. Če posnetek izgine, tam vpiši drugega in znova zaženi `node catalog/build.mjs`. Predvaja se v YouTubovem predvajalniku.
 - Med treningom se video pokaže pri vaji. Z gumboma **Video** in **Slike** izbereš prikaz, še en dotik istega gumba ga skrije.
-- Vaje za klet imajo 6 ali 7 slik z opisi, ki so shranjene v aplikaciji. Če se video v 6 sekundah ne naloži ali ni povezave, se slike pokažejo same. Besedila so v `src/koraki.json`, risbe nariše `node catalog/risbe.mjs`. Fotografije so izrezi iz videov z wger.de in ostajajo pod licenco CC BY-SA 4.0.
+- Vsaka vaja ima 5 do 7 slik z opisi, ki delujejo brez povezave. V aplikaciji za Android so nameščene, v brskalniku se shranijo ob prvem obisku: najprej vaje iz tvojega programa, ostale, ko telefon ni na mobilnih podatkih. Če se video v 6 sekundah ne naloži ali ni povezave, se slike pokažejo same. Besedila so v `src/koraki.json`, vse risbe in opise osveži `node catalog/koraki/vse.mjs` (risbe in opisi so v `catalog/koraki/` in `catalog/risbe.mjs`). Fotografije so izrezi iz videov z wger.de in ostajajo pod licenco CC BY-SA 4.0.
 
 ## Športna ura (Android)
 

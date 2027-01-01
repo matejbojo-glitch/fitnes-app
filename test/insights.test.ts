@@ -78,10 +78,12 @@ assert.deepEqual(s.map(x => [x.name, x.qty, x.note]), [['Jajca', '1,05 kg', 'kuh
 
 console.log('Predlogi, teden, pripravljenost, trener in nakup so v redu.')
 
-// Vsaka vaja s koraki je v katalogu in ima 5 do 7 opisov, vsak s svojo sliko.
+// Vsaka vaja v katalogu ima video in korake. Koraki imajo 5 do 7 opisov, vsak s svojo sliko.
 {
   const { readFileSync, existsSync } = await import('node:fs'), rd = (f: string) => JSON.parse(readFileSync(f, 'utf8'))
   const names = new Set(rd('src/catalog.json').map((x: { name: string }) => x.name))
+  const all = rd('src/koraki.json')
+  for (const x of rd('src/catalog.json')) { assert.ok(all[x.name], `brez korakov: ${x.name}`); assert.ok(x.video || x.yt, `brez videa: ${x.name}`) }
   for (const [n, v] of Object.entries(rd('src/koraki.json') as Record<string, { file: string; steps: string[] }>)) {
     assert.ok(names.has(n), n); assert.ok(v.steps.length >= 5 && v.steps.length <= 7, n)
     v.steps.forEach((_, k) => assert.ok(['webp', 'svg'].some(e => existsSync(`src/koraki/${v.file}-${k + 1}.${e}`)), `${n} ${k + 1}`))
