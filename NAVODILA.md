@@ -227,6 +227,7 @@ Obliki izvozov nista uradno dokumentirani in se lahko spremenita. Pretvorba je v
 
 ## Predlogi, tedenski pregled in AI-trener
 
+- **Odštevanje:** po vsaki seriji se začne počitek, po zadnji seriji pa odštevanje do naslednje vaje. Zadnje tri sekunde zapiska. Med počitkom lahko popraviš kilograme in ponovitve pravkar opravljene serije. Oba počitka nastaviš z **Uredi trening**.
 - **Predlog teže** se pokaže pri vaji, ko je vsaj enkrat opravljena z vpisano težo in ponovitvami. Če uspejo vse serije, predlaga več. Po dveh zaporednih neuspehih predlaga približno 10 % manj. Vpišeš lahko tudi drugo težo. Za kardio, vaje na čas, »max« in dropset predloga ni.
 - **Tedenski pregled** odpreš na zavihku Domov pod **Ta teden**.
 - **Pripravljenost** na zavihku Domov primerja današnji spanec, utrip v mirovanju in HRV s povprečjem zadnjih 28 dni. Potrebuje vsaj 7 dni podatkov. To je groba ocena, ne zdravstveni nasvet.

@@ -10,7 +10,7 @@ export const mean = (l: number[]) => l.length ? l.reduce((a, x) => a + x, 0) / l
 /* ---------- Predlog teže ---------- */
 const range = (t: string) => { const m = t.match(/^(\d+)(?:\s*[-–]\s*(\d+)|\s*\/\s*\d+)?$/); return m ? { lo: +m[1], hi: +(m[2] ?? m[1]) } : null }
 /** Najmanjši običajen korak za opremo. */
-const stepOf = (e: Exercise, kg: number) => e.load === 'DB' ? (kg < 10 ? 1 : 2) : e.load === 'KB' ? 4 : 2.5
+export const stepOf = (e: Exercise, kg: number) => e.load === 'DB' ? (kg < 10 ? 1 : 2) : e.load === 'KB' ? 4 : 2.5
 export type Advice = { kg: number[]; dir: 'up' | 'same' | 'down'; why: string }
 
 /**

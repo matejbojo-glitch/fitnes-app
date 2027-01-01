@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Program, Rec, Section, Workout } from './types'
-import { dayKey, fmtDay, groupLabel, groups, isProgram, isRec, nEx, nextWorkout, parseDay, sessions, show, target, volume } from './logic'
+import { dayKey, fmtDay, groupLabel, groups, isProgram, isRec, nEx, nextWorkout, parseDay, restText, sessions, show, target, volume } from './logic'
 import { exportAll, live, localRecs, moveLocal, openUser, put, putAll, remove, supabase, sync, useStore } from './store'
 import { Icon, Line, Sheet } from './ui'
 import { Auth } from './Auth'
@@ -87,7 +87,7 @@ function Main() {
         {groups(w.exercises).map((g, i, arr) => <section key={i}><div className={g.length > 1 ? 'group multi' : 'group'}>{g.length > 1 && <h3>{groupLabel(g)}</h3>}
           {g.map((e, k) => <div key={k}><button className="ex" onClick={() => setModal({ t: 'hist', name: e.name })}><Tile name={e.name} /><span><b>{e.name}</b><small>{g.length > 1 && !e.sec ? target(e).replace(/^\d+ × /, '') : target(e)}</small>{(a => a && <small className={`advice ${a.dir}`}>Predlog: {adviceKg(a)}</small>)(advise(recs, w.id, e))}</span></button>
             {k < g.length - 1 && e.rest > 0 && <p className="rest">Počitek {e.rest} s</p>}</div>)}</div>
-          {i < arr.length - 1 && g[g.length - 1].rest > 0 && <p className="rest">Počitek {g[g.length - 1].rest} s</p>}</section>)}</main>
+          {(t => t && <p className="rest">{t}</p>)(restText(g, i < arr.length - 1))}</section>)}</main>
       {w.exercises.length > 0 && <div className="startbar"><button className="cta" onClick={() => active?.w.id === w.id ? setPlaying(true) : start(w)}>{active?.w.id === w.id ? 'Nadaljuj trening' : 'Začni trening'}</button></div>}</>
       : <><header className="top"><b>Moj trening</b><button className="icon" aria-label="Profil" onClick={() => setModal({ t: 'profile' })}><Icon n="user" /></button></header>
         <main className="page">

@@ -40,10 +40,16 @@ export function steps(list: Exercise[]): Step[] {
     const total = Math.max(1, g[0].sets)
     for (let r = 0; r < total; r++)
       for (const ex of g)
-        out.push({ ex, set: r + 1, total, target: ex.sec ? `${ex.sec} s` : pick(ex.reps, r), rest: ex.rest, group: g.length > 1 ? groupLabel(g) : '' })
+        out.push({ ex, set: r + 1, total, target: ex.sec ? `${ex.sec} s` : pick(ex.reps, r), rest: ex.rest, group: g.length > 1 ? groupLabel(g) : '', last: false })
+    const end = out[out.length - 1]; end.last = true; end.rest = end.ex.next ?? end.rest
   }
   if (out.length) out[out.length - 1].rest = 0
   return out
+}
+/** Opis počitkov za skupino vaj; pri zadnji skupini ni počitka do naslednje vaje. */
+export function restText(g: Exercise[], more: boolean) {
+  const e = g[g.length - 1], between = g[0].sets > 1 && e.rest > 0, next = more ? e.next ?? e.rest : 0
+  return [between && `Med serijami ${fmtSec(e.rest)}`, next > 0 && `${between ? 'do' : 'Do'} naslednje vaje ${fmtSec(next)}`].filter(Boolean).join(' · ')
 }
 export const target = (e: Exercise) =>
   [e.sec ? `${e.sets > 1 ? e.sets + ' × ' : ''}${e.sec} s` : e.reps ? `${e.sets} × ${e.reps}` : nSets(e.sets), e.load, e.note].filter(Boolean).join(' · ')
@@ -74,7 +80,7 @@ export function nextWorkout(p: Program, recs: Rec[]) {
 export function isProgram(x: any): x is Program {
   return !!x && typeof x.title === 'string' && Array.isArray(x.workouts) && x.workouts.every((w: any) =>
     typeof w.id === 'string' && typeof w.title === 'string' && ['ogrevanje', 'program', 'abs'].includes(w.section) && Array.isArray(w.exercises) &&
-    w.exercises.every((e: any) => typeof e.name === 'string' && Number.isFinite(e.sets) && Number.isFinite(e.rest) && typeof e.reps === 'string'))
+    w.exercises.every((e: any) => typeof e.name === 'string' && Number.isFinite(e.sets) && Number.isFinite(e.rest) && typeof e.reps === 'string' && (e.next == null || Number.isFinite(e.next))))
 }
 export const isRec = (r: any): r is Rec =>
   !!r && typeof r.id === 'string' && typeof r.date === 'string' && !!r.data && !isNaN(Date.parse(r.updated_at)) &&

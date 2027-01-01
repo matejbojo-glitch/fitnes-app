@@ -51,7 +51,9 @@ export function parseProgram(text: string, p: Program): { program: Program; chan
   for (const [id, ex] of got) {
     const w = p.workouts.find(x => x.id === id)!; if (!ex.length) throw Error(`Pri treningu ${id} ni vaj.`)
     if (ex.map(line).join('\n') === w.exercises.map(line).join('\n')) continue
-    const old = new Map(w.exercises.map(e => [e.name, e])), names = new Set(ex.map(e => e.name)), t = (e: Exercise) => line(e).replace(/^. [^|]*\| /, '')
+    const old = new Map(w.exercises.map(e => [e.name, e]))
+    for (const e of ex) { const n = old.get(e.name)?.next; if (n != null) e.next = n }
+    const names = new Set(ex.map(e => e.name)), t = (e: Exercise) => line(e).replace(/^. [^|]*\| /, '')
     const notes = [...w.exercises.filter(e => !names.has(e.name)).map(e => `Odstrani: ${e.name}`), ...ex.flatMap(e => { const o = old.get(e.name); return !o ? [`Dodaj: ${e.name} (${t(e)})`] : t(o) !== t(e) ? [`${e.name}: ${t(o)} → ${t(e)}`] : [] })]
     changes.push({ w: { ...w, exercises: ex }, notes: notes.length ? notes : ['Spremenjen vrstni red ali superset.'] })
   }

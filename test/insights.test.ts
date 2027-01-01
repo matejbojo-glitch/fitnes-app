@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { addDays, advise, monday, muscles, ready, week } from '../src/insights'
 import { coachText, parseProgram, programText } from '../src/coach'
 import { amount, shopping } from '../src/shop'
-import { parseDay } from '../src/logic'
+import { isProgram, parseDay, restText, steps } from '../src/logic'
 import type { Exercise, Program, Rec } from '../src/types'
 
 const T = '2026-12-30' // sreda
@@ -63,4 +63,17 @@ const ct = coachText(all, P, T); assert.match(ct, /Od 28\. 12\. 2026: aktivnosti
 assert.deepEqual([amount('100 g'), amount('1,5 kg'), amount('1/2 kosa'), amount('2-3 kos'), amount('2 žlici'), amount('po želji')], [{ n: 100, unit: 'g' }, { n: 1500, unit: 'g' }, { n: .5, unit: 'kos' }, { n: 3, unit: 'kos' }, { n: 2, unit: 'žlica' }, undefined])
 const f = (name: string, qty: string, note = '') => ({ name, qty, note }), s = shopping({ title: '', note: '', meals: [{ title: '1', foods: [f('Jajca', '100 g', 'kuhana'), f('Omaka', ''), f('Banana', '1 kos')] }, { title: '2', foods: [f('jajca', '50 g'), f('Med', '1 žlička'), f('Sol', 'ščepec')] }] }, 7)
 assert.deepEqual(s.map(x => [x.name, x.qty, x.note]), [['Jajca', '1,05 kg', 'kuhana'], ['Omaka', '', ''], ['Banana', '7 kosov', ''], ['Med', '7 žličk', ''], ['Sol', '7 × ščepec', '']])
+// Počitki: med serijami, pred naslednjo vajo in brez počitka na koncu.
+{
+  const l = [E(X, '8', 'BB', 2, { rest: 120, next: 150 }), E('A', '10', 'EZ', 2, { rest: 15 }), E('B', '10', 'EZ', 2, { rest: 75, next: 90, link: true }), E('C', '5', 'DB', 2, { rest: 60, next: 90 })]
+  assert.deepEqual(steps(l).map(x => [x.rest, x.last]), [[120, false], [150, true], [15, false], [75, false], [15, false], [90, true], [60, false], [0, true]])
+  assert.deepEqual(steps([E('A', '5', '', 2), E('B', '5', '', 1)]).map(x => x.rest), [90, 90, 0]) // brez next ostane staro
+  assert.equal(restText([l[0]], true), 'Med serijami 2:00 · do naslednje vaje 2:30'); assert.equal(restText([l[3]], false), 'Med serijami 1:00')
+  assert.equal(restText([E('B', '5', '', 1)], true), 'Do naslednje vaje 1:30')
+  const p = { title: 'p', from: '', to: '', workouts: [{ id: 'K1', title: 'K', section: 'program', min: 1, focus: '', exercises: l }] } as Program
+  assert.ok(isProgram(p)); assert.ok(!isProgram({ ...p, workouts: [{ ...p.workouts[0], exercises: [{ ...l[0], next: 'x' }] }] }))
+  // AI-trener ne izgubi počitka do naslednje vaje.
+  assert.equal(parseProgram(programText(p.workouts).replace('2 × 8', '3 × 8'), p).program.workouts[0].exercises[0].next, 150)
+}
+
 console.log('Predlogi, teden, pripravljenost, trener in nakup so v redu.')
