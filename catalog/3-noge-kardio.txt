@@ -83,6 +83,10 @@ Eliptični trenažer|Elliptical trainer|X|celo telo||1x20 min/60|Stopala ostanej
 Stopniščna naprava|Stair climber|X|zadnjica, meča||1x15 min/60|Stopaj s celim stopalom in vzravnanim trupom. Ročaja uporabljaj samo za ravnotežje. Začni počasi.
 Kolebnica|Jump rope|X|meča, ramena||5x60s/45|Vrti z zapestji, komolca sta ob telesu. Skači nizko in pristajaj mehko na sprednji del stopal. Ritem pospešuj postopoma.
 # Ogrevanje in gibljivost
+Drsenje vstran (BW)|Defensive slide|BW|primikalke, zadnjica||3x20s/15|Spusti se v nizek obrambni položaj in se s kratkimi koraki premikaj vstran. Stopal ne križaj. Začni lahkotno in tempo stopnjuj.
+Stoja na eni nogi (BW)|Single leg balance|BW|gleženj, zadnjica||4x30s/5|Stoj na eni nogi z rahlo pokrčenim kolenom. Boki so poravnani, stopalo trdno na tleh. Vsako serijo zamenjaj nogo.
+Doskok na eno nogo (BW)|Single leg hop and stick|BW|meča, zadnjica||2x5/5/20|Z ene noge naredi kratek poskok naprej in mehko pristani na isti nogi. Doskok zadrži 2 sekundi. Koleno naj kaže v smeri prstov.
+Postopni pospeški (BW)|Build up sprints|BW|zadnja stegna, meča||3x1/30|Teci 15–20 metrov in hitrost postopno povečuj. Zaustavi se počasi in nazaj hodi. Vsaka ponovitev naj bo malo hitrejša.
 Mačka - grba|Cat-cow|BW|spodnji del hrbta||2x10/20|Na vseh štirih izmenično zaokroži in rahlo usloči hrbet. Gib poveži z dihanjem. Ne sili v skrajni položaj.
 Groiner (BW)|Groiner|BW|kolki||2x8/8/30|Iz visoke opore stopi z eno nogo ob dlan. Boke spusti in začuti razteg dimelj. Vrni se in zamenjaj nogo.
 Rotacije v počepu (BW)|Squat thoracic rotation|BW|zgornji del hrbta, kolki||2x8/8/30|V globokem počepu se z eno roko opri na tla. Drugo dvigni proti stropu in sukaj prsni koš. Pete ostanejo na tleh.
