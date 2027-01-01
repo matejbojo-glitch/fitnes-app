@@ -53,4 +53,7 @@ adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await wait(3000)
 const off = await js(`${H} const o=[]; for(let k=0;k<2;k++){ for(let i=0;i<20&&!document.querySelector('.shot img');i++)await W(500); const m=document.querySelector('.shot img'); await W(500); o.push([document.querySelector('h1').textContent,m?.naturalWidth??0,document.querySelector('.cap')?.textContent??'']); if(!k){[...document.querySelectorAll('.pfoot button')][0].click(); await W(300)} } return o`)
 console.log(off); shot('9-brez-povezave'); adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable')
 assert.equal(off.length, 2); for (const [, w, cap] of off) { assert.ok(w > 0); assert.ok(cap.length > 20) }
+// Preizkusni trening se odstrani, da ne zakrije obvestila o posodobitvi v naslednjem preizkusu.
+await js(`setTimeout(()=>{localStorage.removeItem('trening-aktiven:local');location.reload()},50)`); await wait(1500); await ready()
+assert.equal(await js(`return document.querySelector('.resume')?.innerText??''`), '')
 close(); console.log('Preizkus v emulatorju je uspel.')
