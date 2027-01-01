@@ -3,7 +3,7 @@ import type { Exercise, Program, Section, Workout } from './types'
 import { dayKey, nEx } from './logic'
 import data from './catalog.json'
 import koraki from './koraki.json'
-import { Icon, Sheet } from './ui'
+import { Chips, Icon, Sheet } from './ui'
 
 export type Item = { name: string; en: string; group: string; eq: string; second: string; sets: number; reps: string; sec?: number; rest: number; how: string; video?: string; author?: string; wger?: number; yt?: string }
 const catalog = data as Item[]
@@ -73,21 +73,27 @@ export function About({ x }: { x: Item }) {
   </div>
 }
 
-export function Picker({ picked, onPick }: { picked: Item[]; onPick: (l: Item[]) => void }) {
-  const [q, setQ] = useState(''), [group, setGroup] = useState(''), [eq, setEq] = useState(''), [open, setOpen] = useState<Item>()
+/** Prva slika vaje za kartice in sezname. */
+export function Shot({ name }: { name: string }) {
+  const x = find(name), src = x && stepsOf(x)?.[0].src
+  return src ? <img className="exshot" src={src} alt="" loading="lazy" decoding="async" /> : <i className="exshot" aria-hidden><Icon n="gym" /></i>
+}
+export function Picker({ picked, onPick, title }: { picked: Item[]; onPick: (l: Item[]) => void; title?: string }) {
+  const [q, setQ] = useState(''), [group, setGroup] = useState(''), [eq, setEq] = useState(''), [open, setOpen] = useState<Item>(), [search, setSearch] = useState(false), [filter, setFilter] = useState(false)
   const list = useMemo(() => { const w = norm(q).split(' '); return catalog.filter(x => (!group || x.group === group) && (!eq || x.eq === eq) && w.every(t => norm(`${x.name} ${x.en} ${x.group}`).includes(t))) }, [q, group, eq])
   const has = (x: Item) => picked.some(p => p.name === x.name)
   const toggle = (x: Item) => onPick(has(x) ? picked.filter(p => p.name !== x.name) : [...picked, x])
-  const tiles = !q.trim() && !group && !eq
+  const on = [group, EQ[eq]].filter(Boolean), groups = !q.trim() && !on.length
   return <>
-    <label>Išči<input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Ime vaje, tudi angleško" /></label>
-    <div className="filters"><label>Mišična skupina<select value={group} onChange={e => setGroup(e.target.value)}><option value="">Vse</option>{GROUPS.map(g => <option key={g}>{g}</option>)}</select></label>
-      <label>Oprema<select value={eq} onChange={e => setEq(e.target.value)}><option value="">Vsa</option>{Object.entries(EQ).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label></div>
-    {tiles ? <div className="tiles">{GROUPS.map(g => <button key={g} className="card" onClick={() => setGroup(g)}><b>{g}</b><small>{nEx(catalog.filter(x => x.group === g).length)}</small></button>)}</div>
-      : <><div className="row between"><span className="muted">{nEx(list.length)}</span><button className="link" onClick={() => { setQ(''); setGroup(''); setEq('') }}>Vse skupine</button></div>
-        {!list.length && <p className="none">Ni zadetkov. Poskusi s krajšim imenom ali drugo opremo.</p>}
-        <div className="catlist">{list.map(x => <div className="catrow" key={x.name}><button onClick={() => setOpen(x)}><b>{x.name}</b><small>{[group ? '' : x.group, EQ[x.eq], (x.video || x.yt) && 'video'].filter(Boolean).join(' · ')}</small></button>
-          <button className="icon pick" aria-pressed={has(x)} aria-label={`${has(x) ? 'Odstrani iz izbora' : 'Izberi'}: ${x.name}`} onClick={() => toggle(x)}><Icon n={has(x) ? 'check' : 'plus'} s={20} /></button></div>)}</div></>}
+    <div className="row between bookhead">{title && <h1>{title}</h1>}<button className="ghost filter" aria-pressed={on.length > 0} onClick={() => setFilter(true)}>Filter{on.length > 0 && ` · ${on.length}`}</button><button className="icon" aria-label="Iskanje" aria-expanded={search} onClick={() => { setSearch(!search); if (search) setQ('') }}><Icon n={search ? 'x' : 'search'} /></button></div>
+    {search && <input type="search" autoFocus aria-label="Išči vajo" value={q} onChange={e => setQ(e.target.value)} placeholder="Ime vaje, tudi angleško" />}
+    {on.length > 0 && <p className="picked">{on.join(' · ')}<button className="link" onClick={() => { setGroup(''); setEq('') }}>Počisti</button></p>}
+    {groups ? <div className="dishes">{GROUPS.map(g => { const l = catalog.filter(x => x.group === g); return <div key={g} className="card"><button onClick={() => { setGroup(g); scrollTo(0, 0) }}><span className="photo shots"><Shot name={l[0].name} /></span><b>{g}</b><small>{nEx(l.length)}</small></button></div> })}</div>
+      : <div className="dishes">{list.map(x => <div key={x.name} className="card"><button onClick={() => setOpen(x)}><span className="photo shots"><Shot name={x.name} /></span><b>{x.name}</b><small>{[group ? '' : x.group, EQ[x.eq]].filter(Boolean).join(' · ')}</small></button>
+        <button className="heart pick" aria-pressed={has(x)} aria-label={`${has(x) ? 'Odstrani iz izbora' : 'Izberi'}: ${x.name}`} onClick={() => toggle(x)}><Icon n={has(x) ? 'check' : 'plus'} s={22} /></button></div>)}</div>}
+    {!list.length && <p className="none">Ni zadetkov. Poskusi s krajšim imenom ali drugo opremo.</p>}
+    {filter && <Sheet title="Filter" onClose={() => setFilter(false)}><h3>Mišična skupina</h3><Chips label="Mišična skupina" cls="chips wrap" all={[['', 'Vse'], ...GROUPS.map(g => [g, g] as [string, string])]} on={group} set={setGroup} />
+      <h3>Oprema</h3><Chips label="Oprema" cls="chips wrap" all={[['', 'Vsa'], ...Object.entries(EQ)]} on={eq} set={setEq} /><button className="cta" onClick={() => setFilter(false)}>Pokaži ({list.length})</button></Sheet>}
     {open && <Sheet title={open.name} onClose={() => setOpen(undefined)}><About x={open} /><button className="cta" onClick={() => { toggle(open); setOpen(undefined) }}>{has(open) ? 'Odstrani iz izbora' : 'Izberi vajo'}</button></Sheet>}
   </>
 }

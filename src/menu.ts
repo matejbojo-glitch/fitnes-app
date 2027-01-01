@@ -77,6 +77,8 @@ Pravila: vsako živilo je v svoji vrstici, količina ima enoto (g, ml, kos), pra
 
 const byDate = (a: Rec, b: Rec) => a.date < b.date ? 1 : a.date > b.date ? -1 : a.updated_at < b.updated_at ? 1 : -1
 /** Vsota za dan; če katerega obroka ne pozna, je ne pokaže. */
+/** Oznaka obroka v zapisu o pojedenem. */
+export const mealKey = (x: Meal, i: number) => `${i}:${x.title}`
 export const total = (l: Meal[], k: 'kcal' | 'protein') => l.every(x => x[k] != null) ? l.reduce((a, x) => a + x[k]!, 0) : undefined
 /** Po urejanju besedila obrokom z istimi živili vrne kalorije, jedem z istim imenom pa kratko ime. */
 export const keepInfo = (now: Meal[], old: Meal[] = []): Meal[] => now.map(x => {

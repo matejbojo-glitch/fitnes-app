@@ -1,4 +1,4 @@
-import type { Exercise, Program, Rec, Session, SetLog, Step } from './types'
+import type { Exercise, Program, Rec, Session, SetLog, Step, Workout } from './types'
 
 export const dayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -68,6 +68,15 @@ export function lastSet(recs: Rec[], ex: string, set: number): SetLog | undefine
 export const volume = (s: Session) => s.sets.reduce((a, x) => a + (x.kg ?? 0) * (x.reps ?? 0), 0)
 
 /** Naslednji trening programa po zadnjem opravljenem; preskoči tiste brez vaj. */
+/** Današnji trening: najprej s koledarja, nato po dnevu na začetku opisa (»Ponedeljek. …«); če ga danes ni ali je opravljen, prvi v prihodnjih dneh, sicer naslednji v programu. */
+export function dueWorkout(p: Program, recs: Rec[], d = dayKey()): { w: Workout; now: boolean; on?: string } | undefined {
+  const done = new Set(sessions(recs).filter(s => s.date === d).map(s => s.data.workoutId)), open = p.workouts.filter(w => w.exercises.length && !done.has(w.id))
+  const on = (k: number) => { const x = parseDay(d); x.setDate(x.getDate() + k); return x.toLocaleDateString('sl-SI', { weekday: 'long' }) }, by = (l: Workout[], k: number) => l.find(w => w.section === 'program' && w.focus.toLowerCase().startsWith(on(k)))
+  const w = open.find(w => recs.some(r => r.kind === 'plan' && r.date === d && r.data.workoutId === w.id)) ?? by(open, 0)
+  if (w) return { w, now: true }
+  for (let k = 1; k < 7; k++) { const x = by(p.workouts.filter(w => w.exercises.length), k); if (x) return { w: x, now: false, on: on(k) } }
+  const n = nextWorkout(p, recs); return n && { w: n, now: false }
+}
 export function nextWorkout(p: Program, recs: Rec[]) {
   const main = p.workouts.filter(w => w.section === 'program')
   const last = sessions(recs).find(s => main.some(w => w.id === s.data.workoutId))

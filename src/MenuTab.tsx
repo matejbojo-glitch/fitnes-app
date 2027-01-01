@@ -2,12 +2,15 @@ import { useRef, useState } from 'react'
 import type { Rec } from './types'
 import { dayKey, fmtDay, parseDay, plural } from './logic'
 import { put, remove } from './store'
-import { keepInfo, menuOn, menuPrompt, menus, menuText, planDays, planOn, parseMenu, slo, steps, swaps, total, type Meal, type Menu } from './menu'
+import { keepInfo, mealKey, menuOn, menuPrompt, menus, menuText, planDays, planOn, parseMenu, slo, steps, swaps, total, type Meal, type Menu } from './menu'
 import { Icon, Sheet } from './ui'
 import { dishArt, DishPic } from './dish'
+import { both } from './shop'
+import { Share, shareOf } from './two'
 import { ShopSheet } from './ShopSheet'
+import { RecipeList, RecipeView } from './RecipeSheets'
+import { RECIPES, recipeSwaps } from './recipes'
 
-const mealKey = (x: Menu['meals'][number], i: number) => `${i}:${x.title}`
 const View = ({ m, done, tick }: { m: Menu; done?: string[]; tick?: (k: string) => void }) => <>{m.note && <p className="muted note">{m.note}</p>}<div className="meals">{m.meals.map((x, i) => <section className="card meal" key={i}><div className="row between"><h2>{x.title}</h2>{tick && <button className="eat" aria-pressed={done!.includes(mealKey(x, i))} aria-label={`${x.title}: pojedeno`} onClick={() => tick(mealKey(x, i))}><Icon n="check" s={18} />Pojedeno</button>}</div>{x.dish && <p className="dish">{x.dish}</p>}<ul>{x.foods.map((f, k) => <li key={k}><span><b>{f.name}</b>{f.note && <small>{f.note}</small>}</span><strong>{f.qty}</strong></li>)}</ul>{x.how && <p className="how"><b>Priprava:</b> {x.how}</p>}</section>)}</div></>
 
 const KIND: [RegExp, string][] = [[/zajtrk/i, 'M4 12h16a8 8 0 0 1-16 0ZM9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4'], [/malica|prigrizek/i, 'M12 8c-2-2-7-1.5-7 4s4 9 7 7.5c3 1.5 7-2 7-7.5s-5-6-7-4ZM12 8c0-2 1-4 3-5'], [/večerja/i, 'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z'], [/./, 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4']]
@@ -24,24 +27,34 @@ export function NextMeal({ recs, onOpen }: { recs: Rec[]; onOpen: () => void }) 
   if (!planDays(recs).some(r => r.date === d)) return null
   const meals: Menu['meals'] = menuOn(recs, d)!.data.meals, eaten: string[] = recs.find(r => r.id === `obroki-${d}`)?.data.done ?? []
   const i = meals.findIndex((x, n) => !eaten.includes(mealKey(x, n))), x = meals[i]
-  return <><h2>{x ? 'Naslednji obrok' : 'Jedilnik'}</h2><button className="wrow card nextmeal" onClick={onOpen}>{x ? <MealPic x={x} /> : <Icon n="check" s={26} />}
-    <span>{x ? <><small>{x.title}{x.when && ` · ${x.when}`}</small><b>{x.short ?? x.dish ?? x.foods.map(f => f.name).join(', ')}</b>{x.kcal != null && <small>{nums(x.kcal, x.protein)}</small>}</> : <><b>Vsi obroki so pojedeni</b><small>Odpri jedilnik</small></>}</span><Icon n="next" s={20} /></button></>
+  return <button className="card tip nextmeal" onClick={onOpen}>{!x ? <Icon n="check" s={26} /> : dishArt(x.dish) ? <DishPic art={dishArt(x.dish)!} s={104} /> : <MealPic x={x} />}
+    <span>{x ? <><small>Naslednji obrok · {x.title}</small><b>{x.short ?? x.dish ?? x.foods.map(f => f.name).join(', ')}</b>{x.kcal != null && <small>{nums(x.kcal, x.protein)}</small>}{x.when && <small>{x.when}</small>}</> : <><small>Jedilnik</small><b>Vsi obroki so pojedeni</b></>}</span></button>
+}
+/** Obroki izbranega dne na koledarju; samo za dni iz dnevnega načrta. */
+export function DayMeals({ d, recs, onOpen }: { d: string; recs: Rec[]; onOpen: () => void }) {
+  if (!planDays(recs).some(r => r.date === d)) return null
+  const meals: Meal[] = menuOn(recs, d)!.data.meals, eaten: string[] = recs.find(r => r.id === `obroki-${d}`)?.data.done ?? []
+  return <><h3>Obroki</h3><div className="dishes daymeals">{meals.map((x, i) => { const art = dishArt(x.dish); return <div key={i} className="card"><button onClick={onOpen}><span className="photo">{art ? <DishPic art={art} s={196} /> : <MealPic x={x} />}{x.kcal != null && <i>{x.kcal} kcal</i>}</span><small>{x.title}{eaten.includes(mealKey(x, i)) && ' · pojedeno'}</small><b>{x.short ?? x.dish ?? x.foods.map(f => f.name).join(', ')}</b></button></div> })}</div></>
 }
 /** Kratek pregled dneva: ime jedi, sestavine in priprava se odprejo z dotikom. */
-function PlanMeals({ m, done, tick, swap }: { m: Menu; done: string[]; tick?: (k: string) => void; swap: (i: number) => (() => void) | undefined }) {
-  const [open, setOpen] = useState<number[]>([])
-  return <div className="brief">{m.meals.map((x, i) => { const k = mealKey(x, i), on = open.includes(i), change = on && swap(i), art = on && dishArt(x.dish), how = on && x.how ? steps(x.how) : []; return <section className="card" key={i}>
+function PlanMeals({ recs, m, done, tick, swap }: { recs: Rec[]; m: Menu; done: string[]; tick?: (k: string) => void; swap: (i: number) => (() => void) | undefined }) {
+  const [open, setOpen] = useState<number[]>([]), [pair, setPair] = useState<number[]>([])
+  return <div className="brief">{m.meals.map((x, i) => { const k = mealKey(x, i), on = open.includes(i), two = pair.includes(i), change = on && swap(i), art = on && dishArt(x.dish), how = on && x.how ? steps(x.how) : []; return <section className="card" key={i}>
     <div className="briefrow"><button className="briefopen" aria-expanded={on} onClick={() => setOpen(o => o.includes(i) ? o.filter(n => n !== i) : [...o, i])}>{!art && <MealPic x={x} />}
         <span><small className="mealname">{x.title}{x.when && ` · ${x.when}`}</small><b>{x.short ?? x.dish ?? x.foods.map(f => f.name).join(', ')}</b>{x.kcal != null && <small>{nums(x.kcal, x.protein)}</small>}</span></button>
       {tick && <button className="eat round" aria-pressed={done.includes(k)} aria-label={`${x.title}: pojedeno`} onClick={() => tick(k)}><Icon n="check" s={24} /></button>}</div>
-    {on && <div className="briefmore">{art && <div className="bigdish"><DishPic art={art} s={116} /></div>}{x.short && <p className="full">{x.dish}</p>}<ul>{x.foods.map((f, j) => <li key={j}><span>{f.name}{f.note && <small>{f.note}</small>}</span><strong>{f.qty}</strong></li>)}</ul>{how.length > 0 && <div className="prep"><h3>Priprava</h3>{how.length > 1 ? <ol>{how.map(t => <li key={t}>{t}</li>)}</ol> : <p>{how[0]}</p>}</div>}{change && <button className="ghost wide" onClick={change}>Zamenjaj</button>}</div>}</section> })}</div>
+    {on && <div className="briefmore">{art && <div className="bigdish"><DishPic art={art} s={116} /></div>}<div className="row between"><p className="full">{x.dish ?? 'Sestavine'}</p><button className="pair" aria-pressed={two} aria-label="Količine za dve osebi" onClick={() => setPair(o => two ? o.filter(n => n !== i) : [...o, i])}>Za 2</button></div>{two && <Share recs={recs} />}<ul>{x.foods.map((f, j) => <li key={j}><span>{f.name}{f.note && <small>{f.note}</small>}</span><strong>{two ? both(f.qty, shareOf(recs)) : f.qty}</strong></li>)}</ul>{how.length > 0 && <div className="prep"><h3>Priprava</h3>{how.length > 1 ? <ol>{how.map(t => <li key={t}>{t}</li>)}</ol> : <p>{how[0]}</p>}</div>}{change && <button className="ghost wide" onClick={change}>Zamenjaj</button>}</div>}</section> })}</div>
 }
 /** Zamenjava enega obroka za en dan z drugo jedjo iz načrta. */
 function SwapSheet({ meal, all, onPick, onClose }: { meal: Meal; all: Meal[]; onPick: (x: Meal) => void; onClose: () => void }) {
+  const [view, setView] = useState<{ r: typeof RECIPES[number]; x: Meal }>(), take = (x: Meal) => onPick({ ...x, was: meal.was ?? meal })
+  const own = swaps(meal, all).filter(x => x.dish !== meal.was?.dish && !RECIPES.some(r => r.dish === x.dish)), more = recipeSwaps(meal).filter(q => q.r.dish !== meal.was?.dish)
   const name = (x: Meal) => x.short ?? x.dish, diff = (x: Meal) => { const n = x.kcal! - meal.kcal!; return n ? `${n > 0 ? '+' : '−'}${Math.abs(n)} kcal` : 'enako kalorij' }
+  if (view) return <Sheet title="Zamenjaj obrok" onClose={onClose}><RecipeView r={view.r} x={view.x} onBack={() => setView(undefined)}><div className="pickbar in"><button className="cta" onClick={() => take(view.x)}>Zamenjaj {name(meal)}<small className="sub">{meal.kcal} → {view.x.kcal} kcal</small></button></div></RecipeView></Sheet>
   return <Sheet title="Zamenjaj obrok" onClose={onClose}><p className="muted">{meal.title} · zdaj {name(meal)}, {meal.kcal} kcal. Zamenjava velja samo za ta dan.</p>
     {meal.was && <button className="ghost wide" onClick={() => onPick(meal.was!)}>Vrni prvotno: {name(meal.was)}</button>}
-    <div className="swaps">{swaps(meal, all).filter(x => x.dish !== meal.was?.dish).map(x => <button key={x.dish} className="wrow card" onClick={() => onPick({ ...x, was: meal.was ?? meal })}><MealPic x={x} /><span><b>{name(x)}</b><small>{nums(x.kcal, x.protein)}</small><small>{diff(x)}{/zvečer|dan prej/i.test(x.how ?? '') && ' · pripravi dan prej'}</small></span></button>)}</div></Sheet>
+    {own.length > 0 && more.length > 0 && <h3>Iz tvojega načrta</h3>}<div className="swaps">{own.map(x => <button key={x.dish} className="wrow card" onClick={() => take(x)}><MealPic x={x} /><span><b>{name(x)}</b><small>{nums(x.kcal, x.protein)}</small><small>{diff(x)}{/zvečer|dan prej/i.test(x.how ?? '') && ' · pripravi dan prej'}</small></span></button>)}</div>
+    {more.length > 0 && <><h3>Recepti s podobnimi kalorijami</h3><RecipeList items={more} onOpen={setView} /></>}</Sheet>
 }
 /** Teden načrta: puščici za teden nazaj in naprej ter sedem dni z datumi. */
 function PlanWeek({ recs, plan, day, set }: { recs: Rec[]; plan: Rec[]; day: string; set: (d: string) => void }) {
@@ -56,10 +69,10 @@ function PlanWeek({ recs, plan, day, set }: { recs: Rec[]; plan: Rec[]; day: str
     <div className="week">{days.map(d => { const act: string | undefined = has.has(d) ? menuOn(recs, d)?.data.act : undefined, pic = act && ACT.find(q => q[0].test(act))?.[1]; return <button key={d} disabled={!has.has(d)} aria-pressed={d === day} aria-label={[fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }), act].filter(Boolean).join(', ')} className={d === dayKey() ? 'today' : ''} onClick={() => set(d)}><small>{fmtDay(d, { weekday: 'short' })}</small><b>{parseDay(d).getDate()}</b>{pic && <Pic d={pic} s={20} />}</button> })}</div></>
 }
 
-export function MenuTab({ recs, say }: { recs: Rec[]; say: (s: string) => void }) {
+export function MenuTab({ recs, say, start }: { recs: Rec[]; say: (s: string) => void; /** Dan, izbran na koledarju. */ start?: string }) {
   const { next, old, now: base } = menus(recs), plan = planDays(recs), today = dayKey()
   // Brez načrta ali po njegovem koncu ostane običajni prikaz.
-  const [pick, setPick] = useState<string>(), runs = planOn(plan, base, today), ahead = !runs && plan.length > 0 && plan[0].date > today, daily = runs || (ahead && !!pick)
+  const [pick, setPick] = useState(start), runs = planOn(plan, base, today), ahead = !runs && plan.length > 0 && plan[0].date > today, daily = runs || (ahead && !!pick)
   const day = daily ? pick ?? (plan.some(r => r.date === today) ? today : plan.find(r => r.date > today)!.date) : today, now = daily ? menuOn(recs, day) : base
   const [edit, setEdit] = useState<{ r?: Rec; text: string }>(), [show, setShow] = useState<Rec>(), [prompt, setPrompt] = useState('')
   const [shop, setShop] = useState(false), eaten = recs.find(r => r.id === `obroki-${day}`)
@@ -89,7 +102,7 @@ export function MenuTab({ recs, say }: { recs: Rec[]; say: (s: string) => void }
       <div className="row between dayhead"><h1>{fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' })}</h1><button className="ghost shopmini" aria-label="Nakupovalni seznam" onClick={() => setShop(true)}>Nakup</button></div>
       <p className="muted">{[now.data.act, bar ? `${ate.toLocaleString('sl-SI')} od ${kcal!.toLocaleString('sl-SI')} kcal` : nums(kcal), nums(undefined, total(meals, 'protein'))].filter(Boolean).join(' · ')}{until > 0 && <><br />Jedilnik se začne čez {plural(until, 'dan', 'dneva', 'dni', 'dni')}.</>}{day !== today && plan.some(r => r.date === today) && <> <button className="link" onClick={() => setPick(undefined)}>Na danes</button></>}</p>
       {bar && <div className="eatbar" role="img" aria-label={`Pojedeno ${ate} od ${kcal} kcal`}><div><i style={{ width: `${Math.min(100, ate / kcal! * 100)}%` }} /></div></div>}
-      <div key={day} className={dir}><PlanMeals m={now.data} done={done} tick={day <= today ? tick : undefined} swap={i => now.data.plan && (meals[i].was || swaps(meals[i], all).length) ? () => setSwap(i) : undefined} /></div><button className="ghost wide" onClick={() => setMore(true)}>Spremeni jedilnik</button>{now.data.note && <p className="muted note small">{now.data.note}</p>}</div>
+      <div key={day} className={dir}><PlanMeals recs={recs} m={now.data} done={done} tick={day <= today ? tick : undefined} swap={i => now.data.plan && (meals[i].was || swaps(meals[i], all).length || recipeSwaps(meals[i]).length) ? () => setSwap(i) : undefined} /></div><button className="ghost wide" onClick={() => setMore(true)}>Spremeni jedilnik</button>{now.data.note && <p className="muted note small">{now.data.note}</p>}</div>
     : now ? <><p className="muted">Velja od {slo(now.date)} · danes {done.length} od {keys.length} obrokov</p><button className="ghost wide shopbtn" onClick={() => setShop(true)}>Nakupovalni seznam</button><View m={now.data} done={done} tick={tick} /></> : <p className="muted">Jedilnika še ni. Prilepi ga iz ChatGPT ali e-pošte.</p>}
     {ahead && !daily && <button className="wrow card" onClick={() => setPick(plan[0].date)}><span><b>{plan[0].data.title}</b><small>Začne se {slo(plan[0].date)}. Poglej jedi in nakup.</small></span><Icon n="next" s={20} /></button>}
     {!daily && <><button className="cta" onClick={() => setEdit({ text: '' })}>Prilepi nov jedilnik</button>

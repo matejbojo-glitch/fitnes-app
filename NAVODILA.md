@@ -228,9 +228,20 @@ Načrt je več zapisov `menu`, po eden za vsak datum, z oznako `plan: true`. Dok
 - **Spremeni jedilnik > Uredi ta dan** spremeni samo izbrani dan. Obroku s spremenjenimi sestavinami se kalorije ne prikažejo več.
 - **Prilepi nov jedilnik** vpraša, ali velja za en dan ali za vse dni od izbranega datuma.
 - **Nakup** sešteje živila izbranih dni in jih razdeli po oddelkih.
-- Na zavihku **Domov** je naslednji neoznačeni obrok današnjega dne.
+- Na zavihku **Koledar** so pod mesecem trening in obroki izbranega dne. Dotik obroka odpre Jedilnik na tem dnevu.
+- Na zavihku **Domov** sta na vrhu današnji trening in naslednji neoznačeni obrok. Današnji trening je tisti s koledarja, sicer trening, katerega opis se začne z današnjim dnem (na primer »Ponedeljek. …«), sicer naslednji v programu.
 
-Risbe jedi so v `src/dish.tsx`, pravila načrta v `src/menu.ts`.
+### Recepti
+
+Zavihek **Recepti** ima izbor po obroku, gumb **Filter** (vrsta jedi, priljubljene, razvrščanje), iskanje po jedi ali sestavini, kalorije, beljakovine in pripravo po korakih.
+
+- **Daj v jedilnik** odpre izbiro dneva in ponudi obroke, pri katerih se recept po prilagoditvi porcije ujema na 50 kcal.
+- **Zamenjaj** v odprtem obroku poleg jedi iz načrta pokaže tudi ujemajoče se recepte.
+- **Predlog za danes** na vrhu ponudi jed za naslednji nepojedeni obrok današnjega načrta; priljubljene jedi imajo prednost.
+- **Za 2** pokaže količine za dve osebi, tudi v odprtem obroku Jedilnika in na seznamu **Nakup**. Z − in + pri **Druga porcija** nastaviš, kolikšna je druga porcija glede na tvojo; nastavitev velja povsod. Na dnu recepta so tri podobne jedi.
+- Kalorije so izračunane iz količin in povprečnih vrednosti živil, zato so približne.
+
+Recepti in hranilne vrednosti so v `src/recipes.ts`. Risbe so v `src/recipe-art.ts`, opisi risb za jedi iz načrta v `src/dish.tsx`, pravila načrta v `src/menu.ts`.
 
 ## Stari treningi iz ure
 
