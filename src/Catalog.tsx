@@ -31,7 +31,7 @@ export function Steps({ x }: { x: Item }) {
   const l = stepsOf(x), [i, setI] = useState(0)
   if (!l) return null
   const go = (d: number) => setI((i + d + l.length) % l.length)
-  return <div className="clip steps"><div className="shot"><img src={l[i].src} alt={`${x.name}, korak ${i + 1}`} onClick={() => go(1)} />
+  return <div className="clip koraki1"><div className="shot"><img src={l[i].src} alt={`${x.name}, korak ${i + 1}`} onClick={() => go(1)} />
     <button aria-label="Prejšnja slika" onClick={() => go(-1)}><i>‹</i></button><button aria-label="Naslednja slika" onClick={() => go(1)}><i>›</i></button><span>{i + 1}/{l.length}</span></div>
     <p className="cap" aria-live="polite">{l[i].text}</p><StepCredit x={x} /></div>
 }

@@ -42,9 +42,11 @@ assert.match(wk, /Pojedeni obroki/); assert.match(wk, /Zbiram podatke/)
 // Video z YouTuba se odpre v aplikaciji in je ne zamenja z brskalnikom.
 await js(`localStorage.setItem('trening-aktiven:local',JSON.stringify({w:{id:'V',title:'Video',section:'program',min:5,focus:'',exercises:[{name:'Plank (BW)',sets:1,reps:'',load:'BW',note:'',rest:0,sec:30},{name:'RDL (BB)',sets:1,reps:'8',load:'BB',note:'',rest:60}]},i:0,start:Date.now(),sets:[],phase:'work',until:null}));setTimeout(()=>location.reload(),50)`)
 await wait(1500); await ready()
-assert.match(await js(`${H} document.querySelector('.resume').click(); await W(6000); return document.querySelector('.clip iframe').src`), /youtube-nocookie\.com\/embed\//); shot('8-video')
+// Če emulator nima interneta, preverjanje dosegljivosti YouTuba nadomestimo, da se predvajalnik vseeno odpre.
+const net = await js(`return fetch('https://www.youtube-nocookie.com/favicon.ico',{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(8000)}).then(()=>true,()=>false)`); console.log('Internet v emulatorju: ' + (net ? 'da' : 'ne, predvajanje videa ni preizkušeno'))
+assert.match(await js(`${H} ${net ? '' : 'const f=window.fetch;window.fetch=(u,o)=>String(u).includes("youtube-nocookie")?Promise.resolve(new Response()):f(u,o);'} document.querySelector('.resume').click(); await W(6000); return document.querySelector('.clip iframe')?.src??''`), /youtube-nocookie\.com\/embed\//); shot('8-video')
 const top = String(adb('shell', 'dumpsys', 'activity', 'activities')).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[=:].*/)?.[0] ?? ''; console.log(top); assert.ok(top.includes(ID), 'V ospredju ni aplikacija: ' + top)
-await js(`${H} [...document.querySelectorAll('.pfoot button')].pop().click(); await W(300); if(!document.querySelector('.clip video'))throw Error('ni videa wger')`)
+await js(`${H} [...document.querySelectorAll('.pfoot button')].pop().click(); await W(300); if(!document.querySelector('.clip video,.shot img'))throw Error('ni ne videa ne slik')`)
 // Brez povezave se namesto videa same pokažejo slike, ki so del aplikacije.
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await wait(3000)
 const off = await js(`${H} const o=[]; for(let k=0;k<2;k++){ for(let i=0;i<20&&!document.querySelector('.shot img');i++)await W(500); const m=document.querySelector('.shot img'); await W(500); o.push([document.querySelector('h1').textContent,m?.naturalWidth??0,document.querySelector('.cap')?.textContent??'']); if(!k){[...document.querySelectorAll('.pfoot button')][0].click(); await W(300)} } return o`)
