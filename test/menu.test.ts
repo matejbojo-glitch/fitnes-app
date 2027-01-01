@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { keepInfo, menuOn, menuPrompt, menus, menuText, parseMenu, steps, swaps, total } from '../src/menu'
+import { keepInfo, menuOn, menuPrompt, menus, menuText, parseMenu, planOn, steps, swaps, total } from '../src/menu'
 import type { Rec } from '../src/types'
 
 const T = `Jedilnik 4
@@ -44,6 +44,9 @@ const on = (l: Rec[], x: string) => menuOn(l, x)?.id
 assert.deepEqual(['2027-01-03', '2027-01-04', '2027-01-05', '2027-01-07'].map(x => on(pl, x)), ['a', 'd2027-01-04', 'd2027-01-05', 'a'])
 assert.deepEqual([r('n', '2027-01-05', '3')].flatMap(n => ['2027-01-04', '2027-01-05', '2027-01-06'].map(x => on([...pl, n], x))), ['d2027-01-04', 'n', 'n'])
 assert.equal(on([...pl, r('n', '2027-01-05', '1')], '2027-01-05'), 'd2027-01-05'); assert.equal(menus(pl, '2027-01-05').next.length, 0)
+// Prihodnji načrt ne skrije jedilnika, ki zdaj velja.
+const soon = pl.slice(0, 3)
+assert.deepEqual([planOn(soon, pl[3], '2027-01-03'), planOn(soon, undefined, '2027-01-03'), planOn(soon, pl[3], '2027-01-04'), planOn(soon, pl[3], '2027-01-07'), planOn([], pl[3], '2027-01-04')], [false, true, true, false, false])
 const q = { title: 'X', note: '', meals: [{ title: 'Zajtrk', foods: [{ name: 'Jajca', qty: '3 kosi', note: '' }], dish: 'Omleta s sirom', how: 'Popeci 5 minut.' }] }
 assert.deepEqual(parseMenu(menuText(q, '2027-01-04')), { menu: q, date: '2027-01-04' })
 const o = [{ ...q.meals[0], short: 'Omleta', kcal: 300, protein: 20 }]

@@ -222,6 +222,7 @@ Prilepiš lahko tudi besedilo ali tabelo iz e-pošte. Vrstica `Velja od: 5. 1. 2
 
 Načrt je več zapisov `menu`, po eden za vsak datum, z oznako `plan: true`. Dokler traja, zavihek pokaže teden, dan in obroke z risbami, kalorijami in beljakovinami.
 
+- Če se načrt šele začne, do takrat ostane prikazan sedanji jedilnik, pod njim pa je gumb za ogled načrta.
 - **Dan** izbereš z dotikom datuma ali s potegom levo in desno.
 - **Zamenjaj** v odprtem obroku ponudi druge jedi iz načrta, ki se razlikujejo za največ 100 kcal. Velja samo za ta dan, **Vrni prvotno** zamenjavo prekliče.
 - **Spremeni jedilnik > Uredi ta dan** spremeni samo izbrani dan. Obroku s spremenjenimi sestavinami se kalorije ne prikažejo več.

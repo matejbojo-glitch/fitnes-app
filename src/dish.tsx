@@ -65,6 +65,12 @@ const pan = (names: string) => r(45, 44, 20, 7, 3, '#3a3835', 45) + c(30, 30, 28
 const wrap = (fill: string) => PLATE + [0, 1].map(i => at(32, 23 + i * 18, r(-20, -7, 40, 14, 7, '#eccb92', -8, 'stroke="#b98a4c"') + l('M-12-2l3 2M-3 2l3-3M6-3l3 2', '#b98a4c') + at(16, -2, c(0, 0, 6, '#f6e0b5', 'stroke="#b98a4c"') + fill))).join('')
 /** Prvo ujemanje z imenom jedi obvelja. */
 const ART: [RegExp, string][] = [
+  [/^testenine s puranom in parad/i, bowl('#cf5a3c', 'meat penne onion penne meat penne herb penne meat')], [/^testenine s piščancem in papr/i, bowl('#f1dca6', 'meat penne pepper pepper penne penne meat pepper penne')],
+  [/^testenine s puranom in gob/i, bowl('#f1dca6', 'mush penne meat meat penne penne mush mush penne')], [/^testenine s piščancem in špin/i, bowl('#f1dca6', 'meat penne leaf leaf penne tomato penne penne tomato')],
+  [/kuhana jajca/i, PLATE + at(20, 23, BIT.egg, 1.7) + at(34, 17, BIT.egg, 1.7) + at(46, 29, BIG.cottage, .9) + at(23, 43, BIG.toast, .95) + at(42, 46, BIG.tomato, .8)],
+  [/kosmiči z borovnicami/i, bowl('#ead6ad', 'blue egg blue blue egg blue tomato blue tomato')], [/^tunina solata$/i, bowl('#a9c76b', 'tuna tomato leaf tuna tomato leaf tuna tomato leaf')],
+  [/^skuta z zelenjavo$/i, plate('cottage', 'pepper', 'cucumber')], [/^zelenjavna omleta$/i, PLATE + at(32, 23, BIG.omelette, 1.3) + at(22, 44, BIG.mushroom, .85) + at(43, 44, BIG.pepper, .85)],
+  [/^dimljen losos/i, plate('salmon', 'cottage', 'cucumber')], [/^brokolijeva juha z jogurtom$/i, soup('#93b65c', at(43, 42, BIT.herb, 1.5))], [/^korenčkova juha s šunko/i, soup('#ea9439', at(43, 43, BIT.herb, 1.5))],
   [/ovsen|kosmič/i, bowl('#ead6ad', 'banana raisin banana banana raisin raisin banana raisin raisin')],
   [/fižolova enolon/i, bowl('#b4492d', 'meat bean carrot potato bean carrot bean bean meat')], [/lečin/i, bowl('#98683b', 'meat lentil carrot potato lentil lentil carrot lentil meat')],
   [/čili/i, bowl('#a53c25', 'beef bean corn bean beef corn bean corn bean')], [/obara/i, bowl('#ecd493', 'meat carrot potato meat carrot herb potato herb carrot')],

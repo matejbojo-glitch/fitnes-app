@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import type { Rec } from './types'
 import { dayKey, fmtDay, parseDay, plural } from './logic'
 import { put, remove } from './store'
-import { keepInfo, menuOn, menuPrompt, menus, menuText, planDays, parseMenu, slo, steps, swaps, total, type Meal, type Menu } from './menu'
+import { keepInfo, menuOn, menuPrompt, menus, menuText, planDays, planOn, parseMenu, slo, steps, swaps, total, type Meal, type Menu } from './menu'
 import { Icon, Sheet } from './ui'
 import { dishArt, DishPic } from './dish'
 import { ShopSheet } from './ShopSheet'
@@ -59,7 +59,7 @@ function PlanWeek({ recs, plan, day, set }: { recs: Rec[]; plan: Rec[]; day: str
 export function MenuTab({ recs, say }: { recs: Rec[]; say: (s: string) => void }) {
   const { next, old, now: base } = menus(recs), plan = planDays(recs), today = dayKey()
   // Brez načrta ali po njegovem koncu ostane običajni prikaz.
-  const daily = plan.length > 0 && plan.at(-1)!.date >= today, [pick, setPick] = useState<string>()
+  const [pick, setPick] = useState<string>(), runs = planOn(plan, base, today), ahead = !runs && plan.length > 0 && plan[0].date > today, daily = runs || (ahead && !!pick)
   const day = daily ? pick ?? (plan.some(r => r.date === today) ? today : plan.find(r => r.date > today)!.date) : today, now = daily ? menuOn(recs, day) : base
   const [edit, setEdit] = useState<{ r?: Rec; text: string }>(), [show, setShow] = useState<Rec>(), [prompt, setPrompt] = useState('')
   const [shop, setShop] = useState(false), eaten = recs.find(r => r.id === `obroki-${day}`)
@@ -84,12 +84,14 @@ export function MenuTab({ recs, say }: { recs: Rec[]; say: (s: string) => void }
   const until = Math.round((+parseDay(plan[0]?.date ?? today) - +parseDay(today)) / 864e5)
   return <>{!daily && <h1>{now ? now.data.title : 'Jedilnik'}</h1>}
     {daily && now ? <div className="plan" onTouchStart={e => { const t = e.touches[0]; touch.current = e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 ? [t.clientX, t.clientY] : undefined }} onTouchEnd={e => swipe(e.changedTouches[0].clientX, e.changedTouches[0].clientY)} onTouchCancel={() => { touch.current = undefined }}>
+      {ahead && <button className="link" onClick={() => setPick(undefined)}>‹ Sedanji jedilnik</button>}
       <PlanWeek recs={recs} plan={plan} day={day} set={d => { setDir(''); setPick(d) }} />
       <div className="row between dayhead"><h1>{fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' })}</h1><button className="ghost shopmini" aria-label="Nakupovalni seznam" onClick={() => setShop(true)}>Nakup</button></div>
       <p className="muted">{[now.data.act, bar ? `${ate.toLocaleString('sl-SI')} od ${kcal!.toLocaleString('sl-SI')} kcal` : nums(kcal), nums(undefined, total(meals, 'protein'))].filter(Boolean).join(' · ')}{until > 0 && <><br />Jedilnik se začne čez {plural(until, 'dan', 'dneva', 'dni', 'dni')}.</>}{day !== today && plan.some(r => r.date === today) && <> <button className="link" onClick={() => setPick(undefined)}>Na danes</button></>}</p>
       {bar && <div className="eatbar" role="img" aria-label={`Pojedeno ${ate} od ${kcal} kcal`}><div><i style={{ width: `${Math.min(100, ate / kcal! * 100)}%` }} /></div></div>}
       <div key={day} className={dir}><PlanMeals m={now.data} done={done} tick={day <= today ? tick : undefined} swap={i => now.data.plan && (meals[i].was || swaps(meals[i], all).length) ? () => setSwap(i) : undefined} /></div><button className="ghost wide" onClick={() => setMore(true)}>Spremeni jedilnik</button>{now.data.note && <p className="muted note small">{now.data.note}</p>}</div>
     : now ? <><p className="muted">Velja od {slo(now.date)} · danes {done.length} od {keys.length} obrokov</p><button className="ghost wide shopbtn" onClick={() => setShop(true)}>Nakupovalni seznam</button><View m={now.data} done={done} tick={tick} /></> : <p className="muted">Jedilnika še ni. Prilepi ga iz ChatGPT ali e-pošte.</p>}
+    {ahead && !daily && <button className="wrow card" onClick={() => setPick(plan[0].date)}><span><b>{plan[0].data.title}</b><small>Začne se {slo(plan[0].date)}. Poglej jedi in nakup.</small></span><Icon n="next" s={20} /></button>}
     {!daily && <><button className="cta" onClick={() => setEdit({ text: '' })}>Prilepi nov jedilnik</button>
     <div className="row menuacts"><button className="ghost" onClick={() => void copy()}>Kopiraj za ChatGPT</button>{now && <button className="ghost" onClick={() => setEdit({ r: now, text: menuText(now.data, now.date) })}>Uredi</button>}</div></>}
     {swap != null && meals[swap] && <SwapSheet meal={meals[swap]} all={all} onPick={choose} onClose={() => setSwap(undefined)} />}

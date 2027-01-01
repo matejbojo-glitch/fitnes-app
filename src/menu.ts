@@ -94,6 +94,8 @@ export function swaps(meal: Meal, all: Meal[]): Meal[] {
 }
 /** Dnevi daljšega načrta po vrsti. */
 export const planDays = (recs: Rec[]) => recs.filter(r => r.kind === 'menu' && r.data.plan).sort((a, b) => byDate(b, a))
+/** Načrt se prikaže, ko se začne; pred tem le, če običajnega jedilnika še ni. */
+export const planOn = (plan: Rec[], base: Rec | undefined, today = dayKey()) => plan.length > 0 && plan.at(-1)!.date >= today && (plan[0].date <= today || !base)
 /** Jedilnik za izbrani dan: dan iz načrta ali zadnji običajni, ki že velja. Običajni zamenja načrt le, če začne veljati med njim in je vpisan pozneje. */
 export function menuOn(recs: Rec[], day: string) {
   const plan = planDays(recs), own = plan.filter(r => r.date === day).at(-1), base = recs.filter(r => r.kind === 'menu' && !r.data.plan && r.date <= day).sort(byDate)[0]
