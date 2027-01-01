@@ -44,9 +44,10 @@ await js(`localStorage.setItem('trening-aktiven:local',JSON.stringify({w:{id:'V'
 await wait(1500); await ready()
 // Če emulator nima interneta, preverjanje dosegljivosti YouTuba nadomestimo, da se predvajalnik vseeno odpre.
 const net = await js(`return fetch('https://www.youtube-nocookie.com/favicon.ico',{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(8000)}).then(()=>true,()=>false)`); console.log('Internet v emulatorju: ' + (net ? 'da' : 'ne, predvajanje videa ni preizkušeno'))
-assert.match(await js(`${H} ${net ? '' : 'const f=window.fetch;window.fetch=(u,o)=>String(u).includes("youtube-nocookie")?Promise.resolve(new Response()):f(u,o);'} document.querySelector('.resume').click(); await W(6000); return document.querySelector('.clip iframe')?.src??''`), /youtube-nocookie\.com\/embed\//); shot('8-video')
+assert.match(await js(`${H} ${net ? '' : 'const f=window.__pravi=window.fetch;window.fetch=(u,o)=>String(u).includes("youtube-nocookie")?Promise.resolve(new Response()):f(u,o);'} document.querySelector('.resume').click(); await W(6000); return document.querySelector('.clip iframe')?.src??''`), /youtube-nocookie\.com\/embed\//); shot('8-video')
 const top = String(adb('shell', 'dumpsys', 'activity', 'activities')).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[=:].*/)?.[0] ?? ''; console.log(top); assert.ok(top.includes(ID), 'V ospredju ni aplikacija: ' + top)
 await js(`${H} [...document.querySelectorAll('.pfoot button')].pop().click(); await W(300); if(!document.querySelector('.clip video,.shot img'))throw Error('ni ne videa ne slik')`)
+await js(`if(window.__pravi)window.fetch=window.__pravi`)
 // Brez povezave se namesto videa same pokažejo slike, ki so del aplikacije.
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await wait(3000)
 const off = await js(`${H} const o=[]; for(let k=0;k<2;k++){ for(let i=0;i<20&&!document.querySelector('.shot img');i++)await W(500); const m=document.querySelector('.shot img'); await W(500); o.push([document.querySelector('h1').textContent,m?.naturalWidth??0,document.querySelector('.cap')?.textContent??'']); if(!k){[...document.querySelectorAll('.pfoot button')][0].click(); await W(300)} } return o`)
