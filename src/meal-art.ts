@@ -13,11 +13,13 @@ export const MEAL_BITS: Record<string, string> = {
   tof: r(-3.4, -3.2, 6.8, 6.4, 1.1, '#e0b878', 0, 'stroke="#95662c" stroke-width=".8"') + r(-2.2, -2.2, 4.4, 2, .7, '#f5dfb2'),
   mus: p('M-5 0Q-3-5 3-3.5Q6 0 3 3Q-3 5-5 0Z', '#3a3b4c', 'stroke="#20212d" stroke-width=".6"') + e(.4, 0, 3, 1.9, '#f2a65a', 0, 'stroke="#c9752c" stroke-width=".6"'),
   wbean: e(0, 0, 4, 2.7, '#f6ecd2', 25, 'stroke="#c9b07c" stroke-width=".7"') + l('M-2-.6q2-1.6 4 .2', '#fffdf4', .9),
+  jam: e(0, 0, 5.4, 4.4, '#4b1d42') + e(-1.4, -1.3, 1.8, .9, '#8a4a7c', -20),
   burn: e(0, 0, 2.6, 1.8, 'rgba(150,85,25,.55)'),
 }
 const mash = (f: string, s: string, d: string, h: string) => e(0, 1, 12.5, 15, SH) + e(0, 0, 12.5, 14.5, f, 0, `stroke="${s}" stroke-width=".8"`) + l('M-8-7q5-4 9-1t7-2M-10-1q6-4 10-1t9-2M-9 5q6-4 10-1t8-2M-6 10q5-3 7-1t5-1', d, 1.5) + l('M-7-8q5-4 8-2M-9-2q5-3 8-1M-8 4q5-3 8-1', h, .9)
 const sauce = (f: string, s: string, bits: string[]) => e(0, 1, 11.5, 13, SH) + e(0, 0, 11.5, 12.5, f, 0, `stroke="${s}" stroke-width=".8"`) + pile(0, 0, 8.5, 9.5, bits, 11, .95, 4) + l('M-7-7q3-3 6-3', 'rgba(255,255,255,.55)', 1.3)
 export const MEAL_HEAPS: Record<string, () => string> = {
+  patf: () => [[-3, -6], [3, 6]].map(([x, y]) => c(x + .5, y + 1.4, 9, SH) + c(x, y, 9, '#c98544', 'stroke="#84501f" stroke-width=".9"') + c(x, y, 6.8, '#d99a58') + flecks(x, y, 6.5, 6.5, 16, '#8a4f1c', x + 9) + flecks(x, y, 6.5, 6.5, 9, GREEN, x + 12)).join(''),
   pancf: () => [[0, 9], [1, 5], [-1, 1], [0, -3]].map(([x, y]) => e(x, y + 2.4, 12, 7.6, '#a8672a') + e(x, y, 12, 7.6, '#e3a452', 0, 'stroke="#a8672a" stroke-width=".8"')).join('') + e(0, -3, 9, 5.3, '#edb96c') + flecks(0, -3, 8, 4.5, 12, '#c07f35') + l('M-7-5q3-3 7-3', '#fbe0ad', 1.2),
   flatf: () => [[-3, -6], [3, 5]].map(([x, y]) => c(x + .5, y + 1.2, 9.6, SH) + c(x, y, 9.5, '#f1ddb0', 'stroke="#b98d45" stroke-width=".8"') + pile(x, y, 6.5, 6.5, ['burn'], 7, .8, 3 + x)).join(''),
   sparf: () => [[-8, -2, -4], [-4.5, 1, 2], [-1, -1.5, -2], [2.5, 1, 4], [6, -1, 1], [9, 1.5, 7]].map(([x, y, t]) => `<g transform="translate(${x} ${y + 1.5}) rotate(${t}) scale(.88)">${r(-1.3, -9, 3.6, 23, 1.6, SH) + r(-1.7, -10, 3.4, 23, 1.6, '#7aaa42', 0, 'stroke="#4c7422" stroke-width=".6"') + l('M-.7-4V11', '#b4d383', .8) + p('M-2.1-8Q-2.6-13.5 0-16Q2.6-13.5 2.1-8Z', '#56803a', 'stroke="#3b5c24" stroke-width=".6"') + l('M-1.2-10l1.2-1.6 1.2 1.6M-1-12.6l1-1.2 1 1.2M-1.5-2l1.6 1.4M1.4 3l-1.6 1.4', '#a890b8', .7)}</g>`).join('') + flecks(0, 2, 8, 9, 12, '#fff2c4'),

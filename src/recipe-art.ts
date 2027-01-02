@@ -82,7 +82,7 @@ const EXTRA: Record<string, () => string> = {
   '+yog': () => at(51, 50, yog(), 1.05),
 }
 /** Na sladke jedi ne potresemo zelišč. */
-export const SWEETISH = /blue|rasp|cherry|banana|kivi|pearc|oat|smo/
+export const SWEETISH = /jam|blue|rasp|cherry|banana|kivi|pearc|oat|smo/
 function draw(pic: string): string {
   if (!B.crumb) { Object.assign(B, SWEET_BITS, MEAL_BITS); Object.assign(HEAP, MEAL_HEAPS) }
   const [kind, ...all] = pic.split(' '), seed = pic.length, a = all.filter(x => x[0] !== '+'), plus = all.filter(x => x[0] === '+').map(x => EXTRA[x]()).join('')

@@ -25,6 +25,7 @@ for (const r of RECIPES) {
   const x = recipeMeal(r), art = dishArt(r.dish)
   const sweet = r.group === 'Zdrave sladice'; assert.ok(r.kcal ? Math.abs(x.kcal! - r.kcal) <= 5 && x.protein! >= (sweet ? 0 : 4) : x.kcal! >= 200 && x.kcal! <= 650 && x.protein! >= 12, r.dish); assert.ok(steps(r.how).length >= 2, r.dish)
   assert.ok(art && !/undefined|NaN/.test(art), 'risba: ' + r.dish)
+  if (!two.some(z => z.dish === r.dish) && (own || r.group !== 'Zdrave sladice')) assert.ok(art.endsWith('.webp') && existsSync('public/' + art), 'fotografija: ' + r.dish)
   assert.ok(r.off || !/svinj|pršut|kare|slanin/i.test([r.dish, r.how, ...r.it.map(f => f[0])].join(' ')) && (sweet || !/skyr/i.test(r.it.join())), r.dish)
   // Vsota sestavin se mora približno ujemati s kalorijami iz recepta, sicer je količina napačno prepisana.
   if (r.kcal) { const k = recipeMeal({ ...r, kcal: undefined, n: undefined }).kcal! / (r.n ?? 1) / r.kcal!; assert.ok(k > .72 && k < 1.28, `${r.dish}: ${k}`) }

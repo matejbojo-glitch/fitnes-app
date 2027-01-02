@@ -5,7 +5,7 @@ import { put } from './store'
 import { mealKey, menuOn, planDays, steps, type Meal } from './menu'
 import { GROUPS, recipeMeal, RECIPES, recipeSwaps, similar, SLOT, type Recipe } from './recipes'
 import { dishArt, DishPic } from './dish'
-import { drawn } from './recipe-art'
+import { photo } from './photos'
 import { Chips, Icon, Sheet } from './ui'
 import { Share, shareOf } from './two'
 
@@ -15,7 +15,7 @@ const FAV = 'fav', FAV_ID = 'recepti-priljubljeni'
 const TINT: Record<Recipe['group'], string> = { 'Piščanec': '#f9f0df', 'Puran': '#f9ebe2', 'Govedina in teletina': '#f6e8e4', 'Ribe': '#e6eff3', 'Jajca': '#fbf5dc', 'Brez mesa': '#ebf2e2', 'Sladko': '#f6eaf1', 'Svinjina': '#f8e9e8', 'Zdrave sladice': '#fbe6e6' }
 const SWEET = 'Zdrave sladice'
 /** Slika mape za vsako kategorijo. */
-const FOLDER: Record<Recipe['group'], string> = { 'Piščanec': 'plate chickf rice brocf', 'Puran': 'plate turkf potatoes salf', 'Govedina in teletina': 'burger', 'Ribe': 'plate salmonf potatoes salf', 'Jajca': 'plate omelv eggsf tomatoes', 'Brez mesa': 'bowl #8db24c ravi tomato feta cucumber olive', 'Sladko': 'plate pancf berryh', 'Svinjina': 'plate hams tomatoes toastt', 'Zdrave sladice': 'tortice' }
+const FOLDER: Record<Recipe['group'], number> = { 'Piščanec': 15735597, 'Puran': 19396433, 'Govedina in teletina': 3738730, 'Ribe': 5152283, 'Jajca': 15801901, 'Brez mesa': 37484019, 'Sladko': 15435101, 'Svinjina': 17780276, 'Zdrave sladice': 29653155 }
 const SORT: [string, string, (i: Item) => number][] = [['', 'Osnovno', () => 0], ['kcal', 'Manj kalorij', i => i.x.kcal!], ['prot', 'Več beljakovin', i => -i.x.protein!], ['min', 'Najhitrejše', i => i.r.min]]
 /** Priljubljene jedi so en zapis vrste »shop« (seznam oznak), zato baza ostane enaka. */
 const favs = (recs: Rec[]): string[] => recs.find(r => r.id === FAV_ID)?.data.done ?? []
@@ -77,7 +77,7 @@ export function RecipesTab({ recs, say }: { recs: Rec[]; say: (s: string) => voi
     {filter && <Sheet title="Filter" onClose={() => setFilter(false)}><h3>Vrsta jedi</h3><Chips label="Vrsta jedi" cls="chips wrap" all={(([all, ...rest]) => [all, [FAV, '♥ Priljubljene'], ...rest] as [string, string][])(groupsOf(slotOnly))} on={f.group} set={group => setF({ ...f, group })} />
       <h3>Razvrsti</h3><Chips label="Razvrsti" cls="chips wrap" all={SORT.map(([v, t]) => [v, t])} on={sort} set={setSort} /><button className="cta" onClick={() => setFilter(false)}>Pokaži ({list.length})</button></Sheet>}
     {tip && <button className="card tip" style={{ background: TINT[tip.r.group] }} onClick={() => { y.current = scrollY; show(tip.r, tip.k) }}><DishPic art={dishArt(tip.r.dish)!} s={132} /><span><small>Predlog za danes · {tip.m.title}</small><b>{tip.r.short}</b><small>{tip.x.kcal} kcal · {tip.r.min} min</small><small>namesto: {tip.m.short ?? tip.m.dish}</small></span></button>}
-    {home && <div className="dishes folders">{folders.map(([g, n]) => <div key={g} className="card"><button onClick={() => { y.current = 0; setF({ ...f, group: g }); scrollTo(0, 0) }}><span className="photo" style={{ background: TINT[g] }}><DishPic art={drawn(FOLDER[g])} s={196} /></span><b>{g}</b><small>{count(n)}</small></button></div>)}</div>}
+    {home && <div className="dishes folders">{folders.map(([g, n]) => <div key={g} className="card"><button onClick={() => { y.current = 0; setF({ ...f, group: g }); scrollTo(0, 0) }}><span className="photo" style={{ background: TINT[g] }}><DishPic art={photo(FOLDER[g])!} s={196} /></span><b>{g}</b><small>{count(n)}</small></button></div>)}</div>}
     {!home && <div className="dishes">{list.map(({ r, x }) => <div key={r.dish} className="card"><button onClick={() => { y.current = scrollY; show(r) }}><span className="photo" style={{ background: TINT[r.group] }}><DishPic art={dishArt(r.dish)!} s={196} /><i>{x.kcal} kcal</i></span><b>{r.short}</b><small>{x.protein} g beljakovin</small><small>{r.min} min</small></button><Heart r={r} recs={recs} name={r.short} /></div>)}</div>}
     {!list.length && <p className="muted">{f.group === FAV && !liked.length ? 'Priljubljenih jedi še ni. Tapni srček na sliki jedi.' : 'Ni zadetkov.'}</p>}</>
 }

@@ -89,3 +89,4 @@ nav,nav.sub{top:0;left:0;translate:none;width:var(--side);display:flex;flex-dire
 @media(max-width:350px){.tip.work .photo{width:104px}}
 .daymeals{margin-top:0}.daymeals .photo{background:#f9f0df}.daymeals small{margin-top:10px;color:var(--deep);font-weight:700}.daymeals b{margin:1px 0 0}.tip.work+.daylist{margin-top:12px}
 .folders .photo{padding:8px 0}@media(max-width:445px){.folders .card:last-child:nth-child(odd){grid-column:1/-1}.folders .card:last-child:nth-child(odd) img{width:40%}}
+.foto{object-fit:cover;border-radius:12px;flex:none}.photo:has(.foto){padding:0}.photo img.foto,.folders .card:last-child:nth-child(odd) img.foto{width:100%;height:auto;aspect-ratio:5/4;border-radius:0}.bigdish:has(.foto){padding:0!important;overflow:hidden;border-radius:14px}.bigdish .dishpic.foto.foto{display:block;width:100%;height:auto;aspect-ratio:5/4;max-height:420px;border-radius:0}@media(max-width:445px){.folders .card:last-child:nth-child(odd) img.foto{aspect-ratio:5/2}}

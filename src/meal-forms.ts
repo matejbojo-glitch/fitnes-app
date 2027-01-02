@@ -37,7 +37,7 @@ const slice = (w: number, h: number) => p(`M${-w} ${-h * .3}Q${-w * 1.05} ${-h} 
 const toastTri = (fill: string, a: string[], s: number) => p('M-11 9L0-10L12 9Z', SH) + p('M-12 7.5L0-12L12 7.5Z', CRUST, `stroke="${CR}" stroke-width=".8"`) + p('M-9 5.8L0-9L9 5.8Z', fill) + pile(0, 1, 5.5, 3.6, a, 9, .62, s)
 const breads: Record<string, (a: string[]) => string> = {
   // Dve veliki rezini domačega kruha.
-  rezini: a => dishBase + [[20, 31, -10], [45, 33, 8]].map(([x, y, t], i) => turn(x, y, t, e(1, 2, 13.5, 21, SH) + slice(13, 20) + turn(0, 0, 0, slice(10.6, 17.4).replace(CRUST, CRUMB).replace(CR, '#d09a50')) + pile(0, 0, 8.5, 14, a, 34, .88, 4 + i) + flecks(0, 0, 8, 13, 10, GREEN, 2 + i))).join(''),
+  rezini: a => dishBase + [[20, 31, -10], [45, 33, 8]].map(([x, y, t], i) => turn(x, y, t, e(1, 2, 13.5, 21, SH) + slice(13, 20) + turn(0, 0, 0, slice(10.6, 17.4).replace(CRUST, CRUMB).replace(CR, '#d09a50')) + pile(0, 0, 8.5, 14, a, 34, .88, 4 + i) + herbs(a, 0, 0, 8, 13, 10))).join(''),
   // Ena velika rezina s celo burato.
   burata: a => dishBase + turn(32, 32, -8, e(1, 3, 25, 22, SH) + slice(24, 21).replace(CRUST, '#d9a03a') + slice(20.6, 18).replace(CRUST, '#f4d47c').replace(CR, '#d9ab48')) + pile(32, 33, 18, 14, a, 36, 1, 5) + c(33, 33, 9, SH) + c(32, 31.5, 9, '#fffdf8', 'stroke="#d8cfbd" stroke-width=".9"') + p('M26 31Q32 27 38 31Q36 37 32 36T26 31Z', '#fff7e2', 'stroke="#e6dcc4" stroke-width=".7"') + e(29, 27, 3, 1.5, '#fff', -25) + at(37, 26, B.herb, 1.3) + flecks(32, 32, 19, 15, 14, GREEN),
   // Namaz v skledici, okoli popečeni trikotniki.

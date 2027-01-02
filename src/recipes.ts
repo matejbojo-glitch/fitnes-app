@@ -24,12 +24,13 @@ const FOOD: Record<string, [number, number, number?]> = {
   'Testenine': [355, 12], 'Pirine testenine': [345, 14], 'Ajdove testenine': [345, 13], 'Ajdovi rezanci': [345, 13], 'Riževi rezanci': [355, 7], 'Široki rezanci': [360, 13], 'Ajdovi njoki': [165, 4.5], 'Ajdovi ravioli s sirom': [245, 10], 'Pirini ravioli s tartufi': [245, 9], 'Pirini tortelini s pršutom': [255, 11], 'Prosena kaša': [360, 11], 'Čokoladna pirina kaša z lešniki': [390, 11], 'Pšenični kosmiči v ploščicah': [360, 12], 'Granola': [430, 10], 'Ovseni posip': [390, 11],
   'Ciabatta': [300, 9], 'Lepinja': [265, 9], 'Koruzni kruh': [240, 7], 'Rogljiček': [360, 8], 'Beljakovinska žemlja': [255, 17, 80], 'Pirina žemlja': [285, 11, 60], 'Polnozrnati krekerji': [400, 11], 'Pirino listnato testo': [370, 7],
   'Beli fižol, suh': [335, 22], 'Humus': [280, 7], 'Dimljen tofu': [165, 17], 'Sojin polpet': [180, 15], 'Zelenjavni medaljoni': [215, 8], 'Črne olive': [160, 1], 'Pesto z baziliko': [430, 5], 'Karijeva pasta': [120, 3], 'Kečap brez sladkorja': [40, 1.5], 'Majoneza light': [270, 1], 'Bučno olje': [884, 0], 'Pomarančni sok': [43, .7], 'Belo vino': [75, 0], 'Pistacije': [580, 21], 'Chia semena': [450, 19], 'Džem, lahek': [120, .5], 'Čokoladni namaz': [540, 6], 'Mlečna čokolada': [540, 7],
+  'Polenta, instant': [350, 8], 'Kvinoja': [365, 14], 'Pšenični zdrob': [350, 11], 'Krušne drobtine, polnozrnate': [360, 13], 'Ovsena kaša s čokolado, instant': [380, 12], 'Čičerika, konzerva': [120, 7], 'Stročji fižol, zamrznjen': [30, 1.8], 'Stebelna zelena': [15, .7], 'Kalčki': [30, 3], 'Inčuni': [200, 25], 'Lešniki': [630, 15], 'Kokosov namaz': [550, 15],
 }
 /** Koliko gramov ima žlica; žlička je tretjina. Majhne količine teh živil pokaže v žlicah. */
 const SPOON: Record<string, number> = { 'Sladilo': 12, 'Sladilo v prahu': 12, 'Rjavi sladkor': 12, 'Sladkor v prahu': 12, 'Pecilni prašek': 12, 'Vanilijev ekstrakt': 12, 'Limonin sok': 15, 'Rum': 15, 'Javorjev sirup': 20 }
 export const GROUPS = ['Piščanec', 'Puran', 'Govedina in teletina', 'Ribe', 'Jajca', 'Brez mesa', 'Sladko', 'Svinjina', 'Zdrave sladice'] as const
 /** for: z zajtrk, k kosilo, v večerja, m malica, p pred košarko, n v nahrbtnik. pic opiše risbo za recipe-art.ts. */
-export type Recipe = { dish: string; short: string; for: string; group: typeof GROUPS[number]; min: number; pic: string; it: [string, number][]; how: string; /** Kalorije na porcijo iz recepta; brez njih jih izračuna. */ kcal?: number; /** Peka za več oseb: sestavine so za n kosov, zato ne gre v dnevni jedilnik. */ n?: number; unit?: 'kos' | 'porcija'; /** Ne predlagaj sam (svinjina, kaše); v jedilnik ga še vedno lahko daš. */ off?: boolean }
+export type Recipe = { dish: string; short: string; for: string; group: typeof GROUPS[number]; min: number; pic: string; it: [string, number][]; how: string; /** Številka fotografije v public/jedi. */ photo?: number; /** Kalorije na porcijo iz recepta; brez njih jih izračuna. */ kcal?: number; /** Peka za več oseb: sestavine so za n kosov, zato ne gre v dnevni jedilnik. */ n?: number; unit?: 'kos' | 'porcija'; /** Ne predlagaj sam (svinjina, kaše); v jedilnik ga še vedno lahko daš. */ off?: boolean }
 const R = (dish: string, short: string, f: string, g: number, min: number, pic: string, it: string, how: string): Recipe =>
   ({ dish, short, for: f, group: GROUPS[g], min, pic, how, it: it.split(';').map(s => { const m = s.match(/^(.*) (\d+)$/)!; if (!FOOD[m[1]]) throw Error(m[1]); return [m[1], +m[2]] }) })
 
@@ -89,7 +90,7 @@ export const RECIPES: Recipe[] = [
 
 const OWN = RECIPES.length
 /** Recept iz zasebnega zapisa. Brez skupine je sladica. */
-export type Own = { dish: string; short: string; min: number; pic: string; n?: number; unit?: 'kos' | 'porcija'; kcal: number; it: string; how: string; for?: string; group?: Recipe['group']; off?: boolean }
+export type Own = { dish: string; short: string; min: number; pic: string; n?: number; unit?: 'kos' | 'porcija'; kcal: number; it: string; how: string; for?: string; photo?: number; group?: Recipe['group']; off?: boolean }
 /** Recepti iz knjig so zasebna zapisa v računu, ne del kode: sladice in druge jedi. */
 export const SWEETS_ID = 'zdrave-sladice', OWN_ID = 'recepti-zasebni'
 let seen: unknown[] = []
@@ -99,7 +100,7 @@ export function loadOwn(...lists: (Own[] | undefined)[]) {
   seen = lists; RECIPES.length = OWN
   for (const x of lists.flatMap(l => Array.isArray(l) ? l : [])) try {
     const g = GROUPS.indexOf(x.group ?? 'Zdrave sladice'); if (g < 0) continue
-    RECIPES.push({ ...R(x.dish, x.short, x.for ?? 'm', g, x.min, x.pic, x.it, x.how), kcal: x.kcal, ...((x.n ?? 1) > 1 && { n: x.n, unit: x.unit }), ...(x.off && { off: true }) })
+    RECIPES.push({ ...R(x.dish, x.short, x.for ?? 'm', g, x.min, x.pic, x.it, x.how), kcal: x.kcal, photo: x.photo, ...((x.n ?? 1) > 1 && { n: x.n, unit: x.unit }), ...(x.off && { off: true }) })
   } catch { /* neznana sestavina */ }
 }
 
