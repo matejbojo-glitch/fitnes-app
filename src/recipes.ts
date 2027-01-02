@@ -17,12 +17,19 @@ const FOOD: Record<string, [number, number, number?]> = {
   'Bela čokolada': [550, 6], 'Čokoladne kapljice': [500, 5], 'Mlečne čokoladice s polnilom': [565, 9], 'Želatina, mleta bela': [340, 85, 10], 'Želatina fix': [360, 40, 15], 'Kokosovo olje': [880, 0], 'Moka': [345, 10], 'Pirin zdrob': [350, 12], 'Mleti mandlji': [600, 21], 'Riževi kosmiči, ekspandirani': [370, 8], 'Vlečeno testo, polnozrnato': [300, 9], 'Piškoti za tiramisu, celi': [390, 8, 8], 'Beljakovinski vanilijev puding': [80, 10],
   'Kaki': [70, .6, 100], 'Pomaranča': [47, .9, 150], 'Jabolčni sok': [45, .1], 'Mineralna voda': [0, 0], 'Instant kava': [0, 0],
   'Kruh': [250, 8.5], 'Rižev papir': [340, 4, 10], 'Listnato testo, zamrznjeno': [390, 6], 'Keksi brez dodanega sladkorja': [430, 9], 'Piškoti za tiramisu': [390, 8], 'Sladilo': [0, 0], 'Sladilo v prahu': [0, 0], 'Rjavi sladkor': [400, 0], 'Sladkor v prahu': [400, 0], 'Javorjev sirup': [260, 0], 'Karamelni preliv': [300, .5], 'Vanilijev ekstrakt': [0, 0], 'Kava, močna': [2, .1], 'Rum': [230, 0],
+  'Rakci': [60, 13], 'Som, file': [75, 15], 'Skuša, konzerva': [200, 17], 'Morski sadeži, zamrznjeni': [75, 14], 'Postrv': [125, 20], 'Goveji zrezek': [130, 22], 'Piščančja klobasa': [165, 15], 'Piščančja salama': [100, 19], 'Piščančji čevapčiči': [150, 17], 'Piščančja krača brez kože': [150, 20],
+  'Svinjski zrezki': [130, 22], 'Natrgana svinjina': [135, 20], 'Prekajena šunka': [130, 20], 'Kuhan pršut': [110, 19], 'Pršut': [230, 28], 'Pečen pršut': [150, 22], 'Slanina': [330, 15], 'Suha salama, lahka': [200, 26],
+  'Rikota': [130, 8], 'Feta': [265, 15], 'Burata': [235, 13], 'Beljakovinski sir': [130, 24], 'Topljeni sir, rezine': [200, 16], 'Topljeni sirček, light': [150, 12], 'Smetana za kuhanje 10 %': [120, 3], 'Tekoči jogurt': [50, 3.5], 'Jogurt, rastlinski': [60, 3.5], 'Sadni jogurt, beljakovinski': [65, 8], 'Kokosov jogurt': [95, 4], 'Kefir': [47, 3.5], 'Kefir, vanilijev': [55, 5], 'Mandljev napitek': [20, .6], 'Beljakovinski napitek': [60, 8], 'Beljakovinski puding': [80, 10],
+  'Šparglji': [22, 2.2], 'Brokoli': [32, 2.8], 'Belo zelje': [25, 1.3], 'Rdeče zelje': [30, 1.4], 'Kislo zelje': [20, 1.1], 'Buča': [28, 1], 'Koleraba': [27, 1.7], 'Gomolj zelene': [35, 1.5], 'Redkvice': [16, .7], 'Sladki krompir': [86, 1.6], 'Kivi': [60, 1.1, 75], 'Ananas': [50, .5], 'Marelice': [48, 1.2], 'Datlji': [285, 2],
+  'Testenine': [355, 12], 'Pirine testenine': [345, 14], 'Ajdove testenine': [345, 13], 'Ajdovi rezanci': [345, 13], 'Riževi rezanci': [355, 7], 'Široki rezanci': [360, 13], 'Ajdovi njoki': [165, 4.5], 'Ajdovi ravioli s sirom': [245, 10], 'Pirini ravioli s tartufi': [245, 9], 'Pirini tortelini s pršutom': [255, 11], 'Prosena kaša': [360, 11], 'Čokoladna pirina kaša z lešniki': [390, 11], 'Pšenični kosmiči v ploščicah': [360, 12], 'Granola': [430, 10], 'Ovseni posip': [390, 11],
+  'Ciabatta': [300, 9], 'Lepinja': [265, 9], 'Koruzni kruh': [240, 7], 'Rogljiček': [360, 8], 'Beljakovinska žemlja': [255, 17, 80], 'Pirina žemlja': [285, 11, 60], 'Polnozrnati krekerji': [400, 11], 'Pirino listnato testo': [370, 7],
+  'Beli fižol, suh': [335, 22], 'Humus': [280, 7], 'Dimljen tofu': [165, 17], 'Sojin polpet': [180, 15], 'Zelenjavni medaljoni': [215, 8], 'Črne olive': [160, 1], 'Pesto z baziliko': [430, 5], 'Karijeva pasta': [120, 3], 'Kečap brez sladkorja': [40, 1.5], 'Majoneza light': [270, 1], 'Bučno olje': [884, 0], 'Pomarančni sok': [43, .7], 'Belo vino': [75, 0], 'Pistacije': [580, 21], 'Chia semena': [450, 19], 'Džem, lahek': [120, .5], 'Čokoladni namaz': [540, 6], 'Mlečna čokolada': [540, 7],
 }
 /** Koliko gramov ima žlica; žlička je tretjina. Majhne količine teh živil pokaže v žlicah. */
 const SPOON: Record<string, number> = { 'Sladilo': 12, 'Sladilo v prahu': 12, 'Rjavi sladkor': 12, 'Sladkor v prahu': 12, 'Pecilni prašek': 12, 'Vanilijev ekstrakt': 12, 'Limonin sok': 15, 'Rum': 15, 'Javorjev sirup': 20 }
-export const GROUPS = ['Piščanec', 'Puran', 'Govedina in teletina', 'Ribe', 'Jajca', 'Brez mesa', 'Sladko', 'Zdrave sladice'] as const
+export const GROUPS = ['Piščanec', 'Puran', 'Govedina in teletina', 'Ribe', 'Jajca', 'Brez mesa', 'Sladko', 'Svinjina', 'Zdrave sladice'] as const
 /** for: z zajtrk, k kosilo, v večerja, m malica, p pred košarko, n v nahrbtnik. pic opiše risbo za recipe-art.ts. */
-export type Recipe = { dish: string; short: string; for: string; group: typeof GROUPS[number]; min: number; pic: string; it: [string, number][]; how: string; /** Kalorije na porcijo iz recepta; brez njih jih izračuna. */ kcal?: number; /** Peka za več oseb: sestavine so za n kosov, zato ne gre v dnevni jedilnik. */ n?: number; unit?: 'kos' | 'porcija' }
+export type Recipe = { dish: string; short: string; for: string; group: typeof GROUPS[number]; min: number; pic: string; it: [string, number][]; how: string; /** Kalorije na porcijo iz recepta; brez njih jih izračuna. */ kcal?: number; /** Peka za več oseb: sestavine so za n kosov, zato ne gre v dnevni jedilnik. */ n?: number; unit?: 'kos' | 'porcija'; /** Ne predlagaj sam (svinjina, kaše); v jedilnik ga še vedno lahko daš. */ off?: boolean }
 const R = (dish: string, short: string, f: string, g: number, min: number, pic: string, it: string, how: string): Recipe =>
   ({ dish, short, for: f, group: GROUPS[g], min, pic, how, it: it.split(';').map(s => { const m = s.match(/^(.*) (\d+)$/)!; if (!FOOD[m[1]]) throw Error(m[1]); return [m[1], +m[2]] }) })
 
@@ -33,7 +40,7 @@ export const RECIPES: Recipe[] = [
   R('Piščanec po mongolsko z rižem', 'Mongolski piščanec', 'k', 0, 25, 'plate stew:#a9742e:grill,leekbit,grill,chopped rice', 'Piščančje prsi 160;Riž 45;Sojina omaka 20;Med 10;Por 60;Olivno olje 3', 'Riž skuhaj. Piščanca nareži na trakce in na hitro popeci na olju. Dodaj por, česen in ingver ter praži 2 minuti. Zalij s sojino omako, medom in malo vode. Kuhaj, da se omaka zgosti, in postrezi z rižem.'),
   R('Piščančja enolončnica z njoki', 'Enolončnica z njoki', 'k', 0, 30, 'bowl #b9401f gnocchi meat bean carrot gnocchi pea', 'Piščančje prsi 130;Njoki 110;Fižol, konzerva 50;Pelati 150;Korenje 50;Čebula 40;Olivno olje 4', 'Čebulo, korenje in piščanca na kocke popeci na olju. Dodaj pelate in malo vode. Kuhaj 15 minut. Dodaj fižol in njoke. Kuhaj, da njoki priplavajo na vrh.'),
   R('Piščančja pica na debelem testu', 'Pica s piščancem', 'kv', 0, 30, 'square #c4512c grill onion grill herb', 'Testo za pico, polnozrnato 130;Piščančje prsi 120;Paradižnikova mezga 30;Nariban sir, light 40;Omaka BBQ 15;Čebula 30', 'Pečico segrej na 230 °C. Piščanca na kocke popeci brez olja in zmešaj z omako BBQ. Testo razvleci in premaži z mezgo. Naloži piščanca, čebulo in sir. Peci 10 do 12 minut, da je rob hrustljav.'),
-  R('Piščančja tortilja pica', 'Tortilja pica', 'kv', 0, 20, 'pizza #c8452a grill pepper tomato corn', 'Polnozrnate tortilje 60;Piščančje prsi 110;Paradižnikova mezga 30;Nariban sir, light 35;Paprika 50;Češnjev paradižnik 60;Koruza, konzerva 20', 'Piščanca nareži na koščke in popeci. Tortiljo premaži z mezgo. Naloži piščanca, zelenjavo in sir. Peci 8 minut pri 200 °C.'),
+  R('Piščančja tortilja pica', 'Tortilja pica', 'kv', 0, 20, 'picaponev #c8452a grill pepper tomato corn', 'Polnozrnate tortilje 60;Piščančje prsi 110;Paradižnikova mezga 30;Nariban sir, light 35;Paprika 50;Češnjev paradižnik 60;Koruza, konzerva 20', 'Piščanca nareži na koščke in popeci. Tortiljo premaži z mezgo. Naloži piščanca, zelenjavo in sir. Peci 8 minut pri 200 °C.'),
   R('Domači piščančji kebab', 'Piščančji kebab', 'kv', 0, 25, 'kebab', 'Piščančje prsi 140;Polnozrnata žemlja 70;Grški jogurt, 2 % 50;Zelena solata 40;Češnjev paradižnik 60;Čebula 20;Olivno olje 5', 'Piščanca na tanke trakce začini s papriko, kumino in česnom. Popeci ga na olju, da je zlato rjav. Jogurt zmešaj s česnom in soljo. Žemljo prereži in na hitro opeci. Napolni z zelenjavo, mesom in omako.'),
   R('Piščančji paprikaš z jogurtom in pirejem', 'Piščančji paprikaš', 'k', 0, 35, 'plate stew:#cf6425:meat,pepper,meat mash', 'Piščančje prsi 160;Krompir 250;Paprika 80;Čebula 60;Grški jogurt, 2 % 50;Mleko 1,5 % 30;Olivno olje 5', 'Krompir skuhaj in z mlekom pretlači v pire. Čebulo in papriko prepraži na olju. Dodaj piščanca na kocke in mleto papriko. Zalij z malo vode in duši 15 minut. Odstavi in vmešaj jogurt, da se ne sesiri.'),
   R('Piščančji zvitki s sladko čili omako', 'Hrustljavi zvitki', 'kv', 0, 25, 'rolls #c9341f', 'Piščančje prsi 130;Polnozrnate tortilje 60;Sirni namaz, light 30;Nariban sir, light 15;Sladka čili omaka 25', 'Piščanca skuhaj in natrgaj na vlakna. Zmešaj ga s sirnim namazom, sirom in začimbami. Tortiljo razreži na trakove, napolni in tesno zvij. Peci 12 minut pri 200 °C, da so zvitki hrustljavi. Postrezi s sladko čili omako.'),
@@ -54,8 +61,8 @@ export const RECIPES: Recipe[] = [
   R('Poširana jajca na toastu z jogurtovo omako', 'Poširana jajca', 'zv', 4, 20, 'benedict', 'Jajca 110;Polnozrnat toast 50;Puranja šunka 50;Grški jogurt, 2 % 60;Gorčica 5;Rukola 30;Olivno olje 4', 'Jogurt, gorčico, olje in malo limone zmešaj v omako. V vodo, ki rahlo vre, dodaj žlico kisa. Jajca enega za drugim spusti v vodo in kuhaj 4 minute. Opečen toast obloži z rukolo in šunko. Nanj položi jajca in prelij z omako.'),
   R('Losos s krompirjevo-grahovim pirejem', 'Losos z grahovim pirejem', 'kv', 3, 30, 'plate salmonf peamash', 'Losos 130;Krompir 170;Grah, zamrznjen 60;Mleko 1,5 % 30', 'Krompir skuhaj, zadnje 4 minute dodaj grah. Odcedi in z mlekom pretlači v pire. Lososa začini in peci 12 do 15 minut pri 190 °C. Postrezi z rezino limone.'),
   R('Omleta s tuno in paradižnikom', 'Omleta s tuno', 'zv', 3, 15, 'plate omel rucola toastt', 'Jajca 110;Tuna v lastnem soku 60;Češnjev paradižnik 60;Rukola 30;Polnozrnat toast 25;Olivno olje 2', 'Jajca razžvrkljaj in vlij v ponev z oljem. Ko omleta skoraj zakrkne, na polovico naloži tuno in paradižnik. Prepogni in peci še 1 minuto. Postrezi z rukolo in toastom.'),
-  R('Tunina tortilja pica', 'Pica s tuno', 'kv', 3, 20, 'pizza #c8452a tuna onion corn tuna', 'Polnozrnate tortilje 60;Tuna v lastnem soku 100;Paradižnikova mezga 30;Nariban sir, light 40;Čebula 40;Koruza, konzerva 20', 'Tortiljo premaži z mezgo. Naloži odcejeno tuno, čebulo na kolobarje, koruzo in sir. Peci 8 minut pri 200 °C.'),
-  R('Tunini zvitki z jogurtovo omako', 'Zvitki s tuno', 'kv', 3, 20, 'rolls #eeb09a', 'Tuna v lastnem soku 110;Polnozrnate tortilje 60;Sirni namaz, light 35;Grški jogurt, 2 % 60;Paradižnikova mezga 5;Čebula 20', 'Odcejeno tuno zmešaj s sirnim namazom in sesekljano čebulo. Tortiljo razreži na trakove, napolni in tesno zvij. Peci 10 minut pri 200 °C. Jogurt in mezgo zmešaj v omako za namakanje.'),
+  R('Tunina tortilja pica', 'Pica s tuno', 'kv', 3, 20, 'picaskrilj #c8452a tuna onion corn tuna', 'Polnozrnate tortilje 60;Tuna v lastnem soku 100;Paradižnikova mezga 30;Nariban sir, light 40;Čebula 40;Koruza, konzerva 20', 'Tortiljo premaži z mezgo. Naloži odcejeno tuno, čebulo na kolobarje, koruzo in sir. Peci 8 minut pri 200 °C.'),
+  R('Tunini zvitki z jogurtovo omako', 'Zvitki s tuno', 'kv', 3, 20, 'kopica #eeb09a', 'Tuna v lastnem soku 110;Polnozrnate tortilje 60;Sirni namaz, light 35;Grški jogurt, 2 % 60;Paradižnikova mezga 5;Čebula 20', 'Odcejeno tuno zmešaj s sirnim namazom in sesekljano čebulo. Tortiljo razreži na trakove, napolni in tesno zvij. Peci 10 minut pri 200 °C. Jogurt in mezgo zmešaj v omako za namakanje.'),
   R('Toasti s tuno in zrnatim sirom', 'Tunini toasti', 'zv', 3, 15, 'toasts tuna corn onion', 'Polnozrnat toast 75;Tuna v lastnem soku 80;Zrnati sir 50;Nariban sir, light 20;Koruza, konzerva 20;Čebula 20', 'Tuno, zrnati sir, koruzo in čebulo zmešaj. Namaži na rezine toasta in potresi s sirom. Peci 8 minut pri 200 °C, da se sir stopi.'),
   R('Umešana jajca z dimljenim lososom', 'Jajca z lososom', 'zv', 3, 10, 'eggs salmonbit chopped salmonbit', 'Jajca 110;Dimljen losos 50;Zrnati sir 50;Polnozrnat toast 50;Olivno olje 2', 'Jajca razžvrkljaj z zrnatim sirom. Vlij v ponev z oljem in mešaj na nizkem ognju. Ko skoraj zakrknejo, dodaj lososa na trakce in drobnjak. Postrezi s toastom.'),
   R('Francoski toast s hruško', 'Francoski toast', 'zmp', 6, 20, 'stack', 'Polnozrnat toast 75;Jajca 55;Mleko 1,5 % 50;Hruška 150;Pusta skuta 60;Orehi 5', 'Jajce, mleko in cimet razžvrkljaj. Toast namoči in ga popeci v neoprijemljivi ponvi z obeh strani. Hruško na kocke zmehčaj v isti ponvi. Toast obloži s skuto, hruško in orehi.'),
@@ -81,34 +88,41 @@ export const RECIPES: Recipe[] = [
 ]
 
 const OWN = RECIPES.length
-export type Sweet = { dish: string; short: string; min: number; pic: string; n: number; unit: 'kos' | 'porcija'; kcal: number; it: string; how: string }
-export const SWEETS_ID = 'zdrave-sladice'
-let seen: unknown
-/** Sladice so zaseben zapis v računu, ne del kode: količine so za celo peko (n kosov ali porcij), kalorije na kos. Nepopoln recept izpusti. */
-export function loadSweets(list?: Sweet[]) {
-  if (list === seen) return
-  seen = list; RECIPES.length = OWN
-  for (const x of Array.isArray(list) ? list : []) try { RECIPES.push({ ...R(x.dish, x.short, 'm', 7, x.min, x.pic, x.it, x.how), kcal: x.kcal, ...(x.n > 1 && { n: x.n, unit: x.unit }) }) } catch { /* neznana sestavina */ }
+/** Recept iz zasebnega zapisa. Brez skupine je sladica. */
+export type Own = { dish: string; short: string; min: number; pic: string; n?: number; unit?: 'kos' | 'porcija'; kcal: number; it: string; how: string; for?: string; group?: Recipe['group']; off?: boolean }
+/** Recepti iz knjig so zasebna zapisa v računu, ne del kode: sladice in druge jedi. */
+export const SWEETS_ID = 'zdrave-sladice', OWN_ID = 'recepti-zasebni'
+let seen: unknown[] = []
+/** Količine so za eno osebo ali za celo peko (n kosov ali porcij), kalorije na osebo ali kos. Nepopoln recept izpusti. */
+export function loadOwn(...lists: (Own[] | undefined)[]) {
+  if (lists.length === seen.length && lists.every((l, i) => l === seen[i])) return
+  seen = lists; RECIPES.length = OWN
+  for (const x of lists.flatMap(l => Array.isArray(l) ? l : [])) try {
+    const g = GROUPS.indexOf(x.group ?? 'Zdrave sladice'); if (g < 0) continue
+    RECIPES.push({ ...R(x.dish, x.short, x.for ?? 'm', g, x.min, x.pic, x.it, x.how), kcal: x.kcal, ...((x.n ?? 1) > 1 && { n: x.n, unit: x.unit }), ...(x.off && { off: true }) })
+  } catch { /* neznana sestavina */ }
 }
 
 export const SLOT: Record<string, string> = { Zajtrk: 'z', Kosilo: 'k', Večerja: 'v', Malica: 'm' }
 const qty = (f: string, g: number) => { const z = SPOON[f]; if (z && g % z === 0) return plural(g / z, 'žlica', 'žlici', 'žlice', 'žlic'); if (z && g < z && g % (z / 3) === 0) return plural(g / (z / 3), 'žlička', 'žlički', 'žličke', 'žličk')
-  const p = FOOD[f][2]; const n = p && Math.round(g / p); return n ? /^Želatina/.test(f) ? plural(n, 'vrečka', 'vrečki', 'vrečke', 'vrečk') : /toast/.test(f) ? plural(n, 'rezina', 'rezini', 'rezine', 'rezin') : plural(n, 'kos', 'kosa', 'kosi', 'kosov') : `${g} g` }
+  const p = FOOD[f][2], n = p && Math.round(2 * g / p) / 2; return n ? n % 1 ? `${String(n).replace('.', ',')} ${/toast/.test(f) ? 'rezine' : 'kosa'}` : /^Želatina/.test(f) ? plural(n, 'vrečka', 'vrečki', 'vrečke', 'vrečk') : /toast/.test(f) ? plural(n, 'rezina', 'rezini', 'rezine', 'rezin') : plural(n, 'kos', 'kosa', 'kosi', 'kosov') : `${g} g` }
+/** Kosi so celi; le če recept sam navaja polovico (recept za dva na eno osebo), gre po pol kosa. */
+const piece = (g: number, p: number) => { const h = 2 * g / p, n = Math.round(h); return n % 2 && Math.abs(h - n) < .08 ? p / 2 : p }
 /** Količine za izbrano velikost porcije: kosi ostanejo celi, žlice na celo žličko, drugo zaokroži na 5 g, majhne količine na 1 g. */
-export const portion = (r: Recipe, k = 1): [string, number][] => r.it.map(([f, g]) => { const p = FOOD[f][2], x = g * k, t = SPOON[f] / 3; return [f, x >= t && x <= 100 ? Math.round(Math.round(x / t) * t) : p ? Math.max(1, Math.round(x / p)) * p : x < 20 ? Math.max(1, Math.round(x)) : Math.round(x / 5) * 5] })
+export const portion = (r: Recipe, k = 1): [string, number][] => r.it.map(([f, g]) => { const p = FOOD[f][2], x = g * k, t = SPOON[f] / 3; return [f, x >= t && x <= 100 ? Math.round(Math.round(x / t) * t) : p ? Math.max(1, Math.round(x / piece(g, p))) * piece(g, p) : x < 20 ? Math.max(1, Math.round(x)) : Math.round(x / 5) * 5] })
 const sum = (it: [string, number][], i: 0 | 1) => it.reduce((a, [f, g]) => a + FOOD[f][i] * g / 100, 0)
 /** Recept kot obrok jedilnika; kalorije so izračunane iz zaokroženih količin. */
 export function recipeMeal(r: Recipe, k = 1, title = 'Obrok', when?: string): Meal {
-  const it = portion(r, k), part = r.n ? 1 / r.n : 1, own = r.kcal && (r.n ? r.kcal : r.kcal * sum(it, 0) / sum(r.it, 0))
+  const it = portion(r, k), part = r.n ? 1 / r.n : 1, own = r.kcal && (r.n ? r.kcal : r.kcal * sum(it, 0) / sum(portion(r), 0))
   return { title, ...(when && { when }), dish: r.dish, short: r.short, how: r.how, kcal: own ? Math.round(r.n ? own : own / 10) * (r.n ? 1 : 10) : Math.round(sum(it, 0) / 10) * 10, protein: Math.round(sum(r.n ? r.it : it, 1) * part), foods: it.map(([f, g]) => ({ name: f, qty: qty(f, g), note: '' })) }
 }
-/** Recepti, ki se ob smiselni porciji ujemajo z obrokom na 50 kcal; najprej tisti z najbolj običajno porcijo. */
-export function recipeSwaps(meal: Meal): { r: Recipe; x: Meal; k: number }[] {
+/** Recepti, ki se ob smiselni porciji ujemajo z obrokom na 50 kcal; najprej tisti z najbolj običajno porcijo. Z only preveri samo izbrani recept. */
+export function recipeSwaps(meal: Meal, only?: Recipe): { r: Recipe; x: Meal; k: number }[] {
   const slot = /košark/.test(meal.when ?? '') ? 'p' : /nahrbtnik/.test(meal.when ?? '') ? 'n' : SLOT[meal.title]
   if (!slot || meal.kcal == null) return []
   const out: { r: Recipe; x: Meal; k: number }[] = []
-  for (const r of RECIPES) {
-    if (r.n || !r.for.includes(slot) || r.dish === meal.dish) continue
+  for (const r of only ? [only] : RECIPES) {
+    if (r.n || (r.off && !only) || !r.for.includes(slot) || r.dish === meal.dish) continue
     let best: { r: Recipe; x: Meal; k: number } | undefined
     for (let i = 12; i <= 34; i++) { const x = recipeMeal(r, i / 20, meal.title, meal.when); if (!best || Math.abs(x.kcal! - meal.kcal) < Math.abs(best.x.kcal! - meal.kcal)) best = { r, x, k: i / 20 } }
     if (best && Math.abs(best.x.kcal! - meal.kcal) <= 50) out.push(best)

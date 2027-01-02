@@ -23,10 +23,10 @@ export const both = (q: string, share = 1) => { const a = amount(q); return a ? 
 export const DEPTS = ['Sadje in zelenjava', 'Meso in ribe', 'Mlečni izdelki in jajca', 'Ostalo'] as const
 export function dept(name: string): typeof DEPTS[number] {
   const s = name.toLowerCase()
-  if (/konzerv|lastnem soku|kokos|olje|olive|pelati|suh[aeio]?$|kumaric|mezg|omaka|balzam|vaflj|arašid|mandlj|moka|sok$/.test(s)) return 'Ostalo'
-  if (/piščan|puran|goved|teletin|meso|mesa|zrezek|šunk|hrenovk|lign|losos|oslič|postrv|tuna|tune|(?:^| )rib[ae]|brancin|orada|skuša|sardin|file/.test(s)) return 'Meso in ribe'
-  if (/jajc|jogurt|skut|sir|mleko|mocarel|feta|parmezan|smetan|kefir|skyr|kvark|puding|maslo/.test(s)) return 'Mlečni izdelki in jajca'
-  if (/banan|hrušk|jabolk|pomaranč|mandarin|limon|kivi|grozdj|breskv|sliv|jagod|borovnic|malin|sadj|brokoli|korenj|čebul|česen|solat|paradižnik|paprik|kumar|krompir|špinač|cvetač|blitv|pesa|radič|zelen|^por( |$)|gob|šampinjon|bučk|zelj|ohrovt|avokado|mango|višnj|grah|rukol|motovil/.test(s)) return 'Sadje in zelenjava'
+  if (/konzerv|lastnem soku|kokos(?!ov jogurt)|olje|olive|pelati|suh[aeio]?$|kumaric|mezg|omaka|balzam|vaflj|arašid|mandlj|moka|sok$|testenin|rezanci|ravioli|tortelini|njoki|napitek|namaz$|džem|kaša|tofu|medaljon/.test(s)) return 'Ostalo'
+  if (/piščan|puran|goved|teletin|meso|mesa|zrezek|šunk|hrenovk|lign|losos|oslič|postrv|tuna|tune|(?:^| )rib[ae]|brancin|orada|skuša|sardin|file|^rakci|morski sadeži|svinj|pršut|slanin|salam|klobas|čevapčič/.test(s)) return 'Meso in ribe'
+  if (/jajc|jogurt|skut|sir|mleko|mocarel|feta|parmezan|smetan|kefir|skyr|kvark|puding|maslo|rikot|burat/.test(s)) return 'Mlečni izdelki in jajca'
+  if (/banan|hrušk|jabolk|pomaranč|mandarin|limon|kivi|grozdj|breskv|sliv|jagod|borovnic|malin|sadj|brokoli|korenj|čebul|česen|solat|paradižnik|paprik|kumar|krompir|špinač|cvetač|blitv|pesa|radič|zelen|^por( |$)|gob|šampinjon|bučk|zelj|ohrovt|avokado|mango|višnj|grah|rukol|motovil|špargl|koleraba|redkvic|buča|ananas|marelic/.test(s)) return 'Sadje in zelenjava'
   return 'Ostalo'
 }
 export type Buy = { key: string; name: string; qty: string; note: string }
