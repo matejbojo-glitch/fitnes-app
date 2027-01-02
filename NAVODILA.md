@@ -235,13 +235,14 @@ Načrt je več zapisov `menu`, po eden za vsak datum, z oznako `plan: true`. Dok
 
 Zavihek **Recepti** ima izbor po obroku, gumb **Filter** (vrsta jedi, priljubljene, razvrščanje), iskanje po jedi ali sestavini, kalorije, beljakovine in pripravo po korakih.
 
+- Mapa **Zdrave sladice** se pokaže, če so v računu zasebni recepti (zapis `zdrave-sladice`); v javni kodi so samo mapa in risbe. Pri peki za več oseb so sestavine za cel pekač, kalorije pa na kos ali porcijo; z − in + spremeniš število kosov. V dnevni jedilnik gredo samo sladice za eno osebo.
 - **Daj v jedilnik** odpre izbiro dneva in ponudi obroke, pri katerih se recept po prilagoditvi porcije ujema na 50 kcal.
 - **Zamenjaj** v odprtem obroku poleg jedi iz načrta pokaže tudi ujemajoče se recepte.
 - **Predlog za danes** na vrhu ponudi jed za naslednji nepojedeni obrok današnjega načrta; priljubljene jedi imajo prednost.
 - **Za 2** pokaže količine za dve osebi, tudi v odprtem obroku Jedilnika in na seznamu **Nakup**. Z − in + pri **Druga porcija** nastaviš, kolikšna je druga porcija glede na tvojo; nastavitev velja povsod. Na dnu recepta so tri podobne jedi.
 - Kalorije so izračunane iz količin in povprečnih vrednosti živil, zato so približne.
 
-Recepti in hranilne vrednosti so v `src/recipes.ts`. Risbe so v `src/recipe-art.ts`, opisi risb za jedi iz načrta v `src/dish.tsx`, pravila načrta v `src/menu.ts`.
+Recepti in hranilne vrednosti so v `src/recipes.ts`. Risbe so v `src/recipe-art.ts`, risbe sladic v `src/sweet-art.ts`, opisi risb za jedi iz načrta v `src/dish.tsx`, pravila načrta v `src/menu.ts`.
 
 ## Stari treningi iz ure
 

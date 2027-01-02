@@ -1,9 +1,10 @@
 import { at, BIT, c, e, l, p, r } from './draw'
 import { RECIPES } from './recipes'
+import { SWEET_BITS, SWEETS } from './sweet-art'
 
 /** Podrobne risbe vseh jedi: krožnik in posoda s senco, na njih pa gosto naloženi koščki živil. */
 const DARK = 'rgba(70,40,15,.2)', BROWN = '#a8712d'
-const B: Record<string, string> = {
+export const B: Record<string, string> = {
   ...BIT,
   gnocchi: e(0, 0, 4.4, 3, '#f3dc9c', 20, 'stroke="#c9a24a" stroke-width=".8"') + l('M-1.5-1.5v3M1-1.5v3', '#c9a24a', .8), cream: e(0, 0, 4, 3.2, '#fffdf7', 10, 'stroke="#ddd3bd" stroke-width=".8"'),
   choc: c(0, 0, 2.8, '#4a2a1c') + c(-.8, -.8, .8, '#8a5a42'), cherry: c(0, 0, 3.8, '#8c1832') + c(-1.2, -1.2, 1, '#d77a8c'), oat: e(-1.5, 0, 2.8, 1.8, '#d3a55e', 20, 'stroke="#a97a36" stroke-width=".5"') + e(2, 1, 2.6, 1.7, '#c4934a', -30),
@@ -16,7 +17,7 @@ const B: Record<string, string> = {
 }
 const rnd = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
 /** Koščke razporedi po elipsi od sredine navzven in jih zloži od zgoraj navzdol. */
-function pile(x: number, y: number, a: number, b: number, names: string[], n: number, k = .8, seed = 7) {
+export function pile(x: number, y: number, a: number, b: number, names: string[], n: number, k = .8, seed = 7) {
   const R = rnd(seed * 7919 + n), out: [number, string][] = []
   for (let i = 0; i < n; i++) {
     const q = Math.sqrt((i + .4) / n), t = i * 2.39996 + R() * .5, X = x + Math.cos(t) * a * q, Y = y + Math.sin(t) * b * q, s = (k * (.9 + R() * .25)).toFixed(2)
@@ -24,10 +25,10 @@ function pile(x: number, y: number, a: number, b: number, names: string[], n: nu
   }
   return out.sort((m, o) => m[0] - o[0]).map(o => o[1]).join('')
 }
-const flecks = (x: number, y: number, a: number, b: number, n: number, col: string, seed = 3) => { const R = rnd(seed * 104729); return Array.from({ length: n }, () => { const q = Math.sqrt(R()), t = R() * 6.283; return e(+(x + Math.cos(t) * a * q).toFixed(1), +(y + Math.sin(t) * b * q).toFixed(1), .9, .5, col, Math.round(R() * 180)) }).join('') }
+export const flecks = (x: number, y: number, a: number, b: number, n: number, col: string, seed = 3) => { const R = rnd(seed * 104729); return Array.from({ length: n }, () => { const q = Math.sqrt(R()), t = R() * 6.283; return e(+(x + Math.cos(t) * a * q).toFixed(1), +(y + Math.sin(t) * b * q).toFixed(1), .9, .5, col, Math.round(R() * 180)) }).join('') }
 const GREEN = '#4f8f3a'
-const dishBase = e(32, 34, 31, 29.5, 'rgba(60,45,25,.16)') + c(32, 32, 30.5, '#ffffff', 'stroke="#d5cab5" stroke-width=".9"') + c(32, 32, 28.5, 'none', 'stroke="#f0eadd" stroke-width="1.5"') + c(32, 32, 23.5, '#faf7f0', 'stroke="#e5ddcc" stroke-width=".8"') + l('M9 22A26 26 0 0 1 22 8.5', '#fff', 1.5)
-const bowlBase = (col: string) => e(32, 34, 31, 29.5, 'rgba(60,45,25,.16)') + c(32, 32, 30.5, '#efe7d8', 'stroke="#cdbfa4" stroke-width=".9"') + c(32, 32, 27.3, '#d9ccb4') + c(32, 32.6, 26.3, col) + c(32, 32, 26, 'none', 'stroke="rgba(50,25,5,.22)" stroke-width="2"') + l('M6 22A28 28 0 0 1 21 6.5', '#fff', 1.3)
+export const dishBase = e(32, 34, 31, 29.5, 'rgba(60,45,25,.16)') + c(32, 32, 30.5, '#ffffff', 'stroke="#d5cab5" stroke-width=".9"') + c(32, 32, 28.5, 'none', 'stroke="#f0eadd" stroke-width="1.5"') + c(32, 32, 23.5, '#faf7f0', 'stroke="#e5ddcc" stroke-width=".8"') + l('M9 22A26 26 0 0 1 22 8.5', '#fff', 1.5)
+export const bowlBase = (col: string) => e(32, 34, 31, 29.5, 'rgba(60,45,25,.16)') + c(32, 32, 30.5, '#efe7d8', 'stroke="#cdbfa4" stroke-width=".9"') + c(32, 32, 27.3, '#d9ccb4') + c(32, 32.6, 26.3, col) + c(32, 32, 26, 'none', 'stroke="rgba(50,25,5,.22)" stroke-width="2"') + l('M6 22A28 28 0 0 1 21 6.5', '#fff', 1.3)
 const loaf = (x: number, y: number, w: number, h: number) => r(x - w / 2, y - h / 2, w, h, 3.5, '#a8692f', 0, 'stroke="#7d4a1c" stroke-width=".7"') + r(x - w / 2 + 1.4, y - h / 2 + 1.4, w - 2.8, h - 2.8, 2.5, '#e6b878') + flecks(x, y, w / 2 - 3, h / 2 - 3, 10, '#b9793a', w + h)
 
 /** Kupčki na krožniku okoli točke 0,0 s polmerom približno 12 x 15. */
@@ -79,7 +80,9 @@ const EXTRA: Record<string, () => string> = {
   '+yog': () => at(51, 50, yog(), 1.05),
 }
 function draw(pic: string): string {
+  if (!B.crumb) Object.assign(B, SWEET_BITS)
   const [kind, ...all] = pic.split(' '), seed = pic.length, a = all.filter(x => x[0] !== '+'), plus = all.filter(x => x[0] === '+').map(x => EXTRA[x]()).join('')
+  if (SWEETS[kind]) return SWEETS[kind]()
   if (kind === 'trio') return dishBase + at(44, 20, heap(a[1]), .92) + at(44, 46, heap(a[2]), .88) + at(19.5, 32, heap(a[0]), 1.12)
   if (kind === 'soup') return bowlBase(a[0]) + e(32, 32, 23, 22.5, 'rgba(255,255,255,.1)') + l('M17 33q4-13 16-10t9 13-11 8-7-10 8-4', '#fff8e6', 2.3) + pile(34, 34, 13, 11, a.slice(1), 13, .85, seed) + flecks(32, 32, 20, 20, 26, GREEN) + plus
   if (kind === 'skillet') return r(44, 45, 22, 8, 3.5, '#2b2927', 45) + c(30.5, 31.5, 28, DARK) + c(30, 30, 28, '#3a3835') + c(30, 30, 24.5, '#57534d') + pile(30, 30, 20.5, 20.5, a, 44, .95, seed) + flecks(30, 30, 20, 20, 24, GREEN)

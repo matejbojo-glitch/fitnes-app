@@ -11,10 +11,18 @@ const FOOD: Record<string, [number, number, number?]> = {
   'Jagode': [33, .7], 'Ješprenj': [350, 10], 'Polnozrnati keksi': [450, 7], 'Kakav v prahu': [350, 20],
   'Riž': [355, 7], 'Polnozrnate testenine': [345, 13], 'Lečine testenine': [340, 25], 'Njoki': [165, 4], 'Ovseni kosmiči': [370, 13], 'Polnozrnata moka': [340, 13], 'Polnozrnat toast': [250, 9, 25], 'Polnozrnate tortilje': [300, 9, 60], 'Polnozrnata žemlja': [260, 9.5, 70], 'Testo za pico, polnozrnato': [240, 8.5],
   'Fižol, konzerva': [95, 7], 'Koruza, konzerva': [85, 3], 'Pelati': [24, 1.2], 'Paradižnikova mezga': [90, 4], 'Kokosovo mleko light': [75, .8], 'Olivno olje': [884, 0], 'Orehi': [680, 15], 'Nariban kokos': [660, 6.5], 'Temna čokolada': [560, 8], 'Med': [320, .3], 'Ajvar': [90, 1.2], 'Gorčica': [90, 5], 'Kisle kumarice': [20, .7], 'Sojina omaka': [60, 8], 'Omaka BBQ': [150, 1], 'Sladka čili omaka': [190, .5], 'Balzamični kis': [90, .5],
+  'Skyr, vanilijev': [80, 9.5], 'Kvark': [68, 12], 'Grški jogurt, 0 %': [57, 10], 'Kisla smetana 18 %': [185, 2.8], 'Sladka smetana': [290, 2.3], 'Lahka smetana v dozi': [200, 2.5], 'Maskarpone light': [230, 6], 'Jogurtovo maslo': [550, 1], 'Beljaki': [50, 11], 'Rumenjak': [320, 16, 18], 'Vanilijev sladoled': [200, 3.5], 'Beljakovinski čokoladni puding': [80, 10],
+  'Jagode, zamrznjene': [35, .7], 'Maline': [50, 1.2], 'Jagodičevje, sveže': [45, 1], 'Gozdni sadeži, zamrznjeni': [50, 1], 'Limona (lupinica)': [0, 0, 100], 'Limonin sok': [25, .4], 'Sadni kompot, odcejen': [50, .4],
+  'Pirina moka': [340, 13], 'Mandljeva moka': [600, 21], 'Koruzni škrob': [350, .3], 'Vanilijev puding v prahu': [350, .5], 'Pecilni prašek': [0, 0], 'Beljakovine v prahu': [380, 78], 'Grenki kakav v prahu': [350, 20], 'Kakav, klasičen': [380, 5], 'Arašidovo maslo': [600, 25], 'Mandljevo maslo': [620, 21], 'Mleti mak': [530, 18],
+  'Bela čokolada': [550, 6], 'Čokoladne kapljice': [500, 5], 'Mlečne čokoladice s polnilom': [565, 9], 'Želatina, mleta bela': [340, 85, 10], 'Želatina fix': [360, 40, 15], 'Kokosovo olje': [880, 0], 'Moka': [345, 10], 'Pirin zdrob': [350, 12], 'Mleti mandlji': [600, 21], 'Riževi kosmiči, ekspandirani': [370, 8], 'Vlečeno testo, polnozrnato': [300, 9], 'Piškoti za tiramisu, celi': [390, 8, 8], 'Beljakovinski vanilijev puding': [80, 10],
+  'Kaki': [70, .6, 100], 'Pomaranča': [47, .9, 150], 'Jabolčni sok': [45, .1], 'Mineralna voda': [0, 0], 'Instant kava': [0, 0],
+  'Kruh': [250, 8.5], 'Rižev papir': [340, 4, 10], 'Listnato testo, zamrznjeno': [390, 6], 'Keksi brez dodanega sladkorja': [430, 9], 'Piškoti za tiramisu': [390, 8], 'Sladilo': [0, 0], 'Sladilo v prahu': [0, 0], 'Rjavi sladkor': [400, 0], 'Sladkor v prahu': [400, 0], 'Javorjev sirup': [260, 0], 'Karamelni preliv': [300, .5], 'Vanilijev ekstrakt': [0, 0], 'Kava, močna': [2, .1], 'Rum': [230, 0],
 }
-export const GROUPS = ['Piščanec', 'Puran', 'Govedina in teletina', 'Ribe', 'Jajca', 'Brez mesa', 'Sladko'] as const
+/** Koliko gramov ima žlica; žlička je tretjina. Majhne količine teh živil pokaže v žlicah. */
+const SPOON: Record<string, number> = { 'Sladilo': 12, 'Sladilo v prahu': 12, 'Rjavi sladkor': 12, 'Sladkor v prahu': 12, 'Pecilni prašek': 12, 'Vanilijev ekstrakt': 12, 'Limonin sok': 15, 'Rum': 15, 'Javorjev sirup': 20 }
+export const GROUPS = ['Piščanec', 'Puran', 'Govedina in teletina', 'Ribe', 'Jajca', 'Brez mesa', 'Sladko', 'Zdrave sladice'] as const
 /** for: z zajtrk, k kosilo, v večerja, m malica, p pred košarko, n v nahrbtnik. pic opiše risbo za recipe-art.ts. */
-export type Recipe = { dish: string; short: string; for: string; group: typeof GROUPS[number]; min: number; pic: string; it: [string, number][]; how: string }
+export type Recipe = { dish: string; short: string; for: string; group: typeof GROUPS[number]; min: number; pic: string; it: [string, number][]; how: string; /** Kalorije na porcijo iz recepta; brez njih jih izračuna. */ kcal?: number; /** Peka za več oseb: sestavine so za n kosov, zato ne gre v dnevni jedilnik. */ n?: number; unit?: 'kos' | 'porcija' }
 const R = (dish: string, short: string, f: string, g: number, min: number, pic: string, it: string, how: string): Recipe =>
   ({ dish, short, for: f, group: GROUPS[g], min, pic, how, it: it.split(';').map(s => { const m = s.match(/^(.*) (\d+)$/)!; if (!FOOD[m[1]]) throw Error(m[1]); return [m[1], +m[2]] }) })
 
@@ -72,15 +80,27 @@ export const RECIPES: Recipe[] = [
   R('Mlečni riž z višnjami in kakavom', 'Mlečni riž', 'zmp', 6, 35, 'ricepud', 'Riž 50;Mleko 1,5 % 250;Višnje, zamrznjene 120;Pusta skuta 60;Kakav v prahu 4;Med 8', 'Riž in mleko počasi kuhaj 25 do 30 minut ter pogosto mešaj. Odstavi in vmešaj skuto ter polovico medu. Višnje pogrej s preostalim medom. Naloži jih na riž in potresi s kakavom.'),
 ]
 
+const OWN = RECIPES.length
+export type Sweet = { dish: string; short: string; min: number; pic: string; n: number; unit: 'kos' | 'porcija'; kcal: number; it: string; how: string }
+export const SWEETS_ID = 'zdrave-sladice'
+let seen: unknown
+/** Sladice so zaseben zapis v računu, ne del kode: količine so za celo peko (n kosov ali porcij), kalorije na kos. Nepopoln recept izpusti. */
+export function loadSweets(list?: Sweet[]) {
+  if (list === seen) return
+  seen = list; RECIPES.length = OWN
+  for (const x of Array.isArray(list) ? list : []) try { RECIPES.push({ ...R(x.dish, x.short, 'm', 7, x.min, x.pic, x.it, x.how), kcal: x.kcal, ...(x.n > 1 && { n: x.n, unit: x.unit }) }) } catch { /* neznana sestavina */ }
+}
+
 export const SLOT: Record<string, string> = { Zajtrk: 'z', Kosilo: 'k', Večerja: 'v', Malica: 'm' }
-const qty = (f: string, g: number) => { const p = FOOD[f][2]; const n = p && Math.round(g / p); return n ? /toast/.test(f) ? plural(n, 'rezina', 'rezini', 'rezine', 'rezin') : plural(n, 'kos', 'kosa', 'kosi', 'kosov') : `${g} g` }
-/** Količine za izbrano velikost porcije: kosi ostanejo celi, drugo zaokroži na 5 g, majhne količine na 1 g. */
-export const portion = (r: Recipe, k = 1): [string, number][] => r.it.map(([f, g]) => { const p = FOOD[f][2], x = g * k; return [f, p ? Math.max(1, Math.round(x / p)) * p : x < 20 ? Math.max(1, Math.round(x)) : Math.round(x / 5) * 5] })
+const qty = (f: string, g: number) => { const z = SPOON[f]; if (z && g % z === 0) return plural(g / z, 'žlica', 'žlici', 'žlice', 'žlic'); if (z && g < z && g % (z / 3) === 0) return plural(g / (z / 3), 'žlička', 'žlički', 'žličke', 'žličk')
+  const p = FOOD[f][2]; const n = p && Math.round(g / p); return n ? /^Želatina/.test(f) ? plural(n, 'vrečka', 'vrečki', 'vrečke', 'vrečk') : /toast/.test(f) ? plural(n, 'rezina', 'rezini', 'rezine', 'rezin') : plural(n, 'kos', 'kosa', 'kosi', 'kosov') : `${g} g` }
+/** Količine za izbrano velikost porcije: kosi ostanejo celi, žlice na celo žličko, drugo zaokroži na 5 g, majhne količine na 1 g. */
+export const portion = (r: Recipe, k = 1): [string, number][] => r.it.map(([f, g]) => { const p = FOOD[f][2], x = g * k, t = SPOON[f] / 3; return [f, x >= t && x <= 100 ? Math.round(Math.round(x / t) * t) : p ? Math.max(1, Math.round(x / p)) * p : x < 20 ? Math.max(1, Math.round(x)) : Math.round(x / 5) * 5] })
 const sum = (it: [string, number][], i: 0 | 1) => it.reduce((a, [f, g]) => a + FOOD[f][i] * g / 100, 0)
 /** Recept kot obrok jedilnika; kalorije so izračunane iz zaokroženih količin. */
 export function recipeMeal(r: Recipe, k = 1, title = 'Obrok', when?: string): Meal {
-  const it = portion(r, k)
-  return { title, ...(when && { when }), dish: r.dish, short: r.short, how: r.how, kcal: Math.round(sum(it, 0) / 10) * 10, protein: Math.round(sum(it, 1)), foods: it.map(([f, g]) => ({ name: f, qty: qty(f, g), note: '' })) }
+  const it = portion(r, k), part = r.n ? 1 / r.n : 1, own = r.kcal && (r.n ? r.kcal : r.kcal * sum(it, 0) / sum(r.it, 0))
+  return { title, ...(when && { when }), dish: r.dish, short: r.short, how: r.how, kcal: own ? Math.round(r.n ? own : own / 10) * (r.n ? 1 : 10) : Math.round(sum(it, 0) / 10) * 10, protein: Math.round(sum(r.n ? r.it : it, 1) * part), foods: it.map(([f, g]) => ({ name: f, qty: qty(f, g), note: '' })) }
 }
 /** Recepti, ki se ob smiselni porciji ujemajo z obrokom na 50 kcal; najprej tisti z najbolj običajno porcijo. */
 export function recipeSwaps(meal: Meal): { r: Recipe; x: Meal; k: number }[] {
@@ -88,7 +108,7 @@ export function recipeSwaps(meal: Meal): { r: Recipe; x: Meal; k: number }[] {
   if (!slot || meal.kcal == null) return []
   const out: { r: Recipe; x: Meal; k: number }[] = []
   for (const r of RECIPES) {
-    if (!r.for.includes(slot) || r.dish === meal.dish) continue
+    if (r.n || !r.for.includes(slot) || r.dish === meal.dish) continue
     let best: { r: Recipe; x: Meal; k: number } | undefined
     for (let i = 12; i <= 34; i++) { const x = recipeMeal(r, i / 20, meal.title, meal.when); if (!best || Math.abs(x.kcal! - meal.kcal) < Math.abs(best.x.kcal! - meal.kcal)) best = { r, x, k: i / 20 } }
     if (best && Math.abs(best.x.kcal! - meal.kcal) <= 50) out.push(best)

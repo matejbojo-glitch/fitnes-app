@@ -88,3 +88,4 @@ nav,nav.sub{top:0;left:0;translate:none;width:var(--side);display:flex;flex-dire
 .share{display:flex;align-items:center;justify-content:space-between;padding:8px 0}.share small{display:block}.bookhead:not(:has(h1)){justify-content:flex-end}
 @media(max-width:350px){.tip.work .photo{width:104px}}
 .daymeals{margin-top:0}.daymeals .photo{background:#f9f0df}.daymeals small{margin-top:10px;color:var(--deep);font-weight:700}.daymeals b{margin:1px 0 0}.tip.work+.daylist{margin-top:12px}
+.wrow.folder{margin:12px 0 0}

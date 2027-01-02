@@ -1,23 +1,25 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Rec } from './types'
-import { dayKey, fmtDay, parseDay } from './logic'
+import { dayKey, fmtDay, parseDay, plural } from './logic'
 import { put } from './store'
 import { mealKey, menuOn, planDays, steps, type Meal } from './menu'
 import { GROUPS, recipeMeal, RECIPES, recipeSwaps, similar, SLOT, type Recipe } from './recipes'
 import { dishArt, DishPic } from './dish'
+import { drawn } from './recipe-art'
 import { Chips, Icon, Sheet } from './ui'
 import { Share, shareOf } from './two'
 
 type Item = { r: Recipe; x: Meal }
 type Filter = { q: string; slot: string; group: string }
 const FAV = 'fav', FAV_ID = 'recepti-priljubljeni'
-const TINT: Record<Recipe['group'], string> = { 'Piščanec': '#f9f0df', 'Puran': '#f9ebe2', 'Govedina in teletina': '#f6e8e4', 'Ribe': '#e6eff3', 'Jajca': '#fbf5dc', 'Brez mesa': '#ebf2e2', 'Sladko': '#f6eaf1' }
+const TINT: Record<Recipe['group'], string> = { 'Piščanec': '#f9f0df', 'Puran': '#f9ebe2', 'Govedina in teletina': '#f6e8e4', 'Ribe': '#e6eff3', 'Jajca': '#fbf5dc', 'Brez mesa': '#ebf2e2', 'Sladko': '#f6eaf1', 'Zdrave sladice': '#fbe6e6' }
+const SWEET = 'Zdrave sladice'
 const SORT: [string, string, (i: Item) => number][] = [['', 'Osnovno', () => 0], ['kcal', 'Manj kalorij', i => i.x.kcal!], ['prot', 'Več beljakovin', i => -i.x.protein!], ['min', 'Najhitrejše', i => i.r.min]]
 /** Priljubljene jedi so en zapis vrste »shop« (seznam oznak), zato baza ostane enaka. */
 const favs = (recs: Rec[]): string[] => recs.find(r => r.id === FAV_ID)?.data.done ?? []
 const Heart = ({ r, recs, name }: { r: Recipe; recs: Rec[]; name: string }) => { const l = favs(recs), on = l.includes(r.dish); return <button className="heart" aria-pressed={on} aria-label={`${name}: priljubljena jed`} onClick={() => put('shop', { done: on ? l.filter(d => d !== r.dish) : [...l, r.dish] }, dayKey(), FAV_ID)}><Icon n="heart" s={22} /></button> }
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-const facts = (x: Meal, r?: Recipe) => [`${x.kcal} kcal`, `${x.protein} g beljakovin`, r && `${r.min} min`].filter(Boolean).join(' · ')
+const facts = (x: Meal, r?: Recipe) => [`${x.kcal} kcal${r?.n ? r.unit === 'kos' ? ' na kos' : ' na porcijo' : ''}`, `${x.protein} g beljakovin`, r && `${r.min} min`].filter(Boolean).join(' · ')
 const found = (items: Item[], { q, slot, group }: Filter) => items.filter(({ r }) => (!group || r.group === group) && (!slot || (slot === 'm' ? /[mpn]/.test(r.for) : r.for.includes(slot))) && plain([r.dish, ...r.it.map(f => f[0])].join(' ')).includes(plain(q.trim())))
 const Search = ({ q, set, focus }: { q: string; set: (q: string) => void; focus?: boolean }) => <input type="search" autoFocus={focus} aria-label="Išči recept" value={q} onChange={e => set(e.target.value)} placeholder="Ime jedi ali sestavina" />
 const groupsOf = (items: Item[]): [string, string][] => [['', 'Vse'], ...GROUPS.filter(g => items.some(i => i.r.group === g)).map(g => [g, g] as [string, string])]
@@ -31,10 +33,10 @@ export function RecipeList({ items, onOpen }: { items: Item[]; onOpen: (i: Item)
     {!list.length && <p className="muted">Ni zadetkov.</p>}</>
 }
 /** Recept: slika, sestavine in priprava; gumb za jedilnik ostane na dnu. */
-export function RecipeView({ r, x, onBack, portion, heart, two, share, children }: { r: Recipe; x: Meal; onBack: () => void; two?: Meal; share?: ReactNode; portion?: ReactNode; heart?: ReactNode; children?: ReactNode }) {
+export function RecipeView({ r, x, onBack, portion, heart, two, share, batch = 1, children }: { r: Recipe; x: Meal; batch?: number; onBack: () => void; two?: Meal; share?: ReactNode; portion?: ReactNode; heart?: ReactNode; children?: ReactNode }) {
   return <div className="recipe"><div className="bigdish" style={{ background: TINT[r.group] }}><button className="back" aria-label="Vsi recepti" onClick={onBack}><Icon n="prev" s={22} /></button><DishPic art={dishArt(r.dish)!} s={136} />{heart}</div>
     <h2>{r.dish}</h2><p className="muted">{facts(x, r)}{two && ' na osebo'}</p>
-    <div className="briefmore"><div className="row between"><h3>{two ? 'Za dva' : 'Sestavine'}</h3>{portion}</div>{two && share}
+    <div className="briefmore"><div className="row between"><h3>{two ? 'Za dva' : r.n ? `Za ${r.unit === 'kos' ? plural(r.n * batch, 'kos', 'kosa', 'kose', 'kosov') : plural(r.n * batch, 'porcijo', 'porciji', 'porcije', 'porcij')}` : 'Sestavine'}</h3>{portion}</div>{two && share}
       <ul>{(two ?? x).foods.map(f => <li key={f.name}><span>{f.name}</span><strong>{f.qty}</strong></li>)}</ul>
       <div className="prep"><h3>Priprava</h3><ol>{steps(r.how).map(t => <li key={t}>{t}</li>)}</ol></div></div>{children}</div>
 }
@@ -44,7 +46,7 @@ function today(recs: Rec[], slot: string) {
   const meals: Meal[] = menuOn(recs, d)!.data.meals, eaten: string[] = recs.find(r => r.id === `obroki-${d}`)?.data.done ?? [], liked = favs(recs), n = Math.round(+parseDay(d) / 864e5)
   for (const [i, m] of meals.entries()) {
     if (m.was || eaten.includes(mealKey(m, i)) || (slot && SLOT[m.title] !== slot)) continue
-    const l = recipeSwaps(m).filter(q => !meals.some(z => z.dish === q.r.dish)), fav = l.filter(q => liked.includes(q.r.dish)), from = fav.length ? fav : l.slice(0, 10)
+    const l = recipeSwaps(m).filter(q => q.r.group !== SWEET && !meals.some(z => z.dish === q.r.dish)), fav = l.filter(q => liked.includes(q.r.dish)), from = fav.length ? fav : l.slice(0, 10)
     if (from.length) return { m, ...from[n % from.length] }
   }
 }
@@ -56,12 +58,14 @@ export function RecipesTab({ recs, say }: { recs: Rec[]; say: (s: string) => voi
   // Recept se odpre na vrhu, ob vrnitvi ostane seznam na istem mestu.
   useLayoutEffect(() => { scrollTo(0, open ? 0 : y.current) }, [open])
   const show = (r: Recipe, k = 1) => { setK(k); setPair(false); setOpen(r) }, picked = [f.group === FAV ? 'Priljubljene' : f.group, sort && SORT.find(s => s[0] === sort)![1]].filter(Boolean)
-  if (open) return <><RecipeView r={open} x={recipeMeal(open, k)} two={pair ? recipeMeal(open, k * (1 + shareOf(recs))) : undefined} share={<Share recs={recs} />} onBack={() => setOpen(undefined)} heart={<Heart r={open} recs={recs} name={open.short} />}
-      portion={<div className="portion"><button className="icon" aria-label="Manjša porcija" disabled={k <= .5} onClick={() => setK(Math.max(.5, k - .25))}>−</button><b>{k.toLocaleString('sl-SI')} ×</b><button className="icon" aria-label="Večja porcija" disabled={k >= 2} onClick={() => setK(Math.min(2, k + .25))}>+</button><button className="pair" aria-pressed={pair} aria-label="Količine za dve osebi" onClick={() => setPair(!pair)}>Za 2</button></div>}>
+  // Peka ostane v celih kosih ali porcijah.
+  const step = !open?.n ? .25 : open.n % 2 ? 1 : .5, low = Math.max(.5, step)
+  if (open) return <><RecipeView r={open} x={recipeMeal(open, k)} two={pair ? recipeMeal(open, k * (1 + shareOf(recs))) : undefined} share={<Share recs={recs} />} batch={k} onBack={() => setOpen(undefined)} heart={<Heart r={open} recs={recs} name={open.short} />}
+      portion={<div className="portion"><button className="icon" aria-label="Manjša porcija" disabled={k <= low} onClick={() => setK(Math.max(low, k - step))}>−</button><b>{k.toLocaleString('sl-SI')} ×</b><button className="icon" aria-label="Večja porcija" disabled={k >= 2} onClick={() => setK(Math.min(2, k + step))}>+</button>{!open.n && <button className="pair" aria-pressed={pair} aria-label="Količine za dve osebi" onClick={() => setPair(!pair)}>Za 2</button>}</div>}>
       <h3>Podobne jedi</h3><div className="swaps">{similar(open).map(r => <button key={r.dish} className="wrow card" onClick={() => show(r)}><DishPic art={dishArt(r.dish)!} s={64} /><span><b>{r.short}</b><small>{facts(recipeMeal(r), r)}</small></span><Icon n="next" s={20} /></button>)}</div></RecipeView>
-    {days.length > 0 && <div className="pickbar"><button className="cta" onClick={() => setGive(true)}>Daj v jedilnik</button></div>}
+    {days.length > 0 && !open.n && <div className="pickbar"><button className="cta" onClick={() => setGive(true)}>Daj v jedilnik</button></div>}
     {give && <GiveSheet r={open} recs={recs} days={days} onClose={() => setGive(false)} onDone={t => { setGive(false); say(t) }} />}</>
-  const tip = !picked.length && !f.q ? today(recs, f.slot) : undefined
+  const sweets = RECIPES.filter(r => r.group === SWEET).length, tip = !picked.length && !f.q ? today(recs, f.slot) : undefined
   return <><div className="row between bookhead"><h1>Recepti</h1><button className="ghost filter" aria-pressed={picked.length > 0} onClick={() => setFilter(true)}>Filter{picked.length > 0 && ` · ${picked.length}`}</button><button className="icon" aria-label="Iskanje" aria-expanded={find} onClick={() => { setFind(!find); if (find) setF({ ...f, q: '' }) }}><Icon n={find ? 'x' : 'search'} /></button></div>
     {find && <Search q={f.q} set={q => setF({ ...f, q })} focus />}
     <Chips label="Obrok" cls="segs" all={[['', 'Vse'], ...Object.entries(SLOT).map(([t, v]) => [v, t] as [string, string])]} on={f.slot} set={slot => setF({ ...f, slot, group: f.group === FAV ? FAV : '' })} />
@@ -69,6 +73,7 @@ export function RecipesTab({ recs, say }: { recs: Rec[]; say: (s: string) => voi
     {filter && <Sheet title="Filter" onClose={() => setFilter(false)}><h3>Vrsta jedi</h3><Chips label="Vrsta jedi" cls="chips wrap" all={(([all, ...rest]) => [all, [FAV, '♥ Priljubljene'], ...rest] as [string, string][])(groupsOf(slotOnly))} on={f.group} set={group => setF({ ...f, group })} />
       <h3>Razvrsti</h3><Chips label="Razvrsti" cls="chips wrap" all={SORT.map(([v, t]) => [v, t])} on={sort} set={setSort} /><button className="cta" onClick={() => setFilter(false)}>Pokaži ({list.length})</button></Sheet>}
     {tip && <button className="card tip" style={{ background: TINT[tip.r.group] }} onClick={() => { y.current = scrollY; show(tip.r, tip.k) }}><DishPic art={dishArt(tip.r.dish)!} s={132} /><span><small>Predlog za danes · {tip.m.title}</small><b>{tip.r.short}</b><small>{tip.x.kcal} kcal · {tip.r.min} min</small><small>namesto: {tip.m.short ?? tip.m.dish}</small></span></button>}
+    {sweets > 0 && !picked.length && !f.q && (!f.slot || f.slot === 'm') && <button className="wrow card folder" style={{ background: TINT[SWEET] }} onClick={() => { setF({ ...f, slot: '', group: SWEET }); scrollTo(0, 0) }}><DishPic art={drawn('tortice')} s={76} /><span><b>{SWEET}</b><small>{plural(sweets, 'recept', 'recepta', 'recepti', 'receptov')}</small></span><Icon n="next" s={20} /></button>}
     <div className="dishes">{list.map(({ r, x }) => <div key={r.dish} className="card"><button onClick={() => { y.current = scrollY; show(r) }}><span className="photo" style={{ background: TINT[r.group] }}><DishPic art={dishArt(r.dish)!} s={196} /><i>{x.kcal} kcal</i></span><b>{r.short}</b><small>{x.protein} g beljakovin</small><small>{r.min} min</small></button><Heart r={r} recs={recs} name={r.short} /></div>)}</div>
     {!list.length && <p className="muted">{f.group === FAV && !liked.length ? 'Priljubljenih jedi še ni. Tapni srček na sliki jedi.' : 'Ni zadetkov.'}</p>}</>
 }

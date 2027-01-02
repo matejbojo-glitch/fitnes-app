@@ -1,23 +1,34 @@
 import { dueWorkout } from '../src/logic'
 import assert from 'node:assert/strict'
-import { portion, RECIPES, recipeMeal, recipeSwaps, similar } from '../src/recipes'
+import { existsSync, readFileSync } from 'node:fs'
+import { loadSweets, portion, RECIPES, recipeMeal, recipeSwaps, similar } from '../src/recipes'
 import { steps, type Meal } from '../src/menu'
 import { both, dept, shopping } from '../src/shop'
 import { dishArt } from '../src/dish'
 
-assert.equal(RECIPES.length, 51); assert.equal(new Set(RECIPES.map(r => r.dish)).size, RECIPES.length)
+assert.equal(RECIPES.length, 51)
+// Sladice so zasebne; kjer datoteke ni (GitHub), preizkus uporabi izmišljen recept.
+const FILE = 'private/sladice.json', own = existsSync(FILE), made = { dish: 'Preizkusna torta', short: 'Preizkusna torta', min: 30, pic: 'browniecake', n: 8, unit: 'kos' as const, kcal: 100, it: 'Banana 360;Ovseni kosmiči 130;Sladilo 24', how: 'Zmešaj vse. Speci.' }
+const SW = own ? JSON.parse(readFileSync(FILE, 'utf8')) : [made]
+loadSweets([made, { ...made, it: 'Neznano 5' }]); assert.equal(RECIPES.length, 52)
+{ const t = RECIPES[51], q = (k: number) => recipeMeal(t, k); assert.deepEqual([1, .5, 2].map(k => q(k).foods.find(f => f.name === 'Sladilo')!.qty), ['2 žlici', '1 žlica', '4 žlice']); assert.deepEqual([1, .5, 2].map(k => q(k).kcal), [100, 100, 100]) }
+loadSweets(); assert.equal(RECIPES.length, 51); loadSweets(SW); assert.equal(RECIPES.length, 51 + SW.length)
+ assert.equal(new Set(RECIPES.map(r => r.dish)).size, RECIPES.length)
 for (const r of RECIPES) {
   const x = recipeMeal(r), art = dishArt(r.dish)
-  assert.ok(x.kcal! >= 200 && x.kcal! <= 650 && x.protein! >= 12, r.dish); assert.ok(steps(r.how).length >= 2, r.dish)
+  const sweet = r.group === 'Zdrave sladice'; assert.ok(sweet ? x.kcal === r.kcal && x.protein! >= 0 : x.kcal! >= 200 && x.kcal! <= 650 && x.protein! >= 12, r.dish); assert.ok(steps(r.how).length >= 2, r.dish)
   assert.ok(art && !/undefined|NaN/.test(art), 'risba: ' + r.dish)
-  assert.ok(!/svinj|pršut|kare|slanin|skyr/i.test([r.dish, r.how, ...r.it.map(f => f[0])].join(' ')), r.dish)
+  assert.ok(!/svinj|pršut|kare|slanin/i.test([r.dish, r.how, ...r.it.map(f => f[0])].join(' ')) && (sweet || !/skyr/i.test(r.it.join())), r.dish)
+  // Vsota sestavin se mora približno ujemati s kalorijami iz recepta, sicer je količina napačno prepisana.
+  if (sweet) { const k = recipeMeal({ ...r, kcal: undefined, n: undefined }).kcal! / (r.n ?? 1) / r.kcal!; assert.ok(k > .72 && k < 1.28, `${r.dish}: ${k}`) }
 }
+assert.equal(RECIPES.filter(r => r.group === 'Zdrave sladice').length, own ? 40 : 1)
 assert.deepEqual(['Lignji', 'Kisle kumarice', 'Paradižnikova mezga', 'Sojina omaka', 'Mango', 'Grah, zamrznjen', 'Mleto piščančje meso', 'Nariban sir, light', 'Zrnati sir', 'Piščančja hrenovka', 'Balzamični kis'].map(dept), ['Meso in ribe', 'Ostalo', 'Ostalo', 'Ostalo', 'Sadje in zelenjava', 'Sadje in zelenjava', 'Meso in ribe', 'Mlečni izdelki in jajca', 'Mlečni izdelki in jajca', 'Meso in ribe', 'Ostalo'])
 // Zamenjava se ujema na 50 kcal, ohrani naslov obroka in cele kose.
 const meal = (title: string, kcal: number, when?: string): Meal => ({ title, kcal, protein: 50, dish: 'X', foods: [], ...(when && { when }) })
 for (const m of [meal('Zajtrk', 540), meal('Kosilo', 690), meal('Večerja', 600), meal('Malica', 360), meal('Malica', 360, 'pred košarko'), meal('Malica', 420, 'v nahrbtniku')]) {
   const l = recipeSwaps(m); assert.ok(l.length >= 2, m.title + m.when)
-  for (const { x } of l) { assert.ok(Math.abs(x.kcal! - m.kcal!) <= 50); assert.equal(x.title, m.title); assert.equal(x.when, m.when) }
+  for (const { x, r } of l) { assert.ok(Math.abs(x.kcal! - m.kcal!) <= 50); assert.ok(!r.n, r.dish); assert.equal(x.title, m.title); assert.equal(x.when, m.when) }
 }
 for (const r of RECIPES) { const s = similar(r); assert.ok(s.length === 3 && !s.includes(r), r.dish); assert.ok(portion(r, 2).every(([, g], i) => Math.abs(g - 2 * portion(r)[i][1]) <= 5), r.dish) }
 assert.deepEqual(['170 g', '600 g', '1 kos', '2 kosa', '3 rezine', '1 rezina', 'po okusu', ''].map(q => both(q)), ['340 g', '1,2 kg', '2 kosa', '4 kosi', '6 rezin', '2 rezini', '2 × po okusu', ''])

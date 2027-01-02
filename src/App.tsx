@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Program, Rec, Section, Workout } from './types'
 import { dayKey, fmtDay, groupLabel, groups, isProgram, isRec, nEx, dueWorkout, parseDay, restText, sessions, show, target, volume } from './logic'
+import { loadSweets, SWEETS_ID } from './recipes'
 import { exportAll, live, localRecs, moveLocal, openUser, put, putAll, remove, supabase, sync, useStore } from './store'
 import { Icon, Line, Sheet } from './ui'
 import { Auth } from './Auth'
@@ -43,6 +44,7 @@ const SEC: [Section, string][] = [['ogrevanje', 'Ogrevanje'], ['program', 'Progr
 
 function Main() {
   const st = useStore(), recs = useMemo(() => live(st.recs), [st.recs])
+  loadSweets(recs.find(r => r.id === SWEETS_ID)?.data.sweets)
   const program = recs.find(r => r.kind === 'program')?.data as Program | undefined
   const profile = recs.find(r => r.kind === 'profile')?.data.name as string | undefined
   const [tab, setTab] = useState<Tab>('home'), [day, setDay] = useState(dayKey())
